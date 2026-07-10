@@ -19,8 +19,10 @@ incrementally (edit → build → test loop), then (5) replace autotools with
    (autotools) build to compile + run. **DONE 2026-07-10** — `make image` +
    `make example` green; recipe in `entrypoint/build.sh`. Archived to
    `tasks/archive/2026/07/10/1-podman-legacy-build.md`.
-2. **Study the source** — layout, what kind of C it is (K&R? C89?), the VM
-   (`libgst/`), kernel/packages (`.st`), JIT (`lightning/`). → doc when reached.
+2. ✅ **Study the source** — layout, what kind of C it is (C89/ANSI w/ K&R decls),
+   the VM (`libgst/`), kernel/packages (`.st`), JIT (`lightning/`). **DONE
+   2026-07-10** → `tasks/archive/2026/07/10/2-study-source.md` (architecture map +
+   C-modernization hazard inventory).
 3. **Understand the build system** — autoconf/automake/libtool flow, how the
    kernel `.st` gets compiled and the image (`gst.im`) generated. → doc when reached.
 4. **Modernize to C23** — incremental: identify categories (implicit-int, K&R

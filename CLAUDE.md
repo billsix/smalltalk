@@ -26,6 +26,15 @@ unreachable from the container — Bill merges/pulls later).
 - **Build:** autotools — `configure.ac`, `Makefile.am` (recursive), `build-aux/`.
 - **Editor:** `smalltalk-mode.el` (the Emacs mode ships in-tree).
 
+> **In-depth architecture study:** `tasks/archive/2026/07/10/2-study-source.md` —
+> the VM layering, the OOP/generational-GC object model, the token-threaded
+> computed-`goto` interpreter, the `gst.im` cold-build bootstrap, the `.def`→`.inl`
+> codegen, and the **C-modernization hazard inventory** (~359 empty-paren decls,
+> `PTR`, `mst_Boolean`, incompatible-pointer errors, and the *load-bearing* GCC
+> extensions to keep). Read it before starting task 4. **Key rule from it:**
+> generated code (`vm.inl`/`prims.inl`/`match.h`) is a build artifact — modernize
+> the **generators** (`.def`/`.y`/`.l`), never the generated output.
+
 ## Build system (autotools) — how to bootstrap it
 
 Upstream CI (`.travis.yml`) does: `autoreconf -vi && ./configure && make && make
