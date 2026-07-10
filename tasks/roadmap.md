@@ -15,8 +15,10 @@ incrementally (edit → build → test loop), then (5) replace autotools with
 
 ## The five tasks (Bill's list, ordered)
 
-1. **Podman build** — containerize in Bill's template and get the *existing*
-   (autotools) build to compile + run. → `tasks/1-podman-legacy-build.md`
+1. ✅ **Podman build** — containerize in Bill's template and get the *existing*
+   (autotools) build to compile + run. **DONE 2026-07-10** — `make image` +
+   `make example` green; recipe in `entrypoint/build.sh`. Archived to
+   `tasks/archive/2026/07/10/1-podman-legacy-build.md`.
 2. **Study the source** — layout, what kind of C it is (K&R? C89?), the VM
    (`libgst/`), kernel/packages (`.st`), JIT (`lightning/`). → doc when reached.
 3. **Understand the build system** — autoconf/automake/libtool flow, how the

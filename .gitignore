@@ -13,6 +13,12 @@
 .libs
 aclocal.m4
 autom4te.cache
+
+# Out-of-tree build dir used by the container workflow (configure runs in build/
+# so it never clobbers the hand-written root Makefile).
+/build/
+# container image tarballs from `make image-export`
+/gnu-smalltalk-*.tar
 config.h.in
 config.h
 config.log
@@ -22,6 +28,10 @@ INSTALL
 libtool
 Makefile.in
 Makefile
+# ...but keep the hand-written container Makefile at the repo ROOT (the rule
+# above ignores autotools-generated Makefiles in subdirs; configure runs
+# out-of-tree in build/ so it never generates a root Makefile).
+!/Makefile
 pkgrules.tmp
 stamp-h1
 termbold

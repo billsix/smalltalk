@@ -64,11 +64,31 @@ with **"too many arguments to function 'store_jump'; expected 0, have 3"**
   modernize the bundled `lib-src` relics (`regex.c` etc.). Do it incrementally,
   keeping the build green (see `tasks/`).
 
-## Container workflow (once scaffolded)
+## Container workflow (scaffolded + green — Task 1 done)
 
-Fedora-44 + podman template (see `Makefile`/`Dockerfile`). `make image` builds;
-`make shell` gives a dev shell; the build runs **out-of-tree** inside the
-container. Verify nested with `PODMAN_RUN_FLAGS=--cgroups=disabled`.
+Fedora-44 + podman template (`Makefile`/`Dockerfile`/`entrypoint/`). gst is built
+**at image-build time** so the image ships a working interpreter:
+
+- `make image` — build the image (gst compiled inside via `entrypoint/build.sh`).
+  `USE_EMACS=1` (default) also installs emacs + clang + the C LSP; `USE_EMACS=0`
+  for a lean/fast image. Doesn't affect the gst build.
+- `make example` — run `entrypoint/example.st` through the shipped gst (smoke test).
+- `make shell` — dev shell with the **host repo bind-mounted** over the image copy
+  so edits persist to the host. Rebuild inside with `build.sh` (full) or
+  `make -C build -j$(nproc)` (fast). The image's prebuilt `build/` is shadowed by
+  the mount — intended; `make example` runs *without* the mount.
+- `make check` / `make format` / `make image-export|import` — as per template.
+- Nested (inside the podman sandbox): pass `PODMAN_RUN_FLAGS=--cgroups=disabled`
+  to any run target.
+
+**The proven legacy build recipe** (in `entrypoint/build.sh`): `autoreconf -vfi`
+→ out-of-tree `../configure --disable-jit CFLAGS="-std=gnu17 -fcommon -g -O2
+-Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration
+-Wno-error=implicit-int -Wno-error=int-conversion"` → `make -j$(nproc) || make`
+(the recursive make isn't `-j`-safe — generated-header races). Builds the VM, the
+`gst.im` kernel image, and all ~48 packages green. gst needs
+`--image-file=build/gst.im --kernel-directory=kernel` to run outside `build/`.
+No format-on-exit trap here (would swamp modernization diffs); `make format` is opt-in.
 
 ## Conventions
 
