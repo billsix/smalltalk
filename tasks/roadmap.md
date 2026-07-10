@@ -23,8 +23,10 @@ incrementally (edit → build → test loop), then (5) replace autotools with
    the VM (`libgst/`), kernel/packages (`.st`), JIT (`lightning/`). **DONE
    2026-07-10** → `tasks/archive/2026/07/10/2-study-source.md` (architecture map +
    C-modernization hazard inventory).
-3. **Understand the build system** — autoconf/automake/libtool flow, how the
-   kernel `.st` gets compiled and the image (`gst.im`) generated. → doc when reached.
+3. ✅ **Understand the build system** — autoconf/automake/libtool flow, how the
+   kernel `.st` gets compiled and the image (`gst.im`) generated. **DONE
+   2026-07-10** → `tasks/archive/2026/07/10/3-build-system.md` (codegen wiring,
+   image bootstrap, packages/.star, custom m4 layer, Meson-migration plan).
 4. **Modernize to C23** — incremental: identify categories (implicit-int, K&R
    defs, implicit-func-decl, `-fno-common`, incompatible pointers, etc.), fix a
    slice at a time, keep the build green, commit per slice. → doc(s) when reached.
