@@ -6,7 +6,11 @@
 # so we can batch every package.xml. gst-package must run from the source root so
 # its subcommand script (scripts/Package.st) and the packages/ tree resolve.
 #
-# Usage: build-star.sh <gst-tool> <gst.im> <out-dir> <src-root> <stamp>
+# Usage: build-star.sh <gst-tool> <gst.im> <out-dir> <src-root> <stamp> [pkg.xml...]
+# If any package.xml paths are given (relative to src-root), only those are
+# archived — this is how Meson passes the dependency-gated "enabled" set that
+# mirrors the old configure's GST_PACKAGE_ENABLE decisions (task 8). With none,
+# every package is archived (the pre-gating behaviour).
 set -eu
 # Meson passes the tool/image/out/stamp as paths relative to the build dir (this
 # script's initial CWD); resolve them to absolute BEFORE cd-ing to the source root
@@ -15,10 +19,13 @@ build_pwd=$(pwd)
 abspath() { case "$1" in /*) printf '%s' "$1" ;; *) printf '%s/%s' "$build_pwd" "$1" ;; esac; }
 GST_TOOL=$(abspath "$1"); IMAGE=$(abspath "$2"); OUTDIR=$(abspath "$3")
 SRCROOT="$4"; STAMP=$(abspath "$5")
+shift 5
+package_list="$*"
 
 cd "$SRCROOT"
+[ -n "$package_list" ] || package_list=$(find packages -name package.xml | sort)
 built=0; skipped=0
-for px in $(find packages -name package.xml | sort); do
+for px in $package_list; do
   if "$GST_TOOL" gst-package --kernel-dir kernel --image "$IMAGE" \
        --srcdir=. --target-directory="$OUTDIR" "$px" >/dev/null 2>&1; then
     built=$((built + 1))

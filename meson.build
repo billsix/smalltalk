@@ -314,14 +314,55 @@ gst_im = custom_target('gst.im',
 # kernel .st sources install to pkgdatadir/kernel.
 install_subdir('kernel', install_dir : pkgdatadir, exclude_files : ['stamp-classes'])
 
-# MILESTONE 6 (in progress): the .star package archives.  Batch-built (a .star is
-# just a dependency-free zip of a package's .st), gst-package run from the source
-# root.  C-extension packages' .so modules are milestone 6b (not yet).
+# The .star package archives.  A .star is just a zip of a package's .st, so it
+# builds regardless of deps — but to mirror the old configure's package decisions
+# (task 8), we archive only the *enabled* set: a package whose directory needs an
+# external library that isn't present is skipped (as GST_PACKAGE_ENABLE did).
+# Each entry: [directory-prefix under packages/, the gating dependency].
+pkg_gates = [
+  ['gtk',            dependency('gtk+-2.0', required : false)],
+  ['glib',           dependency('glib-2.0', required : false)],
+  ['gir',            dependency('gobject-introspection-1.0', required : false)],
+  ['cairo',          dependency('cairo', required : false)],
+  ['opengl',         cc.find_library('GL', required : false)],
+  ['glut',           cc.find_library('glut', required : false)],
+  ['sdl',            dependency('sdl', required : false)],   # SDL 1.2 (EOL)
+  ['blox',           cc.find_library('tk', required : false)],
+  ['dbd-postgresql', dependency('libpq', required : false)],
+  ['dbd-mysql',      dependency('mysqlclient', required : false)],
+]
+disabled_prefixes = []
+foreach g : pkg_gates
+  if not g[1].found()
+    disabled_prefixes += 'packages/' + g[0] + '/'
+  endif
+endforeach
+
+# Enumerate every package.xml, drop those under a disabled prefix.
+all_pkg_xml = run_command('sh', '-c',
+  'cd "' + meson.project_source_root() + '" && find packages -name package.xml | sort',
+  check : true).stdout().strip().split('\n')
+enabled_pkg_xml = []
+foreach px : all_pkg_xml
+  keep = true
+  foreach pref : disabled_prefixes
+    if px.startswith(pref)
+      keep = false
+    endif
+  endforeach
+  if keep
+    enabled_pkg_xml += px
+  endif
+endforeach
+message('packages: @0@ of @1@ enabled (@2@ gated out by missing libs)'.format(
+  enabled_pkg_xml.length(), all_pkg_xml.length(),
+  all_pkg_xml.length() - enabled_pkg_xml.length()))
+
 packages_star = custom_target('packages-star',
   output : 'packages.stamp',
   command : [files('build-aux-meson/build-star.sh'),
              gst_tool, gst_im, meson.current_build_dir(),
-             meson.project_source_root(), '@OUTPUT@'],
+             meson.project_source_root(), '@OUTPUT@'] + enabled_pkg_xml,
   depends : [gst_tool, gst_im],
   build_by_default : true)
 
