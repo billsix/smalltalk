@@ -46,3 +46,59 @@ foreach m : pkg_modules
     c_args : pkg_c_args + m.get('cargs', []),
     install : false)
 endforeach
+
+# ---- GUI/graphics modules (task 9): built only when their libs are present ----
+# glut + opengl are clean modules over the system GL stack.  (gtk needs a codegen
+# sub-build, sdl needs the gone SDL 1.2 — both are task 10.)  Their sources use
+# `#include GL_GL_H` etc. — config macros autotools set to the platform GL header;
+# on Linux they are just the standard <GL/*.h> paths.
+gl_hdr_args = ['-DGL_GL_H=<GL/gl.h>', '-DGL_GLU_H=<GL/glu.h>', '-DGL_GLUT_H=<GL/glut.h>']
+gl_lib   = cc.find_library('GL',   required : false, has_headers : 'GL/gl.h')
+glu_lib  = cc.find_library('GLU',  required : false, has_headers : 'GL/glu.h')
+glut_lib = cc.find_library('glut', required : false, has_headers : 'GL/glut.h')
+m_lib    = cc.find_library('m',    required : false)
+
+if gl_lib.found() and glu_lib.found()
+  built_modules += shared_module('gstopengl',
+    files('opengl/gstopengl.c', 'opengl/gstGl.c', 'opengl/gstGlu.c',
+          'opengl/gstGluNurbs.c', 'opengl/gstGluTess.c'),
+    name_prefix : '', include_directories : common_inc,
+    dependencies : [gl_lib, glu_lib, m_lib], c_args : pkg_c_args + gl_hdr_args, install : false)
+endif
+
+if glut_lib.found() and gl_lib.found()
+  built_modules += shared_module('gstglut',
+    files('glut/gstGlut.c'),
+    name_prefix : '', include_directories : common_inc,
+    dependencies : [glut_lib, gl_lib, glu_lib, m_lib], c_args : pkg_c_args + gl_hdr_args,
+    install : false)
+endif
+
+# ---- glib/gobject binding (task 9) — a gst-gobject helper lib (links libgst)
+#      plus the gst-glib module; needs a generated libs.def (dlopen list) ----
+glib_dep    = dependency('glib-2.0',    required : false)
+gobject_dep = dependency('gobject-2.0', required : false)
+gthread_dep = dependency('gthread-2.0', required : false)
+if glib_dep.found() and gobject_dep.found()
+  glib_libsdef = custom_target('glib-libs.def',
+    output : 'libs.def',
+    command : [files('../build-aux-meson/gen-libsdef.sh'), '@OUTPUT@'])
+  glib_inc = [common_inc, include_directories('glib')]
+  libgst_gobject = shared_library('gst-gobject',
+    files('glib/gst-gobject.c'),
+    include_directories : glib_inc,
+    link_with : [libgst, libsrc],
+    dependencies : [glib_dep, gobject_dep, gthread_dep],
+    c_args : pkg_c_args, install : false)
+  built_modules += shared_module('gst-glib',
+    files('glib/gst-glib.c'), glib_libsdef,   # libs.def generated + on inc path
+    name_prefix : '',
+    include_directories : glib_inc,
+    link_with : [libgst_gobject, libgst, libsrc],
+    dependencies : [glib_dep, gobject_dep, gthread_dep],
+    c_args : pkg_c_args, install : false)
+endif
+
+# Blox/Tk is NOT buildable as-is: its BloxTK.c targets an old Tcl/Tk API that
+# Tcl/Tk 9.0 (Fedora 44) broke (Tk_PhotoPutBlock gained args, Tcl_Eval removed).
+# Like SDL/GTK it needs an API-modernization pass -> task 10, not here.

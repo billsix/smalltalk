@@ -40,6 +40,13 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
                  gdbm-devel \
                  expat-devel \
                  sqlite-devel \
+                 mesa-libGL-devel \
+                 mesa-libGLU-devel \
+                 freeglut-devel \
+                 cairo-devel \
+                 glib2-devel \
+                 gobject-introspection-devel \
+                 gnutls-devel \
                  gawk \
                  m4 \
                  pkgconf-pkg-config \
