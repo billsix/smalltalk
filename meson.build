@@ -330,7 +330,7 @@ pkg_gates = [
   ['cairo',          dependency('cairo', required : false)],
   ['opengl',         cc.find_library('GL', required : false)],
   ['glut',           cc.find_library('glut', required : false)],
-  ['sdl',            dependency('sdl', required : false)],   # SDL 1.2 (EOL)
+  ['sdl',            dependency('sdl3', required : false)],   # SDL 3 (task 11)
   ['blox',           cc.find_library('tk', required : false)],
   ['dbd-postgresql', dependency('libpq', required : false)],
   ['dbd-mysql',      dependency('mysqlclient', required : false)],
@@ -341,6 +341,15 @@ foreach g : pkg_gates
     disabled_prefixes += 'packages/' + g[0] + '/'
   endif
 endforeach
+
+# The SDL satellites (image/ttf/mixer/net/sound/gl bindings + the SDL-cairo glue)
+# are still the SDL 1.2 code; task 11 rewrote only the core libsdl for SDL 3.  Keep
+# them out of the build until they are ported (their SDL3_* libs aren't packaged on
+# F44 yet anyway), so the enabled `sdl` gate doesn't drag them in.
+disabled_prefixes += ['packages/sdl/libsdl_gl/', 'packages/sdl/libsdl_image/',
+                      'packages/sdl/libsdl_mixer/', 'packages/sdl/libsdl_net/',
+                      'packages/sdl/libsdl_sound/', 'packages/sdl/libsdl_ttf/',
+                      'packages/sdl/cairo/']
 
 # Enumerate every package.xml, drop those under a disabled prefix.
 all_pkg_xml = run_command('sh', '-c',

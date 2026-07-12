@@ -134,3 +134,14 @@ if tcl_lib.found() and tk_lib.found()
     dependencies : [tcl_lib, tk_lib], link_with : libsrc,
     c_args : pkg_c_args + ['-DHAVE_TCLTK'], install : false)
 endif
+
+# ---- SDL binding (task 11): rewritten for SDL 3.  gst-sdl.c is a thin wrapper
+#      (bool-returning SDL_Init, SDL_Event accessors, a fill-rect helper); the
+#      rest of the binding is Smalltalk cCalls straight into libSDL3. ----
+sdl3_dep = dependency('sdl3', required : false)
+if sdl3_dep.found()
+  built_modules += shared_module('sdl',
+    files('sdl/libsdl/gst-sdl.c'),
+    name_prefix : '', include_directories : common_inc,
+    dependencies : [sdl3_dep], install : false)
+endif

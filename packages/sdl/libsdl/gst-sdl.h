@@ -54,12 +54,29 @@
 #ifndef GST_SDL_H
 #define GST_SDL_H 1
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include "gstpub.h"
 
 extern VMProxy *vmProxy;
+
+/* Core */
 extern int gst_SDL_Init (Uint32 flags);
-extern void gst_SDL_StartEventLoop (OOP blockOOP);
-extern void gst_SDL_StopEventLoop (void);
+
+/* Events: a Smalltalk-owned SDL_Event buffer + accessors for the union, so the
+   Smalltalk side needs no knowledge of the (version-dependent) struct offsets. */
+extern void *gst_SDL_NewEvent (void);
+extern void gst_SDL_FreeEvent (void *event);
+extern int gst_SDL_PollEvent (void *event);
+extern unsigned gst_SDL_EventType (void *event);
+extern unsigned gst_SDL_KeyScancode (void *event);
+extern unsigned gst_SDL_KeyKeycode (void *event);
+extern int gst_SDL_MouseButton (void *event);
+extern int gst_SDL_MouseX (void *event);
+extern int gst_SDL_MouseY (void *event);
+
+/* Drawing: SDL 3's fill-rect takes an SDL_FRect; wrap it so Smalltalk need not
+   marshal the struct. */
+extern void gst_SDL_FillRect (void *renderer, float x, float y, float w,
+			      float h);
 
 #endif

@@ -56,42 +56,91 @@
 #endif
 
 #include "gst-sdl.h"
-
-#ifdef WIN32
-#include <windows.h>
-#endif
+#include <stdlib.h>
 
 VMProxy *vmProxy;
 
-/* MacOS versions are Objective-C, so they are in sdlmain_cocoa.m.  */
-#ifndef __APPLE__
+/* SDL 3's SDL_Init returns a bool (true == success); translate to the
+   0-on-success / -1-on-failure convention the Smalltalk binding uses, and
+   arrange for SDL_Quit at process exit.  */
 int
 gst_SDL_Init (Uint32 flags)
 {
-  int rc = SDL_Init (flags);
-  if (rc < 0)
-    return rc;
-
-#ifdef _WIN32
-  /* Some more work is needed under Win32.  */
-  SDL_SetModuleHandle (GetModuleHandle(NULL));
-#endif
-
+  if (!SDL_Init (flags))
+    return -1;
   atexit (SDL_Quit);
-  return rc;
+  return 0;
 }
-    
-void
-gst_SDL_StartEventLoop (OOP blockOOP)
+
+/* --- Events -----------------------------------------------------------------
+   SDL_Event is a 128-byte union whose field offsets vary by SDL version.  Keep
+   the buffer on the C side (Smalltalk owns an opaque pointer) and expose typed
+   accessors, so the Smalltalk binding never hard-codes a struct layout.  */
+
+void *
+gst_SDL_NewEvent (void)
 {
-  vmProxy->strMsgSend (blockOOP, "value", NULL);
+  return calloc (1, sizeof (SDL_Event));
 }
 
 void
-gst_SDL_StopEventLoop (void)
+gst_SDL_FreeEvent (void *event)
 {
+  free (event);
 }
-#endif
+
+int
+gst_SDL_PollEvent (void *event)
+{
+  return SDL_PollEvent ((SDL_Event *) event) ? 1 : 0;
+}
+
+unsigned
+gst_SDL_EventType (void *event)
+{
+  return ((SDL_Event *) event)->type;
+}
+
+unsigned
+gst_SDL_KeyScancode (void *event)
+{
+  return ((SDL_Event *) event)->key.scancode;
+}
+
+unsigned
+gst_SDL_KeyKeycode (void *event)
+{
+  return ((SDL_Event *) event)->key.key;
+}
+
+int
+gst_SDL_MouseButton (void *event)
+{
+  return ((SDL_Event *) event)->button.button;
+}
+
+int
+gst_SDL_MouseX (void *event)
+{
+  SDL_Event *e = event;
+  return (int) (e->type == SDL_EVENT_MOUSE_MOTION ? e->motion.x : e->button.x);
+}
+
+int
+gst_SDL_MouseY (void *event)
+{
+  SDL_Event *e = event;
+  return (int) (e->type == SDL_EVENT_MOUSE_MOTION ? e->motion.y : e->button.y);
+}
+
+/* --- Drawing --------------------------------------------------------------- */
+
+void
+gst_SDL_FillRect (void *renderer, float x, float y, float w, float h)
+{
+  SDL_FRect rect = { x, y, w, h };
+  SDL_RenderFillRect ((SDL_Renderer *) renderer, &rect);
+}
 
 /* Module initialization function.  */
 
@@ -100,6 +149,14 @@ gst_initModule (VMProxy * proxy)
 {
   vmProxy = proxy;
   vmProxy->defineCFunc ("SDL_Init", gst_SDL_Init);
-  vmProxy->defineCFunc ("SDL_StartEventLoop", gst_SDL_StartEventLoop);
-  vmProxy->defineCFunc ("SDL_StopEventLoop", gst_SDL_StopEventLoop);
+  vmProxy->defineCFunc ("gst_SDL_NewEvent", gst_SDL_NewEvent);
+  vmProxy->defineCFunc ("gst_SDL_FreeEvent", gst_SDL_FreeEvent);
+  vmProxy->defineCFunc ("gst_SDL_PollEvent", gst_SDL_PollEvent);
+  vmProxy->defineCFunc ("gst_SDL_EventType", gst_SDL_EventType);
+  vmProxy->defineCFunc ("gst_SDL_KeyScancode", gst_SDL_KeyScancode);
+  vmProxy->defineCFunc ("gst_SDL_KeyKeycode", gst_SDL_KeyKeycode);
+  vmProxy->defineCFunc ("gst_SDL_MouseButton", gst_SDL_MouseButton);
+  vmProxy->defineCFunc ("gst_SDL_MouseX", gst_SDL_MouseX);
+  vmProxy->defineCFunc ("gst_SDL_MouseY", gst_SDL_MouseY);
+  vmProxy->defineCFunc ("gst_SDL_FillRect", gst_SDL_FillRect);
 }

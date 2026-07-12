@@ -53,6 +53,7 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
                  gdk-pixbuf2-devel \
                  atk-devel \
                  pango-devel \
+                 SDL3-devel \
                  gawk \
                  m4 \
                  pkgconf-pkg-config \
