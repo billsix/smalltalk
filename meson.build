@@ -12,11 +12,7 @@
 project('gnu-smalltalk', 'c',
   version : '3.2.92',
   meson_version : '>= 1.1',
-  # -O2 matches the autotools build's CFLAGS. It is load-bearing: snprintfv's
-  # float-formatting code has a modf pointer-type wart that misbehaves at -O0
-  # (floats print as 0.00000) but is correct at -O2 — Meson defaults to -O0
-  # ('debug'), so pin optimization here. (The real modf fix is a snprintfv
-  # follow-up; -O2 is the parity behavior.)
+  # -O2 -g matches the autotools build's CFLAGS (Meson defaults to -O0 'debug').
   default_options : ['c_std=gnu2x', 'optimization=2', 'debug=true',
                      'warning_level=1'])
 
@@ -267,18 +263,17 @@ libsrc = static_library('gst-aux',
     'lib-src/avltrees.c', 'lib-src/rbtrees.c', 'lib-src/lock.c',
     'lib-src/strspell.c', 'lib-src/regex.c', 'lib-src/socketx.c',
     'lib-src/pointer-set.c',
+    'libgst/gstprintf.c',   # the glibc-backed snprintfv replacement (task 7):
+                            # so both the gen* tools and libgst link filprintf/Filament
   ),
   include_directories : libsrc_inc,
   dependencies : [cc.find_library('pthread', required : false)],
   install : false)
 
-subdir('snprintfv')   # -> libsnprintfv + snprintfv_compat_h (milestone 2)
-
-# Include roots shared by the gen* tools and (later) libgst. From the project
-# root: '.' -> repo root (source) + build root (config.h, snprintfv/compat.h);
-# 'snprintfv' -> "snprintfv/<hdr>.h"; 'libgst'/'lib-src' -> their headers (source
-# + generated).  (Double-nesting note in tasks/5-meson-migration.md.)
-common_inc = include_directories('.', 'libgst', 'lib-src', 'snprintfv')
+# Include roots shared by the gen* tools and libgst. From the project root:
+# '.' -> repo root (source) + build root (config.h); 'libgst'/'lib-src' -> their
+# headers (source + generated).
+common_inc = include_directories('.', 'libgst', 'lib-src')
 
 # MILESTONE 3-4: codegen (genbc/genvm/genprims) + the libgst VM library.
 subdir('libgst')   # -> libgst, codegen_headers

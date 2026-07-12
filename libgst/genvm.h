@@ -56,8 +56,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "snprintfv/filament.h"
-#include "snprintfv/printf.h"
+#include "gstprintf.h"
 
 extern int c_code_on_brace;
 extern int c_args_on_paren;

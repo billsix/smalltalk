@@ -25,7 +25,6 @@ genpr_scan  = flex_gen.process('genpr-scan.l')
 genprims = executable('genprims',
   [genpr_parse, genpr_scan],
   include_directories : common_inc,
-  dependencies : snprintfv_dep,
   link_with : libsrc,
   install : false)
 
@@ -35,7 +34,6 @@ genvm_scan  = flex_gen.process('genvm-scan.l')
 genvm = executable('genvm',
   [genvm_parse, genvm_scan],
   include_directories : common_inc,
-  dependencies : snprintfv_dep,
   link_with : libsrc,
   install : false)
 
@@ -46,7 +44,6 @@ genbc_scan = flex_gen.process('genbc-scan.l')
 genbc = executable('genbc',
   [genbc_decl, genbc_impl, genbc_scan, 'genbc.c'],
   include_directories : common_inc,
-  dependencies : snprintfv_dep,
   link_with : libsrc,
   install : false)
 
@@ -99,7 +96,7 @@ libgst_sources = files(
   're.c', 'interp.c', 'real.c', 'sockets.c', 'events.c',
 )
 
-libgst_deps = [snprintfv_dep, gmp, libm,
+libgst_deps = [gmp, libm,
   cc.find_library('dl', required : false),
   cc.find_library('pthread', required : false),
   cc.find_library('sigsegv', required : false),

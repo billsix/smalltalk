@@ -57,13 +57,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "snprintfv/filament.h"
-#include "snprintfv/printf.h"
+#include "gstprintf.h"
 
 /* genprims.l declarations */
 int yylex (void);
 extern int yylineno;
 
 /* genprims.y declarations */
-int filprintf (Filament * fil, const char *format, ...);
 extern Filament *proto_fil, *stmt_fil, *def_fil, *literal_fil;

@@ -57,8 +57,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "snprintfv/filament.h"
-#include "snprintfv/printf.h"
+#include "gstprintf.h"
 #include "genbc-decl.h"
 #include "genbc-impl.h"
 

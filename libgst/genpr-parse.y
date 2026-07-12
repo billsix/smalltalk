@@ -260,18 +260,6 @@ yyerror (const char *s)
   fprintf (stderr, "prims.def:%d: %s\n", yylineno, s);
 }
 
-int
-filprintf (Filament *fil, const char *format, ...)
-{
-  va_list ap;
-  STREAM *out = stream_new (fil, SNV_UNLIMITED, NULL, snv_filputc);
-  int result;
-  va_start (ap, format);
-  result = stream_vprintf (out, format, ap);
-  va_end (ap);
-  stream_delete (out);
-  return result;
-}
 
 void
 gen_proto (const char *s)

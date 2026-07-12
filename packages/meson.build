@@ -42,7 +42,7 @@ foreach m : pkg_modules
     files(m['src']),
     name_prefix : '',
     include_directories : common_inc,
-    dependencies : [snprintfv_dep] + m['deps'],
+    dependencies : m['deps'],
     c_args : pkg_c_args + m.get('cargs', []),
     install : false)
 endforeach

@@ -610,7 +610,7 @@ extern OOP _gst_nil_oop
 
 /* Include this last, it has the bad habit of #defining printf
    and this fools gcc's __attribute__ (format) */
-#include "snprintfv/printf.h"
+#include "gstprintf.h"
 
 #undef obstack_init
 #define obstack_init(h)                                         \

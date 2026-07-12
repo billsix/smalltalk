@@ -91,8 +91,6 @@ static void expected (gst_parser *p,
   ATTRIBUTE_NORETURN;
 static void recover_error (gst_parser *p)
   ATTRIBUTE_NORETURN;
-static int filprintf (Filament *fil,
-		      const char *format, ...);
 
 /* Transform the ATTRIBUTE_KEYWORDS node (a TREE_ATTRIBUTE_LIST)
    into a Message object, and return it.  Compile the arguments
@@ -177,18 +175,7 @@ static tree_node parse_keyword_list (gst_parser *p,
 
 
 
-static int 
-filprintf (Filament *fil, const char *format, ...)
-{
-  va_list ap;
-  STREAM *out = stream_new (fil, SNV_UNLIMITED, NULL, snv_filputc);
-  int result;
-  va_start (ap, format);
-  result = stream_vprintf (out, format, ap);
-  va_end (ap);
-  stream_delete (out);
-  return result;
-}
+/* filprintf/filnew/fildelete now come from gstprintf.h (was snprintfv).  */
 
 /* Lexer interface. Intialize the parser before using it. */
 
