@@ -16,11 +16,12 @@ GtkAlignment class extend [
 ]
 
 
-GdkDrawable extend [
+GdkWindow extend [
 
     withContextDo: aBlock [
 	"Execute aBlock passing a valid Cairo context for the
-	 window.  The context is invalidated after aBlock returns."
+	 window.  The context is invalidated after aBlock returns.
+	 GTK 3 removed GdkDrawable; GdkWindow is the drawable now."
 
 	<category: 'accessing'>
 	| context |
@@ -40,6 +41,23 @@ GtkWidget extend [
 	requisition := GTK.GtkRequisition new.
 	self sizeRequest: requisition.
 	^requisition asPoint
+    ]
+
+    hideAll [
+	"GTK 2 compatibility: gtk_widget_hide_all was removed in GTK 3, where a
+	 hidden container hides its children implicitly, so a plain #hide is the
+	 equivalent."
+
+	<category: 'GTK 2 compatibility'>
+	self hide
+    ]
+
+    setColormap: aColormap [
+	"GTK 2 compatibility: GDK colormaps were removed in GTK 3 (widgets follow
+	 their visual now), so this is a no-op."
+
+	<category: 'GTK 2 compatibility'>
+	^self
     ]
 
 ]

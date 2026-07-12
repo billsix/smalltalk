@@ -75,9 +75,10 @@ GtkObject extend [
 
 ]
 
-GTK.GdkDrawable extend [
+GTK.GdkWindow extend [
 
     cairoCreate [
+        "GTK 3 removed GdkDrawable; gdk_cairo_create takes a GdkWindow."
         <category: 'C call-outs'>
         <cCall: 'gdk_cairo_create' returning: #cObject args: #( #self )>
     ]

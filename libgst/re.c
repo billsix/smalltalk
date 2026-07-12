@@ -328,7 +328,7 @@ _gst_re_search (OOP srcOOP, OOP patternOOP, int from, int to)
 
   caching = lookupRegex (patternOOP, &regex);
   if (caching != REGEX_CACHE_HIT && compileRegex (patternOOP, regex) != NULL)
-    return NULL;
+    return nullptr;
 
   /* now search */
   src = &STRING_OOP_AT (OOP_TO_OBJ (srcOOP), 1);
@@ -364,7 +364,7 @@ _gst_re_match (OOP srcOOP, OOP patternOOP, int from, int to)
 
   /* now search */
   src = &STRING_OOP_AT (OOP_TO_OBJ (srcOOP), 1);
-  res = pre_match (regex, src, to, from - 1, NULL);
+  res = pre_match (regex, src, to, from - 1, nullptr);
 
   if (caching == REGEX_NOT_CACHED)
     pre_free_pattern (regex);

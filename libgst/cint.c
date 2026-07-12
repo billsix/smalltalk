@@ -210,16 +210,16 @@ static int get_argc (void);
 static const char *get_argv (int n);
 
 /* The binary tree of function names vs. function addresses.  */
-static cfunc_info *c_func_root = NULL;
+static cfunc_info *c_func_root = nullptr;
 
 /* The binary tree of function names vs. function addresses.  */
-static struct pointer_map_t *cif_cache = NULL;
+static struct pointer_map_t *cif_cache = nullptr;
 
 /* Used to invalidate the cache upon GC.  */
 static unsigned cif_cache_generation = 1;
 
 /* The cfunc_cif_cache that's being filled in.  */
-static cfunc_cif_cache *c_func_cur = NULL;
+static cfunc_cif_cache *c_func_cur = nullptr;
 
 /* printable names for corresponding C types */
 static const char *c_type_name[] = {
@@ -445,7 +445,7 @@ my_opendir (const char *dir)
 
   result = opendir (dir);
 
-  if (result != 0)
+  if (result != nullptr)
     errno = 0;
   return (result);
 }
@@ -502,7 +502,7 @@ get_argv (int n)
 {
   return (n >= 1 && n <= _gst_smalltalk_passed_argc
 	  ? _gst_smalltalk_passed_argv[n - 1]
-	  : NULL);
+	  : nullptr);
 }
 
 PTR
@@ -568,7 +568,7 @@ _gst_dlpushsearchpath (void)
 {
   struct search_path_stack *entry = xmalloc (sizeof (struct search_path_stack));
   const char *path = lt_dlgetsearchpath ();
-  entry->saved_search_path = path ? strdup (path) : NULL;
+  entry->saved_search_path = path ? strdup (path) : nullptr;
   entry->next = search_paths;
   search_paths = entry;
 }
@@ -689,7 +689,7 @@ _gst_define_cfunc (const char *funcName,
 {
   avl_node_t **p = (avl_node_t **) &c_func_root;
   cfunc_info *node;
-  cfunc_info *cfi = NULL;
+  cfunc_info *cfi = nullptr;
 
   while (*p)
     {
@@ -710,7 +710,7 @@ _gst_define_cfunc (const char *funcName,
 
   node = (cfunc_info *) xcalloc(sizeof(cfunc_info), 1);
   node->avl.avl_parent = (avl_node_t *) cfi;
-  node->avl.avl_left = node->avl.avl_right = NULL;
+  node->avl.avl_left = node->avl.avl_right = nullptr;
   node->funcName = strdup (funcName);
   node->funcAddr = funcAddr;
   *p = &(node->avl);
@@ -837,7 +837,7 @@ _gst_invoke_croutine (OOP cFuncOOP,
 
   funcAddr = cobject_value (cFuncOOP);
   if (!funcAddr)
-    return (NULL);
+    return (nullptr);
 
   p_slot = pointer_map_insert (cif_cache, cFuncOOP);
   if (!*p_slot)
@@ -880,7 +880,7 @@ _gst_invoke_croutine (OOP cFuncOOP,
         case CDATA_SYMBOL:
         case CDATA_WSTRING:
 	  needPostprocessing = true;
-	  /* fall through */
+	  [[fallthrough]];
 
 	default:
 	  totalArgs++;
@@ -924,7 +924,7 @@ _gst_invoke_croutine (OOP cFuncOOP,
 
       if (!res)
         {
-          oop = NULL;
+          oop = nullptr;
 	  filledArgs = c_func_cur->arg_idx;
           goto out;
         }
@@ -1275,7 +1275,7 @@ smalltalk_to_c (OOP oop,
     }
 
   bad_type (class, cType);
-  return NULL;
+  return nullptr;
 }
 
 mst_Boolean
@@ -1475,7 +1475,7 @@ closure_msg_send (ffi_cif* cif, void* result, void** args, void* userdata)
     }
 
   desc = (gst_c_callable) OOP_TO_OBJ (callbackOOP);
-  resultOOP = _gst_nvmsg_send (desc->blockOOP, NULL, argsOOP, numArgs);
+  resultOOP = _gst_nvmsg_send (desc->blockOOP, nullptr, argsOOP, numArgs);
 
   desc = (gst_c_callable) OOP_TO_OBJ (callbackOOP);
   cType = IS_OOP (desc->returnTypeOOP) ? CDATA_COBJECT : TO_INT (desc->returnTypeOOP);
@@ -1565,7 +1565,7 @@ my_chown (const char *file, const char *user, const char *group)
 
       free (save_user);
       free (save_group);
-      save_user = save_group = NULL;
+      save_user = save_group = nullptr;
       return 0;
     }
 

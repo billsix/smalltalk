@@ -90,7 +90,6 @@ typedef struct table_info {
 
 #define YYPRINT(fp, tok, val) yyprint (fp, tok, &val)
 
-static int filprintf (Filament *fil, const char *format, ...);
 static void yyprint (FILE *fp, int tok, const YYSTYPE *val);
 static void yyerror (const char *s);
 static operation_info *define_operation (const char *name);
@@ -728,18 +727,6 @@ free_table (table_info *t)
   free (t);
 }
 
-int
-filprintf (Filament *fil, const char *format, ...)
-{
-  va_list ap;
-  STREAM *out = stream_new (fil, SNV_UNLIMITED, NULL, snv_filputc);
-  int result;
-  va_start (ap, format);
-  result = stream_vprintf (out, format, ap);
-  va_end (ap);
-  stream_delete (out);
-  return result;
-}
 
 int
 main ()

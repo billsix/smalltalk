@@ -141,7 +141,7 @@ static input_stream push_new_stream (stream_type type);
 
 /* The topmost stream in the stack, and the head of the linked list
    that implements the stack.  */
-static input_stream in_stream = NULL;
+static input_stream in_stream = nullptr;
 
 /* Poll FD until it is available for input (or until it returns
    POLLHUP) and then perform a read system call.  */
@@ -268,9 +268,9 @@ _gst_push_stream_oop (OOP oop)
 
   newStream = push_new_stream (STREAM_OOP);
   newStream->st_oop.oop = oop;
-  newStream->st_oop.buf = NULL;
-  newStream->st_oop.ptr = NULL;
-  newStream->st_oop.end = NULL;
+  newStream->st_oop.buf = nullptr;
+  newStream->st_oop.ptr = nullptr;
+  newStream->st_oop.end = nullptr;
   newStream->fileName = "a Smalltalk Stream";
 
   _gst_register_oop (oop);
@@ -339,8 +339,8 @@ push_new_stream (stream_type type)
   newStream->fileOffset = -1;
   newStream->type = type;
   newStream->freeFileName = false;
-  newStream->fileName = NULL;
-  newStream->prompt = NULL;
+  newStream->fileName = nullptr;
+  newStream->prompt = nullptr;
   newStream->fileOOP = _gst_nil_oop;
   newStream->prevStream = in_stream;
   in_stream = newStream;
@@ -826,7 +826,7 @@ _gst_process_stdin (const char *prompt)
   _gst_push_stdin_string ();
   if (isatty (0))
     in_stream->prompt = prompt;
-  _gst_parse_stream (NULL);
+  _gst_parse_stream (nullptr);
   _gst_pop_stream (true);
   _gst_non_interactive = true;
 }
@@ -852,7 +852,7 @@ _gst_process_file (const char *fileName, enum gst_file_dir dir)
 	printf ("Processing %s\n", f);
 
       _gst_push_unix_file (fd, f);
-      _gst_parse_stream (NULL);
+      _gst_parse_stream (nullptr);
       _gst_pop_stream (true);
       errno = 0;
     }

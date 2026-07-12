@@ -93,7 +93,6 @@ static void define_var (const char *id);
 static void define_field (const char *id, int bits);
 static char *extraction_code (int bits);
 static void emit_var_names (var_info *node, const char *prefix, const char *suffix, const char *next_prefix);
-static int filprintf (Filament *fil, const char *format, ...);
 static bytecode_info *get_bytecode (const char *name);
 
 int curr_bit_offset = 0, synthetic = 256;
@@ -304,18 +303,6 @@ bitfield:
 
 %%
 
-int
-filprintf (Filament *fil, const char *format, ...)
-{
-  va_list ap;
-  STREAM *out = stream_new (fil, SNV_UNLIMITED, NULL, snv_filputc);
-  int result;
-  va_start (ap, format);
-  result = stream_vprintf (out, format, ap);
-  va_end (ap);
-  stream_delete (out);
-  return result;
-}
 
 /* Advance the pointer by BITS bits and return the code to 
    extract those bits.  */

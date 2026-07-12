@@ -82,7 +82,10 @@ iconvWrapper (iconv_t handle, OOP readBufferOOP, int readPos,
   outbuf = &STRING_OOP_AT (writeBuffer, 1);
   outbytesleft = writeCount;
 
-  iconv (handle, &inbuf, &inbytesleft, &outbuf, &outbytesleft);
+  /* POSIX iconv's 2nd arg is `char **` (non-const) even though it does not
+     modify the bytes; inbuf points into a Smalltalk read buffer we treat as
+     const, so cast at the call.  GCC 14+ makes this mismatch a hard error.  */
+  iconv (handle, (char **) &inbuf, &inbytesleft, &outbuf, &outbytesleft);
   save_errno = errno;
   errno = 0;
 

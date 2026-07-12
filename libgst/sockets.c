@@ -117,7 +117,7 @@ myGetHostByAddr (char *addr, int len, int type)
 #endif
     }
   else
-    result = NULL;
+    result = nullptr;
   
   return (result);
 }
@@ -149,7 +149,7 @@ myGetHostName (void)
 
     ret = uname (&utsname);
     if (ret < 0)
-      return NULL;
+      return nullptr;
 
     strncpy (result, utsname.nodename, 128);
     result[127] = '\0';

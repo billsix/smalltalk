@@ -61,7 +61,7 @@
 #include "gstpub.h"
 
 VMProxy gst_interpreter_proxy = {
-  NULL, NULL, NULL,
+  nullptr, nullptr, nullptr,
 
   _gst_msg_send, _gst_vmsg_send, _gst_nvmsg_send, _gst_str_msg_send,
   _gst_msg_sendf,
@@ -99,8 +99,8 @@ VMProxy gst_interpreter_proxy = {
   _gst_oop_size, _gst_oop_at, _gst_oop_at_put,
 
   /* System objects.  */
-  NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-  NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
+  nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
 
   /* New in 2.3.  */
   _gst_wchar_to_oop, _gst_wstring_to_oop,

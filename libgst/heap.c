@@ -127,7 +127,7 @@ _gst_heap_create (PTR address, int size)
   hdp->base = _gst_osmem_reserve (address, size);
 
   if (!hdp->base)
-    return NULL;
+    return nullptr;
 
   /* Now try to map in the first page, copy the heap descriptor
      structure there, and arrange to return a pointer to this new copy. 
@@ -142,7 +142,7 @@ _gst_heap_create (PTR address, int size)
     }
   else
     {
-      hd = NULL;
+      hd = nullptr;
       _gst_osmem_release (hdp->base, hdp->areasize);
     }
 
@@ -170,7 +170,7 @@ _gst_heap_destroy (heap hd)
   else
     {
       _gst_osmem_release (mtemp.base, mtemp.areasize);
-      hd = NULL;
+      hd = nullptr;
     }
 
   return (hd);
@@ -191,7 +191,7 @@ PTR
 heap_sbrk_internal (struct heap * hdp,
 		    int size)
 {
-  char *result = NULL;
+  char *result = nullptr;
   size_t mapbytes;		/* Number of bytes to map */
   char *moveto;			/* Address where we wish to move "break 
 				   value" to */

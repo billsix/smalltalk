@@ -56,13 +56,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "snprintfv/filament.h"
-#include "snprintfv/printf.h"
+#include "gstprintf.h"
 
 extern int c_code_on_brace;
 extern int c_args_on_paren;
 
+/* C23 makes true/false keywords with the right values; the historical enum is
+   redundant and ill-formed there.  Keep it only for pre-C23 compilers.  */
+#if !defined __STDC_VERSION__ || __STDC_VERSION__ < 202311L
 enum { false, true };
+#endif
 
 /* genvm-scan.l declarations */
 int yylex (void);

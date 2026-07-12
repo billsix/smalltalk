@@ -111,9 +111,9 @@ typedef struct LangLookupEntryStruct
 }
 LangLookupEntry;
 
-extern char *locale_charset ();
-static OOP buildArray ();
-static const char *loadLocale ();
+extern char *locale_charset (void);
+static OOP buildArray (nl_item *nlitems, int count);
+static const char *loadLocale (OOP localeOOP, const char *string);
 
 static VMProxy *vmProxy;
 

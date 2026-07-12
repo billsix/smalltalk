@@ -271,7 +271,7 @@ static jmp_buf save_jmpbuf;
   ( (OOP)((intptr_t)(obj) + ot_delta) )
 
 
-struct oop_s *myOOPTable = NULL;
+struct oop_s *myOOPTable = nullptr;
 
 mst_Boolean
 _gst_save_to_file (const char *fileName)
@@ -301,7 +301,7 @@ _gst_save_to_file (const char *fileName)
         unlink (fileName);
       if (myOOPTable)
         xfree (myOOPTable);
-      myOOPTable = NULL;
+      myOOPTable = nullptr;
     }
   else
     save_errno = errno;
@@ -336,7 +336,7 @@ save_to_fd (int imageFd)
 #endif /* SNAPSHOT_TRACE */
 
   xfree (myOOPTable);
-  myOOPTable = NULL;
+  myOOPTable = nullptr;
 
   save_all_objects (imageFd);
 
@@ -593,7 +593,7 @@ load_normal_oops (int imageFd)
   OOP oop;
   int i;
 
-  gst_object object = NULL;
+  gst_object object = nullptr;
   size_t size = 0;
   mst_Boolean use_copy_on_write
     =
@@ -680,7 +680,7 @@ load_normal_oops (int imageFd)
   if (!use_copy_on_write)
     {
       buffer_read_free (imageFd);
-      return NULL;
+      return nullptr;
     }
   else
     return ((char *)object) + size;
@@ -900,7 +900,7 @@ buffer_read_init (int imageFd, int numBytes)
   buf_size = numBytes;
   buf = xmalloc (buf_size);
   buffer_fill (imageFd);
-  return NULL;
+  return nullptr;
 }
 
 void

@@ -2,29 +2,13 @@
   <name>LibSDL</name>
   <namespace>SDL</namespace>
 
+  <!-- SDL 3 binding (task 11).  The SDL-1.2-era files (SDL_video/events/keysym/
+       Display/EventSource/…) were removed: SDL 1.2 is gone and its surface-based
+       API has no SDL 3 counterpart.  This is a fresh minimal core. -->
   <filein>SDL.st</filein>
-  <filein>SDL_active.st</filein>
-  <filein>SDL_byteorder.st</filein>
-  <filein>SDL_cpuinfo.st</filein>
-  <filein>SDL_endian.st</filein>
-  <filein>SDL_error.st</filein>
-  <filein>SDL_events.st</filein>
-  <filein>SDL_joystick.st</filein>
-  <filein>SDL_keyboard.st</filein>
-  <filein>SDL_keysym.st</filein>
-  <filein>SDL_loadso.st</filein>
-  <filein>SDL_mouse.st</filein>
-  <filein>SDL_mutex.st</filein>
-  <filein>SDL_name.st</filein>
-  <filein>SDL_rwops.st</filein>
-  <filein>SDL_syswm.st</filein>
-  <filein>SDL_thread.st</filein>
-  <filein>SDL_timer.st</filein>
-  <filein>SDL_video.st</filein>
+  <filein>SDLVideo.st</filein>
+  <filein>SDLEvents.st</filein>
 
-  <filein>Display.st</filein>
-  <filein>EventSource.st</filein>
-
-  <library>libSDL</library>
+  <library>libSDL3</library>
   <module>sdl</module>
 </package>

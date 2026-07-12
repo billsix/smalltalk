@@ -104,7 +104,7 @@ mst_Boolean _gst_skip_compilation = false;
    _gst_prepare_execution_environment/_gst_finish_execution_environment.
    Most often, the caller does not care about the returned value,
    since it often is called from a radically different context.  */
-OOP _gst_last_returned_value = NULL;
+OOP _gst_last_returned_value = nullptr;
 
 
 
@@ -387,7 +387,7 @@ static void install_method (OOP methodOOP,
 static OOP termination_method;
 
 /* The linked list of attributes that are specified by the method.  */
-static method_attributes *method_attrs = NULL;
+static method_attributes *method_attrs = nullptr;
 
 
 /* Exit a really losing compilation */
@@ -562,7 +562,7 @@ _gst_execute_statements (OOP receiverOOP,
   if (_gst_had_error)		/* don't execute on error */
     {
       INC_RESTORE_POINTER (incPtr);
-      return NULL;
+      return nullptr;
     }
 
   INC_ADD_OOP (methodOOP);
@@ -583,7 +583,7 @@ _gst_execute_statements (OOP receiverOOP,
 
       /* send a message to NIL, which will find this synthetic method
          definition in Object and execute it */
-      resultOOP = _gst_nvmsg_send (receiverOOP, methodOOP, NULL, 0);
+      resultOOP = _gst_nvmsg_send (receiverOOP, methodOOP, nullptr, 0);
       INC_ADD_OOP (resultOOP);
 
       endTime = _gst_get_milli_time ();
@@ -1381,7 +1381,7 @@ compile_keyword_expr (tree_node expr,
         }
       else if (selector == _gst_to_do_symbol)
         {
-          if (compile_to_by_do (expr->v_expr.expression->v_list.value, NULL,
+          if (compile_to_by_do (expr->v_expr.expression->v_list.value, nullptr,
                                 expr->v_expr.expression->v_list.next->v_list.value))
             return;
         }
@@ -1452,7 +1452,7 @@ compile_while_loop (OOP selector,
   int finalJumpLen, finalJumpOfs, jumpAroundLen, jumpAroundOfs,
       oldJumpAroundLen;
   int whileCondLen;
-  bc_vector receiverExprCodes, whileExprCodes = NULL;
+  bc_vector receiverExprCodes, whileExprCodes = nullptr;
   mst_Boolean colon, whileTrue;
 
   colon = (expr->v_expr.expression != NULL);
@@ -1628,7 +1628,7 @@ compile_to_by_do (tree_node to,
   int jumpAroundOfs, oldJumpAroundLen, jumpAroundLen;
   int finalJumpOfs, finalJumpLen;
   int index;
-  bc_vector loopExprCodes, stepCodes = NULL;	/* initialize to please 
+  bc_vector loopExprCodes, stepCodes = nullptr;	/* initialize to please 
 						   gcc */
 
   if (block->nodeType != TREE_BLOCK_NODE)
@@ -2636,7 +2636,7 @@ _gst_make_new_method (int numArgs,
       numTemps = 0;
 
       _gst_free_bytecodes (bytecodes);
-      bytecodes = NULL;
+      bytecodes = nullptr;
 
       /* Check if returning a literal from a push special or push integer
          bytecode.  */
@@ -2690,7 +2690,7 @@ _gst_make_new_method (int numArgs,
 				sourceCode, categoryOOP);
   INC_ADD_OOP (methodDesc);
 
-  method_attrs = NULL;
+  method_attrs = nullptr;
 
   method = method_new (header, literalsOOP, bytecodes, class, methodDesc);
   INC_RESTORE_POINTER (incPtr);

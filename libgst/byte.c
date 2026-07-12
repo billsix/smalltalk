@@ -197,7 +197,7 @@ _gst_get_bytecodes (void)
   bc_vector curBytecodes;
 
   curBytecodes = _gst_cur_bytecodes;
-  _gst_cur_bytecodes = NULL;
+  _gst_cur_bytecodes = nullptr;
 
   return (curBytecodes);
 }

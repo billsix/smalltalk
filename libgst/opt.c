@@ -231,10 +231,10 @@ _gst_is_simple_return (bc_vector bytecodes,
 {
   gst_uchar *bytes;
   int maybe = MTH_NORMAL;
-  OOP maybe_object = NULL;
+  OOP maybe_object = nullptr;
   int i;
 
-  *literalOOP = NULL;
+  *literalOOP = nullptr;
   if (bytecodes == NULL)
     return (MTH_NORMAL);
 
@@ -801,7 +801,7 @@ optimize_basic_block (gst_uchar *from,
 	      continue;
 	    }
 
-	  /* fall through to other pushes.  */
+	  [[fallthrough]];		/* to other pushes */
 
         case PUSH_OUTER_TEMP:
         case PUSH_INTEGER:
@@ -959,7 +959,7 @@ _gst_compute_stack_positions (gst_uchar * bp,
   ALLOCA_BASIC_BLOCK (bb_start, 0, bp, 0);
   ALLOCA_BASIC_BLOCK (bb_start + size, 0, bp + size, 0);
   bb_first = bb_start[0];
-  bb_first->next = NULL;
+  bb_first->next = nullptr;
 
   /* First build the pointers to the basic blocks into BB_START.  Then use
      of a worklist here is only to find a correct order for visiting the
@@ -967,7 +967,7 @@ _gst_compute_stack_positions (gst_uchar * bp,
      works transparently when we have a return in the middle of the method.
      Then the basic block is ending, yet it might be that the stack height
      for the next bytecode is already known!!! */
-  for (susp_head = NULL, worklist = bb_first; worklist; )
+  for (susp_head = nullptr, worklist = bb_first; worklist; )
     {
       int curr_sp = worklist->sp;
       bp = worklist->bp;
@@ -1126,7 +1126,7 @@ _gst_compute_stack_positions (gst_uchar * bp,
 	{
 	  worklist = susp_head;
 	  susp_head = susp_head->next;
-	  worklist->next = NULL;
+	  worklist->next = nullptr;
 	  if (!susp_head)
 	    susp_tail = &susp_head;
 	}
@@ -1287,7 +1287,7 @@ void
 _gst_verify_sent_method (OOP methodOOP)
 {
   const char *error;
-  error = _gst_verify_method (methodOOP, NULL, 0);
+  error = _gst_verify_method (methodOOP, nullptr, 0);
 
   if (error)
     {
@@ -1315,10 +1315,10 @@ _gst_verify_method (OOP methodOOP, int *num_outer_temps, int depth)
   OOP *literals, methodClass, last_used_literal;
   basic_block_item **bb_start, *bb_first, *worklist, *susp_head,
     **susp_tail = &susp_head;
-  partially_constructed_array *arrays = NULL, *arrays_pool = NULL;
+  partially_constructed_array *arrays = nullptr, *arrays_pool = nullptr;
 
   if (IS_OOP_VERIFIED (methodOOP))
-    return (NULL);
+    return (nullptr);
 
   size = NUM_INDEXABLE_FIELDS (methodOOP);
   bp = GET_METHOD_BYTECODES (methodOOP);
@@ -1344,17 +1344,17 @@ _gst_verify_method (OOP methodOOP, int *num_outer_temps, int depth)
 	case MTH_USER_DEFINED:
 	case MTH_RETURN_SELF:
 	  methodOOP->flags |= F_VERIFIED;
-	  return (NULL);
+	  return (nullptr);
 
 	case MTH_RETURN_INSTVAR:
 	  CHECK_REC_VAR (0, header.primitiveIndex);
 	  methodOOP->flags |= F_VERIFIED;
-	  return (NULL);
+	  return (nullptr);
 
 	case MTH_RETURN_LITERAL:
 	  CHECK_LITERAL (0);
 	  methodOOP->flags |= F_VERIFIED;
-	  return (NULL);
+	  return (nullptr);
         }
     }
   else if (OOP_CLASS (methodOOP) == _gst_compiled_block_class)
@@ -1365,7 +1365,7 @@ _gst_verify_method (OOP methodOOP, int *num_outer_temps, int depth)
       /* If we're verifying a block but not from a nested call,
 	 restart from the top-level method.  */
       if (header.clean != 0 && depth == 0)
-	return _gst_verify_method (GET_BLOCK_METHOD (methodOOP), NULL, 0);
+	return _gst_verify_method (GET_BLOCK_METHOD (methodOOP), nullptr, 0);
 
       num_temps = header.numArgs + header.numTemps;
       stack_depth = header.depth << DEPTH_SCALE;
@@ -1399,7 +1399,7 @@ _gst_verify_method (OOP methodOOP, int *num_outer_temps, int depth)
   ALLOCA_BASIC_BLOCK(bb_start, stack_depth, bp, num_temps);
   ALLOCA_BASIC_BLOCK(bb_start + size, stack_depth, bp + size, num_temps);
   bb_first = bb_start[0];
-  bb_first->next = NULL;
+  bb_first->next = nullptr;
 
   /* First build the pointers to the basic blocks into BB_START.  The use
      of a worklist here is only to find a correct order for visiting the
@@ -1407,7 +1407,7 @@ _gst_verify_method (OOP methodOOP, int *num_outer_temps, int depth)
      works transparently when we have a return in the middle of the method.
      Then the basic block is ending, yet it might be that the stack height
      for the next bytecode is already known!!! */
-  for (susp_head = NULL, worklist = bb_first; worklist; )
+  for (susp_head = nullptr, worklist = bb_first; worklist; )
     {
       int curr_sp = worklist->sp;
       bp = worklist->bp;
@@ -1629,7 +1629,7 @@ _gst_verify_method (OOP methodOOP, int *num_outer_temps, int depth)
 	{
 	  worklist = susp_head;
 	  susp_head = susp_head->next;
-	  worklist->next = NULL;
+	  worklist->next = nullptr;
 	  if (!susp_head)
 	    susp_tail = &susp_head;
 	}
@@ -1656,7 +1656,7 @@ _gst_verify_method (OOP methodOOP, int *num_outer_temps, int depth)
 #ifdef DEBUG_VERIFIER
       printf ("Executing basic block at %d:\n", bb_start - bb_first->bb);
 #endif
-      last_used_literal = NULL;
+      last_used_literal = nullptr;
 
       do
 	{
@@ -1897,6 +1897,6 @@ _gst_verify_method (OOP methodOOP, int *num_outer_temps, int depth)
 #endif /* !NO_VERIFIER */
 
   methodOOP->flags |= F_VERIFIED;
-  return (NULL);
+  return (nullptr);
 }
 

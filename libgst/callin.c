@@ -97,7 +97,7 @@ _gst_va_msg_send (OOP receiver,
   int numArgs;
 
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
 #ifdef __va_copy
   __va_copy (save, ap);
@@ -139,7 +139,7 @@ _gst_vmsg_send (OOP receiver,
   int numArgs;
 
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   for (numArgs = 0; args[numArgs]; numArgs++);
 
@@ -174,7 +174,7 @@ _gst_va_msg_sendf (PTR resultPtr,
   mst_Boolean receiver_is_block = false;
 
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   incPtr = INC_SAVE_POINTER ();
 
@@ -200,7 +200,7 @@ _gst_va_msg_sendf (PTR resultPtr,
   *s = '\0';
 
   if (receiver_is_block)
-    selector = NULL;
+    selector = nullptr;
   else
     selector = _gst_intern_string (selectorBuf);
 
@@ -324,7 +324,7 @@ _gst_va_msg_sendf (PTR resultPtr,
 
 	case 's':
 	  *(char **) resultPtr =
-	    IS_NIL (result) ? NULL : (char *) _gst_to_cstring (result);
+	    IS_NIL (result) ? nullptr : (char *) _gst_to_cstring (result);
 	  break;
 
 	case 'b':
@@ -356,7 +356,7 @@ _gst_va_msg_sendf (PTR resultPtr,
 
 	case 'W':
 	  *(wchar_t **) resultPtr =
-	    IS_NIL (result) ? NULL : _gst_to_wide_cstring (result);
+	    IS_NIL (result) ? nullptr : _gst_to_wide_cstring (result);
 	  break;
 
 	case 'o':
@@ -397,10 +397,10 @@ void
 _gst_eval_code (const char *str)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   _gst_push_cstring (str);
-  _gst_parse_stream (NULL);
+  _gst_parse_stream (nullptr);
   _gst_pop_stream (true);
 }
 
@@ -411,10 +411,10 @@ _gst_eval_expr (const char *str)
   OOP result;
 
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   _gst_push_cstring (str);
-  _gst_parse_stream (NULL);
+  _gst_parse_stream (nullptr);
   _gst_pop_stream (true);
   result = _gst_last_returned_value;
   INC_ADD_OOP (result);
@@ -457,11 +457,11 @@ _gst_class_name_to_oop (const char *name)
   char *s, *p, *prev_p;
 
   if (!name || !*name)
-    return NULL;
+    return nullptr;
 
   s = strdup (name);
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   result = _gst_smalltalk_dictionary;
   for (p = s; (prev_p = strsep (&p, ".")) != NULL; )
@@ -469,7 +469,7 @@ _gst_class_name_to_oop (const char *name)
       key = _gst_intern_string (prev_p);
       result = dictionary_at (result, key);
       if (IS_NIL (result))
-	return NULL;
+	return nullptr;
     }
 
   free (s);
@@ -481,7 +481,7 @@ OOP
 _gst_uint_to_oop (unsigned long int i)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return (FROM_C_ULONG (i));
 }
@@ -490,7 +490,7 @@ OOP
 _gst_int_to_oop (long int i)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return (FROM_C_LONG (i));
 }
@@ -499,7 +499,7 @@ OOP
 _gst_id_to_oop (long int i)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return (OOP_AT (i));
 }
@@ -520,7 +520,7 @@ OOP
 _gst_bool_to_oop (int b)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (b)
     return (_gst_true_oop);
@@ -533,7 +533,7 @@ OOP
 _gst_char_to_oop (char c)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return (CHAR_OOP_AT (c));
 }
@@ -542,7 +542,7 @@ OOP
 _gst_wchar_to_oop (wchar_t wc)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return (char_new (wc));
 }
@@ -554,7 +554,7 @@ OOP
 _gst_string_to_oop (const char *str)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (str == NULL)
     return (_gst_nil_oop);
@@ -566,7 +566,7 @@ OOP
 _gst_wstring_to_oop (const wchar_t *str)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (str == NULL)
     return (_gst_nil_oop);
@@ -579,7 +579,7 @@ _gst_byte_array_to_oop (const char *str,
 			int n)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (str == NULL)
     return (_gst_nil_oop);
@@ -591,7 +591,7 @@ OOP
 _gst_symbol_to_oop (const char *str)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (str == NULL)
     return (_gst_nil_oop);
@@ -605,7 +605,7 @@ OOP
 _gst_c_object_to_oop (PTR co)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (co == NULL)
     return (_gst_nil_oop);
@@ -617,7 +617,7 @@ void
 _gst_set_c_object (OOP oop, PTR co)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   set_cobject_value (oop, co);
 }
@@ -635,7 +635,7 @@ long
 _gst_oop_to_c (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (IS_C_LONG (oop) || IS_C_ULONG (oop))
     return (TO_C_LONG (oop));
@@ -662,7 +662,7 @@ long
 _gst_oop_to_int (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return (TO_C_LONG (oop));
 }
@@ -671,7 +671,7 @@ long
 _gst_oop_to_id (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return (OOP_INDEX (oop));
 }
@@ -680,7 +680,7 @@ double
 _gst_oop_to_float (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (IS_INT (oop))
     return (TO_INT (oop));
@@ -698,7 +698,7 @@ long double
 _gst_oop_to_long_double (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (IS_INT (oop))
     return (TO_INT (oop));
@@ -716,7 +716,7 @@ int
 _gst_oop_to_bool (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return (oop == _gst_true_oop);
 }
@@ -725,7 +725,7 @@ char
 _gst_oop_to_char (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return (CHAR_OOP_VALUE (oop));
 }
@@ -734,7 +734,7 @@ wchar_t
 _gst_oop_to_wchar (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return (CHAR_OOP_VALUE (oop));
 }
@@ -743,10 +743,10 @@ char *
 _gst_oop_to_string (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (IS_NIL (oop))
-    return (NULL);
+    return (nullptr);
   else
     return ((char *) _gst_to_cstring (oop));
 }
@@ -755,10 +755,10 @@ wchar_t *
 _gst_oop_to_wstring (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (IS_NIL (oop))
-    return (NULL);
+    return (nullptr);
   else
     return ((wchar_t *) _gst_to_wide_cstring (oop));
 }
@@ -767,10 +767,10 @@ char *
 _gst_oop_to_byte_array (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (IS_NIL (oop))
-    return (NULL);
+    return (nullptr);
   else
     return ((char *) _gst_to_byte_array (oop));
 }
@@ -779,7 +779,7 @@ PTR
 _gst_oop_to_c_object (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (IS_NIL (oop))
     return (NULL);
@@ -791,7 +791,7 @@ OOP
 _gst_get_object_class (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return OOP_INT_CLASS (oop);
 }
@@ -800,7 +800,7 @@ OOP
 _gst_get_superclass (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   /* Quick tests for "class-ness".  */
   assert (IS_OOP (oop));
@@ -814,7 +814,7 @@ mst_Boolean
 _gst_class_is_kind_of (OOP candidate, OOP superclass)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   /* Quick tests for "class-ness".  */
   assert (IS_OOP (candidate) && IS_OOP (superclass));
@@ -836,7 +836,7 @@ _gst_object_is_kind_of (OOP candidate, OOP superclass)
 {
   OOP its_class;
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   if (IS_INT (candidate))
     {
@@ -863,16 +863,16 @@ OOP
 _gst_perform (OOP receiver, OOP selector)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
-  return _gst_nvmsg_send (receiver, selector, NULL, 0);
+  return _gst_nvmsg_send (receiver, selector, nullptr, 0);
 }
 
 OOP
 _gst_perform_with (OOP receiver, OOP selector, OOP arg)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return _gst_nvmsg_send (receiver, selector, &arg, 1);
 }
@@ -881,7 +881,7 @@ mst_Boolean
 _gst_class_implements_selector (OOP classOOP, OOP selector)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   assert (IS_OOP (classOOP));
   assert (OOP_CLASS (classOOP) == _gst_behavior_class
@@ -895,7 +895,7 @@ _gst_class_can_understand (OOP classOOP, OOP selector)
 {
   method_cache_entry dummy;
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   /* Quick test for "class-ness".  */
   assert (IS_OOP (classOOP));
@@ -910,7 +910,7 @@ _gst_responds_to (OOP oop, OOP selector)
 {
   method_cache_entry dummy;
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return _gst_find_method (OOP_INT_CLASS (oop), selector, &dummy);
 }
@@ -919,7 +919,7 @@ size_t
 _gst_oop_size (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return NUM_INDEXABLE_FIELDS (oop);
 }
@@ -929,7 +929,7 @@ _gst_oop_at (OOP oop, size_t index)
 {
   OOP result;
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   result = index_oop (oop, index + 1);
   assert (result);
@@ -941,7 +941,7 @@ _gst_oop_at_put (OOP oop, size_t index, OOP new)
 {
   OOP old;
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   old = index_oop (oop, index + 1);
   assert (old);
@@ -953,7 +953,7 @@ void *
 _gst_oop_indexed_base (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return &OOP_TO_OBJ (oop)->data[OOP_FIXED_FIELDS (oop)];
 }
@@ -962,7 +962,7 @@ enum gst_indexed_kind
 _gst_oop_indexed_kind (OOP oop)
 {
   if (!_gst_smalltalk_initialized)
-    _gst_initialize (NULL, NULL, GST_NO_TTY);
+    _gst_initialize (nullptr, nullptr, GST_NO_TTY);
 
   return OOP_INSTANCE_SPEC (oop) & ISP_INDEXEDVARS;
 }
@@ -980,7 +980,7 @@ _gst_register_oop (OOP oop)
 {
   rb_node_t **p = (rb_node_t **) &oop_registry_root;
   oop_registry *node;
-  oop_registry *entry = NULL;
+  oop_registry *entry = nullptr;
 
   if (!oop || IS_NIL (oop))
     return (oop);
@@ -1002,7 +1002,7 @@ _gst_register_oop (OOP oop)
 
   node = (oop_registry *) xmalloc(sizeof(oop_registry));
   node->rb.rb_parent = (rb_node_t *) entry;
-  node->rb.rb_left = node->rb.rb_right = NULL;
+  node->rb.rb_left = node->rb.rb_right = nullptr;
   node->usage = 1;
   node->oop = oop;
   *p = &(node->rb);
@@ -1044,7 +1044,7 @@ _gst_register_oop_array (OOP **first, OOP **last)
 {
   rb_node_t **p = (rb_node_t **) &oop_array_registry_root;
   oop_array_registry *node;
-  oop_array_registry *entry = NULL;
+  oop_array_registry *entry = nullptr;
 
   while (*p)
     {
@@ -1060,7 +1060,7 @@ _gst_register_oop_array (OOP **first, OOP **last)
 
   node = (oop_array_registry *) xmalloc(sizeof(oop_array_registry));
   node->rb.rb_parent = (rb_node_t *) entry;
-  node->rb.rb_left = node->rb.rb_right = NULL;
+  node->rb.rb_left = node->rb.rb_right = nullptr;
   node->usage = 1;
   node->first = first;
   node->last = last;

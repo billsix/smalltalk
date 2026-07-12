@@ -1,0 +1,5 @@
+# GNU Smalltalk's C follows GNU style. Base clang-format on that so `make format`
+# normalizes edited files without wholesale-reflowing the legacy tree.
+BasedOnStyle: GNU
+IndentWidth: 2
+ColumnLimit: 79

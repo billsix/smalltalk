@@ -58,7 +58,7 @@
 
 /* This variable holds the base of the buffer maintained by this
    module.  */
-static char *buf_base = NULL;
+static char *buf_base = nullptr;
 
 /* This variable holds the size of the currently filled part of the
    buffer.  */

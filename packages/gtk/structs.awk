@@ -50,6 +50,15 @@ BEGIN {
   known_parent["GOptionGroup"] = "CObject"
   known_parent["GDate"] = "CObject"
 
+  # GTK 2 rooted its widget tree at GtkObject (mapped to GLib.GObject above); GTK 3
+  # removed GtkObject and roots GtkWidget at GInitiallyUnowned < GObject, both of
+  # which now appear in the parsed gobject headers.  Left alone the codegen would
+  # emit GObject as GTypeInstance's child in the GTK namespace, shadowing
+  # GLib.GObject and cutting every widget off from GLib's signal/property methods
+  # (connectSignal:, …).  Root the GTK-side GObject at GLib.GObject so the whole
+  # widget tree (…-> GInitiallyUnowned -> GObject -> GLib.GObject) inherits them.
+  known_parent["GObject"] = "GLib.GObject"
+
   # Here starts the class hierarchy
   emitted["CObject"] = ""
   emitted["GLib.GObject"] = ""

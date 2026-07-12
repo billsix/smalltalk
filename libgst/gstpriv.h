@@ -117,6 +117,28 @@
 #include "gst.h"
 #include "md-config.h"
 
+/* C23 compile-time invariants for the object model.  These pin the size/layout
+   assumptions the VM is built on so a violation is a build error, not a runtime
+   crash.  (Added after a C23 port bug: making mst_Boolean a 1-byte `bool`
+   silently corrupted state at runtime — the width assertion below now catches
+   that class of mistake up front.)  Guarded to C23, where `static_assert` is a
+   keyword; pre-C23 compilers skip them (and always use the int-width enum).  */
+#if defined __STDC_VERSION__ && __STDC_VERSION__ >= 202311L
+static_assert (sizeof (OOP) == sizeof (void *),
+	       "an OOP is an indirect pointer; it must be pointer-sized");
+static_assert (sizeof (long) == sizeof (void *),
+	       "tagged-integer arithmetic and oop_s.flags assume long is "
+	       "pointer-width (the 'FIXME, use uintptr_t' in gst.h)");
+static_assert (sizeof (gst_object_header) == 2 * sizeof (OOP),
+	       "the object header is exactly two words (objSize, objClass) "
+	       "with no padding; OBJ_HEADER_SIZE_WORDS depends on it");
+#ifndef __cplusplus
+static_assert (sizeof (mst_Boolean) == sizeof (int),
+	       "the VM stores/passes mst_Boolean assuming int width; a 1-byte "
+	       "bool corrupts object state under reflection");
+#endif
+#endif
+
 /* Convenience macros to test the versions of GCC.  Note - they won't
    work for GCC1, since the _MINOR macros were not defined then, but
    we don't have anything interesting to test for that. :-) */
@@ -588,7 +610,7 @@ extern OOP _gst_nil_oop
 
 /* Include this last, it has the bad habit of #defining printf
    and this fools gcc's __attribute__ (format) */
-#include "snprintfv/printf.h"
+#include "gstprintf.h"
 
 #undef obstack_init
 #define obstack_init(h)                                         \

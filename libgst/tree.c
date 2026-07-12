@@ -130,7 +130,7 @@ tree_node
 _gst_make_array_elt (YYLTYPE *location,
 		     tree_node elt)
 {
-  return (make_list_node (location, TREE_ARRAY_ELT_LIST, NULL, elt));
+  return (make_list_node (location, TREE_ARRAY_ELT_LIST, nullptr, elt));
 }
 
 
@@ -151,7 +151,7 @@ _gst_make_method (YYLTYPE *location,
   result = make_tree_node (location, TREE_METHOD_NODE);
   if (!selectorExpr)
     selectorExpr = _gst_make_unary_expr (location,
-					 NULL, "executeStatements");
+					 nullptr, "executeStatements");
 
   result->v_method.endPos = endLocation->file_offset;
   result->v_method.selectorExpr = selectorExpr;
@@ -171,7 +171,7 @@ _gst_make_cascaded_message (YYLTYPE *location,
 		     tree_node messageExpr,
 			    tree_node cascadedMessages)
 {
-  return (make_expr_node (location, TREE_CASCADE_EXPR, messageExpr, NULL,
+  return (make_expr_node (location, TREE_CASCADE_EXPR, messageExpr, nullptr,
 			  cascadedMessages));
 }
 
@@ -186,7 +186,7 @@ _gst_make_unary_expr (YYLTYPE *location,
   /* selectors, being interned symbols, don't need to be incubated --
      symbols once created are always referenced */
   selector = _gst_intern_string (unarySelectorExpr);
-  return (make_expr_node (location, TREE_UNARY_EXPR, receiver, selector, NULL));
+  return (make_expr_node (location, TREE_UNARY_EXPR, receiver, selector, nullptr));
 }
 
 tree_node
@@ -194,7 +194,7 @@ _gst_intern_ident (YYLTYPE *location,
 		   const char *ident)
 {
   return (make_expr_node
-	  (location, TREE_SYMBOL_NODE, NULL, _gst_intern_string (ident), NULL));
+	  (location, TREE_SYMBOL_NODE, nullptr, _gst_intern_string (ident), nullptr));
 }
 
 tree_node
@@ -202,7 +202,7 @@ _gst_make_return (YYLTYPE *location,
 		  tree_node expression)
 {
   return (make_expr_node
-	  (location, TREE_RETURN_EXPR, expression, _gst_nil_oop, NULL));
+	  (location, TREE_RETURN_EXPR, expression, _gst_nil_oop, nullptr));
 }
 
 tree_node
@@ -227,14 +227,14 @@ tree_node
 _gst_make_statement_list (YYLTYPE *location,
 			  tree_node expression)
 {
-  return (make_list_node (location, TREE_STATEMENT_LIST, NULL, expression));
+  return (make_list_node (location, TREE_STATEMENT_LIST, nullptr, expression));
 }
 
 tree_node
 _gst_make_attribute_list (YYLTYPE *location,
 		          tree_node constant)
 {
-  return (make_list_node (location, TREE_ATTRIBUTE_LIST, NULL, constant));
+  return (make_list_node (location, TREE_ATTRIBUTE_LIST, nullptr, constant));
 }
 
 tree_node
@@ -260,7 +260,7 @@ tree_node
 _gst_make_assignment_list (YYLTYPE *location,
 		     tree_node variable)
 {
-  return (make_list_node (location, TREE_VAR_ASSIGN_LIST, NULL, variable));
+  return (make_list_node (location, TREE_VAR_ASSIGN_LIST, nullptr, variable));
 }
 
 
@@ -281,7 +281,7 @@ tree_node
 _gst_make_message_list (YYLTYPE *location,
 		        tree_node messageElt)
 {
-  return (make_list_node (location, TREE_MESSAGE_LIST, NULL, messageElt));
+  return (make_list_node (location, TREE_MESSAGE_LIST, nullptr, messageElt));
 }
 
 tree_node
@@ -303,7 +303,7 @@ tree_node
 _gst_make_variable (YYLTYPE *location,
 		    const char *name)
 {
-  return (make_list_node (location, TREE_VARIABLE_NODE, name, NULL));
+  return (make_list_node (location, TREE_VARIABLE_NODE, name, nullptr));
 }
 
 
@@ -538,7 +538,7 @@ make_list_node (YYLTYPE *location,
   result = make_tree_node (location, nodeType);
   result->v_list.name = name;
   result->v_list.value = value;
-  result->v_list.next = NULL;
+  result->v_list.next = nullptr;
   result->v_list.nextAddr = &result->v_list.next;
   return (result);
 }

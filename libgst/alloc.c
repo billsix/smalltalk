@@ -113,7 +113,7 @@ static unsigned short freelist_size[NUM_FREELISTS + 1] = {
 
 static unsigned short sztable[MAX_SMALL_OBJ_SIZE + 1];
 
-static heap_block *heap_prim_freelist = NULL;
+static heap_block *heap_prim_freelist = nullptr;
 static size_t max_small_object_size;
 static size_t pagesize;
 
@@ -147,7 +147,7 @@ init_heap (heap_data *h, size_t heap_allocation_size, size_t heap_limit)
     }
 
   for (i = 0; freelist_size[i] > 0; i++)
-    h->freelist[i] = NULL;
+    h->freelist[i] = nullptr;
 
   h->heap_allocation_size = (heap_allocation_size
 			     ? ROUNDUPPAGESIZE (heap_allocation_size)
@@ -156,10 +156,10 @@ init_heap (heap_data *h, size_t heap_allocation_size, size_t heap_limit)
   h->mmap_count = 0;
   h->heap_total = 0;
   h->probes = h->splits = h->matches = h->failures = 0;
-  h->after_allocating = NULL;
-  h->after_prim_allocating = NULL;
-  h->before_prim_freeing = NULL;
-  h->nomemory = NULL;
+  h->after_allocating = nullptr;
+  h->after_prim_allocating = nullptr;
+  h->before_prim_freeing = nullptr;
+  h->nomemory = nullptr;
 }
 
 
@@ -234,7 +234,7 @@ rerun:
       blk = heap_large_block (h, nsz);
       nsz += LARGE_OBJ_HEADER_SIZE;
       nsz = ROUNDUPPAGESIZE (nsz);
-      if (blk == 0)
+      if (blk == nullptr)
         goto nospace;
 
       mem = (heap_freeobj *) blk->vLarge.data;
@@ -423,7 +423,7 @@ heap_small_block (heap_data *h, size_t sz)
   int nr;
   info = heap_primitive_alloc (h, pagesize);
   if (!info)
-    return (NULL);
+    return (nullptr);
 
   /* Calculate number of objects in this block */
   nr = (pagesize - SMALL_OBJ_HEADER_SIZE) / sz;
@@ -436,7 +436,7 @@ heap_small_block (heap_data *h, size_t sz)
   for (i = nr - 1; i >= 0; i--)
     SMALL2FREE (info, i)->next = SMALL2FREE (info, i + 1);
 
-  SMALL2FREE (info, nr - 1)->next = 0;
+  SMALL2FREE (info, nr - 1)->next = nullptr;
   info->vSmall.free = SMALL2FREE (info, 0);
 
   return (info);
@@ -455,7 +455,7 @@ heap_large_block (heap_data *h, size_t sz)
 
   info = heap_primitive_alloc (h, msz);
   if (!info)
-    return (NULL);
+    return (nullptr);
 
   info->size = msz - LARGE_OBJ_HEADER_SIZE;
   return (info);
@@ -474,7 +474,7 @@ heap_primitive_alloc (heap_data *h, size_t sz)
      we're run out.  */
   if (h->heap_limit && h->heap_total <= h->heap_limit
       && h->heap_total + sz > h->heap_limit)
-    return (NULL);
+    return (nullptr);
 
 #ifndef OPTIMIZE
   if (sz & (pagesize - 1))
@@ -546,7 +546,7 @@ heap_primitive_alloc (heap_data *h, size_t sz)
     }
 
   /* Nothing found on free list */
-  return (NULL);
+  return (nullptr);
 }
 
 
@@ -586,7 +586,7 @@ heap_add_to_free_list (heap_data *h, heap_block *mem)
     abort ();
 #endif
 
-  if (mem < heap_prim_freelist || heap_prim_freelist == 0)
+  if (mem < heap_prim_freelist || heap_prim_freelist == nullptr)
     {
       /* If this block is directly before the first block on the
          freelist, merge it into that block.  Otherwise just
@@ -605,7 +605,7 @@ heap_add_to_free_list (heap_data *h, heap_block *mem)
 
   /* Search the freelist for the logical place to put this block */
   lptr = heap_prim_freelist;
-  while (lptr->vFree.next != 0)
+  while (lptr->vFree.next != nullptr)
     {
 #ifndef OPTIMIZE
       if (lptr->size & (pagesize - 1))
@@ -654,7 +654,7 @@ heap_add_to_free_list (heap_data *h, heap_block *mem)
 
   /* If 'mem' goes directly after the last block, merge it in.
      Otherwise, just add in onto the list at the end.  */
-  mem->vFree.next = NULL;
+  mem->vFree.next = nullptr;
   if (BLOCKEND (lptr) == mem)
     lptr->size += mem->size;
   else
@@ -683,12 +683,12 @@ heap_system_alloc (heap_data *h, size_t sz)
 PTR
 morecore (size_t size)
 {
-  heap just_allocated_heap = NULL;
+  heap just_allocated_heap = nullptr;
 
   /* _gst_heap_sbrk is actually the same as sbrk as long as
      current_heap is NULL.  But we cannot do that unless we
      can replace malloc (which we cannot do on MacOS X, see above).  */
-  static heap current_heap = NULL;
+  static heap current_heap = nullptr;
 
   if (current_heap == NULL)
     {
