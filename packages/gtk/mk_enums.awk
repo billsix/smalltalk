@@ -91,10 +91,18 @@ END {
   for (i = 0; i < m; i++)
     {
       $0 = enums[i]
-      print print_methodsFor($1, $2)
-      while(n < $3)
-        print decl[n++]
-      print print_end_of_category()
+      # Skip enums with no members: modern glib/gtk headers contain a few
+      # anonymous/misparsed enums that would otherwise emit an empty
+      # `!enumerations class methodsFor: 'N'!` stanza on the undefined class
+      # `enumerations` — which aborts the gst filein.  An enum contributing no
+      # accessor methods has nothing to bind, so drop the whole stanza.
+      if ($3 > n)
+        {
+          print print_methodsFor($1, $2)
+          while(n < $3)
+            print decl[n++]
+          print print_end_of_category()
+        }
     }
 
   print print_methodsFor("GValue", "fundamental types")

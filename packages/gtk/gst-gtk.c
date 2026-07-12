@@ -205,85 +205,125 @@ tree_store_set_oop (GtkTreeStore *store,
 }
 
 
-/* Wrappers for macros and missing accessor functions.  */
+/* Wrappers for macros and missing accessor functions.  GTK 3 made GtkWidget /
+   GtkDialog / GtkScrolledWindow / GtkAdjustment opaque and removed the
+   GTK_WIDGET_* flag macros, so these are re-expressed with the GTK 3 accessors.
+   The legacy GtkWidgetFlags bit values (stable across the GTK 2 series) are kept
+   so the numeric flags the Smalltalk side historically used still round-trip. */
+enum {
+  LEGACY_GTK_TOPLEVEL    = 1 << 4,
+  LEGACY_GTK_NO_WINDOW   = 1 << 5,
+  LEGACY_GTK_REALIZED    = 1 << 6,
+  LEGACY_GTK_MAPPED      = 1 << 7,
+  LEGACY_GTK_VISIBLE     = 1 << 8,
+  LEGACY_GTK_SENSITIVE   = 1 << 9,
+  LEGACY_GTK_CAN_FOCUS   = 1 << 11,
+  LEGACY_GTK_HAS_FOCUS   = 1 << 12,
+  LEGACY_GTK_CAN_DEFAULT = 1 << 13,
+  LEGACY_GTK_HAS_DEFAULT = 1 << 14
+};
 
 static GdkWindow *
 widget_get_window (GtkWidget *widget)
 {
-  return widget->window;
+  return gtk_widget_get_window (widget);
 }
 
 static int
 widget_get_state (GtkWidget *widget)
 {
-  return GTK_WIDGET_STATE (widget);
+  return gtk_widget_get_state (widget);
 }
 
 static int
 widget_get_flags (GtkWidget *widget)
 {
-  return GTK_WIDGET_FLAGS (widget);
+  int f = 0;
+  if (gtk_widget_get_visible (widget))     f |= LEGACY_GTK_VISIBLE;
+  if (gtk_widget_get_realized (widget))    f |= LEGACY_GTK_REALIZED;
+  if (gtk_widget_get_mapped (widget))      f |= LEGACY_GTK_MAPPED;
+  if (gtk_widget_get_sensitive (widget))   f |= LEGACY_GTK_SENSITIVE;
+  if (gtk_widget_get_can_focus (widget))   f |= LEGACY_GTK_CAN_FOCUS;
+  if (gtk_widget_has_focus (widget))       f |= LEGACY_GTK_HAS_FOCUS;
+  if (gtk_widget_get_can_default (widget)) f |= LEGACY_GTK_CAN_DEFAULT;
+  if (gtk_widget_has_default (widget))     f |= LEGACY_GTK_HAS_DEFAULT;
+  if (gtk_widget_is_toplevel (widget))     f |= LEGACY_GTK_TOPLEVEL;
+  if (!gtk_widget_get_has_window (widget)) f |= LEGACY_GTK_NO_WINDOW;
+  return f;
 }
 
 static void
 widget_set_flags (GtkWidget *widget, int flags)
 {
-  GTK_WIDGET_SET_FLAGS (widget, flags);
+  if (flags & LEGACY_GTK_VISIBLE)     gtk_widget_set_visible (widget, TRUE);
+  if (flags & LEGACY_GTK_SENSITIVE)   gtk_widget_set_sensitive (widget, TRUE);
+  if (flags & LEGACY_GTK_CAN_FOCUS)   gtk_widget_set_can_focus (widget, TRUE);
+  if (flags & LEGACY_GTK_CAN_DEFAULT) gtk_widget_set_can_default (widget, TRUE);
 }
 
 static void
 widget_unset_flags (GtkWidget *widget, int flags)
 {
-  GTK_WIDGET_UNSET_FLAGS (widget, flags);
+  if (flags & LEGACY_GTK_VISIBLE)     gtk_widget_set_visible (widget, FALSE);
+  if (flags & LEGACY_GTK_SENSITIVE)   gtk_widget_set_sensitive (widget, FALSE);
+  if (flags & LEGACY_GTK_CAN_FOCUS)   gtk_widget_set_can_focus (widget, FALSE);
+  if (flags & LEGACY_GTK_CAN_DEFAULT) gtk_widget_set_can_default (widget, FALSE);
 }
 
 
 static GtkAllocation *
 widget_get_allocation (GtkWidget *wgt)
 {
-  return &(GTK_WIDGET(wgt)->allocation);
+  /* GTK 2 returned &widget->allocation; GTK 3 has no such member.  The value is
+     read immediately by the caller, so a function-static is adequate here (this
+     binding is single-threaded). */
+  static GtkAllocation alloc;
+  gtk_widget_get_allocation (wgt, &alloc);
+  return &alloc;
 }
 
 static GtkWidget *
 dialog_get_vbox (GtkDialog *dlg)
 {
-  return (GTK_DIALOG(dlg)->vbox);
+  return gtk_dialog_get_content_area (dlg);
 }
 
 static GtkWidget *
 dialog_get_action_area (GtkDialog *dlg)
 {
-  return (GTK_DIALOG(dlg)->action_area);
+  return gtk_dialog_get_action_area (dlg);
 }
 
 static int
 scrolled_window_get_hscrollbar_visible (GtkScrolledWindow *swnd)
 {
-  return (GTK_SCROLLED_WINDOW(swnd)->hscrollbar_visible);
+  GtkWidget *bar = gtk_scrolled_window_get_hscrollbar (swnd);
+  return bar && gtk_widget_get_visible (bar);
 }
 
 static int
 scrolled_window_get_vscrollbar_visible (GtkScrolledWindow *swnd)
 {
-  return (GTK_SCROLLED_WINDOW(swnd)->vscrollbar_visible);
+  GtkWidget *bar = gtk_scrolled_window_get_vscrollbar (swnd);
+  return bar && gtk_widget_get_visible (bar);
 }
 
 static int
 adjustment_get_lower (GtkAdjustment *adj)
 {
-  return (GTK_ADJUSTMENT(adj)->lower);
+  return (int) gtk_adjustment_get_lower (adj);
 }
 
 static int
 adjustment_get_upper (GtkAdjustment *adj)
 {
-  return (GTK_ADJUSTMENT(adj)->upper);
+  return (int) gtk_adjustment_get_upper (adj);
 }
 
 static int
 adjustment_get_page_size (GtkAdjustment *adj)
 {
-  return (GTK_ADJUSTMENT(adj)->page_size);
+  return (int) gtk_adjustment_get_page_size (adj);
 }
 
 /* Initialization.  */

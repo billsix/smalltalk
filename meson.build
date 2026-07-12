@@ -324,7 +324,7 @@ install_subdir('kernel', install_dir : pkgdatadir, exclude_files : ['stamp-class
 # external library that isn't present is skipped (as GST_PACKAGE_ENABLE did).
 # Each entry: [directory-prefix under packages/, the gating dependency].
 pkg_gates = [
-  ['gtk',            dependency('gtk+-2.0', required : false)],
+  ['gtk',            dependency('gtk+-3.0', required : false)],
   ['glib',           dependency('glib-2.0', required : false)],
   ['gir',            dependency('gobject-introspection-1.0', required : false)],
   ['cairo',          dependency('cairo', required : false)],
@@ -362,12 +362,28 @@ message('packages: @0@ of @1@ enabled (@2@ gated out by missing libs)'.format(
   enabled_pkg_xml.length(), all_pkg_xml.length(),
   all_pkg_xml.length() - enabled_pkg_xml.length()))
 
+# GTK binding codegen (task 10): the GTK package ships no checked-in Structs.st /
+# Enums.st / Funcs.st / libs.def — they are introspected from the installed GTK
+# headers (was packages/gtk/Makefile.am; see build-aux-meson/gen-gtk.sh).  Runs
+# only when GTK 2 is present, and must run *before* the .star is archived (the
+# generated .st are gitignored files gst-package picks up from the source dir).
+gtk3_dep = dependency('gtk+-3.0', required : false)
+gtk_gen = []
+if gtk3_dep.found()
+  gtk_gen = custom_target('gtk-codegen',
+    output : 'gtk-codegen.stamp',
+    command : [files('build-aux-meson/gen-gtk.sh'),
+               meson.current_source_dir() / 'packages' / 'gtk', '@OUTPUT@',
+               'gtk+-3.0', 'gdk-3.0', 'gdk-pixbuf-2.0', 'gtk/gtk.h', 'gdk/gdk.h'],
+    build_by_default : true)
+endif
+
 packages_star = custom_target('packages-star',
   output : 'packages.stamp',
   command : [files('build-aux-meson/build-star.sh'),
              gst_tool, gst_im, meson.current_build_dir(),
              meson.project_source_root(), '@OUTPUT@'] + enabled_pkg_xml,
-  depends : [gst_tool, gst_im],
+  depends : [gst_tool, gst_im] + gtk_gen,
   build_by_default : true)
 
 subdir('packages')   # milestone 6b: C-extension package modules (.so)

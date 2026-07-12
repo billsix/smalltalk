@@ -64,7 +64,14 @@ function process_file(name, file) {
 	return
     processed[file] = 1
     if (file == "")
-	print "error: cannot find " name
+	# Modern glib/gtk headers #include platform-specific headers that are
+	# not shipped on this platform (e.g. <glib/gwin32.h>, guarded by
+	# #ifdef G_PLATFORM_WIN32).  scan() does not evaluate #ifdef, so it
+	# follows these unconditionally; cpp.awk *does* honour the guards and
+	# emits nothing for them, so a header we can't find here simply is not
+	# part of the binding.  Skip it (was: a fatal "error:" line) so codegen
+	# proceeds instead of truncating the whole order list.
+	print "warning: skipping missing header " name > "/dev/stderr"
     else {
 	scan(file)
         print file

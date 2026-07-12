@@ -99,6 +99,30 @@ if glib_dep.found() and gobject_dep.found()
     c_args : pkg_c_args, install : false)
 endif
 
+# ---- GTK binding (task 10): the gst-gtk module over the codegen'd binding.
+#      Ported to GTK 3 — gst-gtk.c and placer.c (a custom container widget) were
+#      migrated off GTK-2-only opaque-struct access / flag macros / the
+#      size_request vfunc / GDK colormaps to GTK 3 accessors + get_preferred_*.
+#      The generated Structs/Enums/Funcs.st + libs.def come from the top-level
+#      gtk-codegen target; libs.def is #include'd by gst-gtk.c from this dir. ----
+gtk_dep       = dependency('gtk+-3.0',       required : false)
+gdkpixbuf_dep = dependency('gdk-pixbuf-2.0', required : false)
+pango_dep     = dependency('pango',          required : false)
+atk_dep       = dependency('atk',            required : false)
+cairo_dep     = dependency('cairo',          required : false)
+if gtk_dep.found() and is_variable('libgst_gobject')
+  gtk_inc = [common_inc, include_directories('glib'), include_directories('gtk')]
+  # order-only dep: force the codegen (libs.def, Funcs.st, …) before we compile.
+  gtk_gen_dep = declare_dependency(sources : gtk_gen)
+  built_modules += shared_module('gst-gtk',
+    files('gtk/gst-gtk.c', 'gtk/placer.c'),
+    name_prefix : '', include_directories : gtk_inc,
+    link_with : [libgst_gobject, libgst, libsrc],
+    dependencies : [gtk_dep, gdkpixbuf_dep, pango_dep, atk_dep, cairo_dep,
+                    glib_dep, gobject_dep, gthread_dep, gtk_gen_dep],
+    c_args : pkg_c_args + ['-Wno-deprecated-declarations'], install : false)
+endif
+
 # ---- Blox/Tk GUI backend (task 10): ported from Tcl/Tk 8.x to Tcl/Tk 9.0
 #      (Tk_PhotoPutBlock interp+compRule args; Tcl_Eval -> Tcl_EvalEx shim) ----
 tcl_lib = cc.find_library('tcl', required : false, has_headers : 'tcl.h')

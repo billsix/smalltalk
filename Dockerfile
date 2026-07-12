@@ -49,6 +49,10 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
                  gnutls-devel \
                  tcl-devel \
                  tk-devel \
+                 gtk3-devel \
+                 gdk-pixbuf2-devel \
+                 atk-devel \
+                 pango-devel \
                  gawk \
                  m4 \
                  pkgconf-pkg-config \
