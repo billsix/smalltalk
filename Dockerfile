@@ -6,6 +6,7 @@ ARG USE_EMACS=0
 COPY entrypoint/build.sh /usr/local/bin
 COPY entrypoint/shell.sh /usr/local/bin
 COPY entrypoint/format.sh /usr/local/bin
+COPY entrypoint/visualgst.sh /usr/local/bin
 COPY entrypoint/entrypoint.sh /
 COPY entrypoint/dotfiles/.emacs.d/init.el /root/.emacs.d/init.el
 COPY entrypoint/dotfiles/.emacs.d/helm.el /root/.emacs.d/helm.el
