@@ -1,12 +1,19 @@
 # GNU Smalltalk — project notes (Bill's fork)
 
 This is Bill's fork of **GNU Smalltalk** (upstream: an autotools C bytecode VM +
-Smalltalk kernel/packages, with a `lightning` JIT). The active effort here —
-tracked in `tasks/roadmap.md` — is to **containerize it in the Fedora-44 Podman
-template, get it building/running, modernize the C to C23, then migrate the build
-to Meson.** Work happens on branch **`modernization`**; commits are authorized
-(git signing is off) and land locally (the `pi@192.168.0.186` git server is
-unreachable from the container — Bill merges/pulls later).
+Smalltalk kernel/packages, with a `lightning` JIT). Two rounds of work are done:
+
+- **Phase 1** (`tasks/roadmap.md`, all 5 done): containerize in the Fedora-44
+  Podman template, get it building/running, modernize the C to C23, migrate the
+  build autotools → Meson.
+- **Phase 2** (`tasks/roadmap-phase2.md`): rip out bundled `snprintfv` (→ glibc
+  printf), gate the `.star` packages to upstream's decisions, and **modernize the
+  GUI/graphics bindings** — Blox/Tk to Tcl/Tk 9.0, GTK 2 → **GTK 3** (the
+  VisualGST IDE runs), SDL 1.2 → **SDL 3**, plus OpenGL/GLUT/glib/cairo/net.
+
+Work happens on branch **`modernization`**; commits are authorized (git signing is
+off) and land locally (the `pi@192.168.0.186` git server is unreachable from the
+container — Bill merges/pulls later).
 
 > This file is the working guide; keep it updated as we learn more.
 > `README.md` is the human-facing overview of the containerization effort.
@@ -18,12 +25,17 @@ unreachable from the container — Bill merges/pulls later).
 - **`main.c`, `gst-tool.c`** — the `gst` driver / command-line tools.
 - **`kernel/*.st`** — the Smalltalk kernel classes (Object, Collection, …),
   compiled into the base image.
-- **`packages/`** (~48) — optional Smalltalk packages (SDL, GTK, DBI, Sockets, …).
+- **`packages/`** (71 package.xml; 62 enabled on this host) — optional Smalltalk
+  packages, incl. the modernized GUI/graphics bindings under `packages/gtk`,
+  `packages/sdl/libsdl`, `packages/blox/tk`, `packages/opengl`, `packages/glut`,
+  `packages/glib` (see the GUI-bindings section below).
 - **`lib-src/`** — *bundled, ancient* C support libs (e.g. `regex.c`) — the first
   to break on a modern compiler.
 - **`lightning/`** — GNU lightning JIT (arch-specific; wants executable memory).
-- **`snprintfv/`** — bundled printf implementation.
-- **Build:** **Meson** — `meson.build` (+ `libgst/`, `snprintfv/`, `packages/`) and
+  Still bundled but unused (no x86-64 backend; interpreter-only).
+- **`libgst/gstprintf.{c,h}`** — the glibc-backed printf helper that **replaced**
+  the bundled `snprintfv/` (task 7; that directory is gone).
+- **Build:** **Meson** — `meson.build` (+ `libgst/`, `packages/`) and
   `build-aux-meson/` helpers (autotools was removed — see the build section below).
 - **Editor:** `smalltalk-mode.el` (the Emacs mode ships in-tree).
 
@@ -40,33 +52,46 @@ unreachable from the container — Bill merges/pulls later).
 
 The build was **migrated from autotools to Meson** and the autotools files
 (`configure.ac`, all `Makefile.am`, `build-aux/*.m4`) were **deleted** (2026-07-11).
-`meson.build` (top level) + `libgst/meson.build`, `snprintfv/meson.build`,
-`packages/meson.build` do everything:
+`meson.build` (top level) + `libgst/meson.build`, `packages/meson.build` do
+everything:
 
-- generate `config.h` (mirrors what autoconf produced for this platform) and
-  snprintfv's `compat.h` (via `snprintfv/gen-compat.sh`, from `compat.in`);
+- generate `config.h` (mirrors what autoconf produced for this platform);
 - build the `genbc`/`genvm`/`genprims` codegen tools and run them → `vm.inl`,
   `prims.inl`, `match.h` (explicit `custom_target` deps → **`-j`-safe**, unlike the
   old autotools BUILT_SOURCES race);
-- build `lib-src` + `snprintfv` (static libs), `libgst` (shared), `gst`/`gst-tool`,
-  the `gst.im` base image, the 70 `.star` package archives (`build-aux-meson/
-  build-star.sh`), and the C-extension modules (iconv/digest/i18n/netlink/sqlite/
-  gdbm/xmlparser `.so`);
+- build `lib-src` (static lib), `libgst` (shared; printf via the glibc-backed
+  `libgst/gstprintf.c`, not the removed snprintfv), `gst`/`gst-tool`, the `gst.im`
+  base image, the enabled `.star` package archives (`build-aux-meson/build-star.sh`,
+  gated to upstream's decisions — task 8), and the C-extension `.so` modules.
+- **Modules built** (`packages/meson.build`): the base set (iconv, digest, i18n,
+  netlink, and sqlite/gdbm/xmlparser/gstnet when their libs are present) plus the
+  GUI/graphics bindings — `gstopengl`, `gstglut`, `gst-glib` (+ the `libgst-gobject`
+  helper lib), `gst-gtk`, `blox-tk`, `sdl`. Each is gated on its dependency, so the
+  set tracks what the host provides.
+- The **GTK/SDL codegen + gating** live in `build-aux-meson/`: `gen-gtk.sh`
+  introspects the GTK headers into `Structs/Enums/Funcs.st` + `libs.def` (a
+  top-level `gtk-codegen` target), `gen-libsdef.sh` does the glib dlopen list, and
+  the `pkg_gates` map in `meson.build` decides which packages are enabled.
 - `meson install` lays out bin/lib/imagedir/pkgdatadir/moduledir (+ `.star`/modules/
   gst.im via `build-aux-meson/install-extras.sh`); the installed gst runs standalone.
+  **`MODULE_PATH` is derived from `libdir`** (so it resolves to `../lib64/smalltalk`
+  on Fedora, matching where modules install — a hardcoded `lib` previously broke
+  *every* installed C-extension module; fixed in the GTK work).
 
 **How to build:** `entrypoint/build.sh` does `meson setup build-meson` (once) +
 `meson compile -C build-meson`. Interactively, just `meson compile -C build-meson`
 after an edit (fast, parallel-safe). `--disable-jit` equivalent is the default
 (config.h has no `ENABLE_JIT_*`); JIT is N/A on x86-64.
 
-Deps (Dockerfile): `gcc make meson ninja-build gperf bison flex gawk m4
-libtool-ltdl-devel gmp-devel libffi-devel libsigsegv-devel readline-devel
-ncurses-devel gdbm-devel expat-devel sqlite-devel zip pkgconf-pkg-config`.
+Deps (Dockerfile): core build — `gcc make meson ninja-build gperf bison flex gawk
+m4 libtool-ltdl-devel gmp-devel libffi-devel libsigsegv-devel readline-devel
+ncurses-devel gdbm-devel expat-devel sqlite-devel pkgconf-pkg-config`; GUI/graphics
+bindings — `mesa-libGL-devel mesa-libGLU-devel freeglut-devel cairo-devel
+glib2-devel gobject-introspection-devel gnutls-devel tcl-devel tk-devel gtk3-devel
+gdk-pixbuf2-devel atk-devel pango-devel SDL3-devel`.
 
-> Full migration record: `tasks/5-meson-migration.md` (milestones 1–8). Open
-> follow-ups: `.star` gating to the enabled 53, snprintfv port-vs-replace, and the
-> C23 idiom proposals in the task-4 doc.
+> Full migration record (archived): the phase-1 task docs under `tasks/archive/`.
+> The `.star`-gating and snprintfv follow-ups are **done** (phase 2, tasks 7–8).
 
 ## The "old C" problem (what Bill couldn't crack) — NOW MODERNIZED to C23
 
@@ -113,15 +138,59 @@ Fedora-44 + podman template (`Makefile`/`Dockerfile`/`entrypoint/`). gst is buil
   so edits persist to the host. Rebuild inside with `build.sh` (full) or
   `meson compile -C build-meson` (fast). The image's prebuilt `build-meson/` is
   shadowed by the mount — intended; `make example` runs *without* the mount.
+  **GUI-capable**: it forwards `$DISPLAY` (X11) and `$WAYLAND_DISPLAY` (Wayland)
+  via `X_FLAGS_FOR_CONTAINER`/`WAYLAND_FLAGS_FOR_CONTAINER` (each empty when unset).
+- `make visualgst` — build (if needed) and launch the **VisualGST GTK IDE** (class
+  browser + code editor + debugger). Mirrors `make example` (no source mount, uses
+  the image's prebuilt gst) and runs `entrypoint/visualgst.sh`, which `meson
+  install`s into the prefix (so the installed gst finds the `.star` packages and the
+  `install:false` `gst-gtk.so`, placed by `install-extras.sh`) then launches
+  `GtkLauncher open` + `Gtk main`. Needs a display; if it dies with "cannot open
+  display", run `xhost +SI:localuser:root` on the host (the container runs as root).
 - `make format` / `make image-export|import` — as per template.
 - Nested (inside the podman sandbox): pass `PODMAN_RUN_FLAGS=--cgroups=disabled`
   to any run target.
+
+> **GUI testing**: run graphical apps against a throwaway `Xvfb :99` (never Bill's
+> `:0`) — start `Xvfb :99 …`, pass `-e DISPLAY=:99 -v /tmp/.X11-unix:/tmp/.X11-unix`
+> to the run, and screenshot with `import -window root`. Note VisualGST redirects
+> the Smalltalk `Transcript` into its own GUI pane on startup, so stdout goes quiet
+> once it's up — trace to a file / check `xdotool search --name VisualGST` instead
+> of reading it as a hang.
 
 **The build** (`entrypoint/build.sh`) is now `meson setup build-meson` (once) +
 `meson compile -C build-meson` — see the Meson build-system section above. gst runs
 outside the build dir via `--image-file=build-meson/gst.im
 --kernel-directory=kernel` (the `entrypoint.sh` used by `make example`).
 No format-on-exit trap here (would swamp modernization diffs); `make format` is opt-in.
+
+## GUI / graphics bindings (phase 2, tasks 9–11)
+
+The bindings targeted EOL libraries; they've been brought to what Fedora 44 ships
+and **runtime-verified under Xvfb**. Each is a C-extension module + Smalltalk
+`.st`, gated on its dependency.
+
+- **Blox/Tk → Tcl/Tk 9.0** (`packages/blox/tk`, module `blox-tk`) — DONE. Ported
+  the removed 8.x API (`Tk_PhotoPutBlock` arg count, `Tcl_Eval`→`Tcl_EvalEx` shim,
+  `Tcl_GetStringResult` wrapper). Windows/widgets/event-callbacks verified.
+- **GTK 2 → GTK 3** (`packages/gtk`, module `gst-gtk`) — DONE. The binding is
+  **introspected from the GTK headers** by awk codegen (`build-aux-meson/gen-gtk.sh`
+  → `Structs/Enums/Funcs.st` + `libs.def`); retargeting to `gtk+-3.0` was one line,
+  the work was the native C (`gst-gtk.c` accessors, the custom `placer.c` container
+  widget's GTK 3 lifecycle) and hand-declaring the now-opaque GDK types.
+  **The VisualGST IDE runs on it** (`make visualgst`). Key fix: the GTK-side
+  `GObject` is rooted at `GLib.GObject` (else every widget lost `connectSignal:`).
+- **SDL 1.2 → SDL 3** (`packages/sdl/libsdl`, module `sdl`) — core rewritten
+  (`SDL.st`/`SDLVideo.st`/`SDLEvents.st`): init, window+renderer, draw, a polled
+  event loop. The SDL-1.2 files were removed (no SDL 3 counterpart). Satellites
+  (image/ttf/mixer/net/gl + SDL-cairo) are gated out until ported. See
+  `tasks/11-sdl3-rewrite.md`.
+- **OpenGL/GLUT** (`gstopengl`, `gstglut`), **glib/gobject** (`gst-glib`), **net**
+  (`gstnet`, gnutls), **cairo** (pure-`.st`) — build as-is on current libs (task 9);
+  OpenGL/GLUT runtime against modern mesa is unverified (needs a GL context).
+
+> Details: `tasks/10-modernize-gui-bindings.md`, `tasks/11-sdl3-rewrite.md`. The
+> GTK 3 port also surfaced the `MODULE_PATH` lib64 fix (build section above).
 
 ## Conventions
 

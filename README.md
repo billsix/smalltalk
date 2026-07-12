@@ -11,18 +11,22 @@ GNU Smalltalk is a Smalltalk-80 implementation: a C bytecode VM (`libgst/`) plus
 Smalltalk kernel and packages (`.st`), historically built with autotools and a
 GNU `lightning` JIT. This fork is being brought up to a modern toolchain.
 
-## Goals (in order)
+## Goals (the original phase-1 plan, in order — all done; see Status)
 
 1. **Build + run in a container** — Fedora-44 Podman (Bill's project template):
-   `make image` / `make shell`, with the autotools build running inside.
+   `make image` / `make shell` (originally driving the autotools build, since
+   replaced by Meson in goal 4).
 2. **Study** the source and build system.
 3. **Modernize the C to C23** incrementally (edit → build → test), since the code
-   is pre-standard K&R-style C that a current GCC rejects by default.
+   was pre-standard K&R-style C that a current GCC rejects by default.
 4. **Migrate the build to Meson.**
+
+Phase 2 (dependency/GUI-binding modernization) followed — see Status and
+`tasks/roadmap-phase2.md`.
 
 ## Status
 
-**All five tasks done** (branch `modernization`) — on Fedora 44 / GCC 16:
+**Phase 1 — all five tasks done** (branch `modernization`) — on Fedora 44 / GCC 16:
 
 1. **Containerized** in the Fedora-44 Podman template; `make image`/`shell`/`example`.
 2. **Studied** the source and (3) the build system (archived task docs under `tasks/`).
@@ -32,10 +36,20 @@ GNU `lightning` JIT. This fork is being brought up to a modern toolchain.
    bug that taught us that). `static_assert` invariants + `[[fallthrough]]` added.
 5. **Migrated the build to Meson** — `meson.build` replaces autotools entirely
    (configure.ac / Makefile.am / build-aux were deleted): config.h, the
-   genbc/genvm/genprims codegen, libgst, gst/gst-tool, gst.im, 70 `.star` packages,
-   7 C-extension modules, and `meson install`. `make image` builds via Meson.
+   genbc/genvm/genprims codegen, libgst, gst/gst-tool, gst.im, the `.star` packages
+   (62 of 71 enabled on this host), the C-extension modules, and `meson install`.
 
-`make image` ships a working `gst`; `make example` evaluates a Smalltalk program.
+**Phase 2 — dependency modernization** (`tasks/roadmap-phase2.md`):
+
+- Ripped out the bundled **snprintfv** printf (→ glibc printf, `libgst/gstprintf.c`).
+- Gated the `.star` packages to upstream's build decisions.
+- **Modernized the GUI/graphics bindings** and verified them under a headless X:
+  **Blox/Tk → Tcl/Tk 9.0**, **GTK 2 → GTK 3** (the **VisualGST IDE** — class browser
+  + code editor — runs: `make visualgst`), **SDL 1.2 → SDL 3** (core: window +
+  renderer + event loop), plus OpenGL/GLUT/glib/cairo/net building on current libs.
+
+`make image` ships a working `gst`; `make example` evaluates a Smalltalk program;
+`make visualgst` launches the GTK IDE.
 
 ## Build
 
@@ -43,11 +57,16 @@ GNU `lightning` JIT. This fork is being brought up to a modern toolchain.
 make image     # build the Fedora-44 image (gst compiled inside)
 make example   # smoke test: run entrypoint/example.st through the shipped gst
 make shell     # dev shell; host repo mounted, `meson compile -C build-meson` to rebuild
+make visualgst # launch the VisualGST GTK IDE (needs an X11/Wayland display)
 ```
 
+`make shell` and `make visualgst` forward `$DISPLAY`/`$WAYLAND_DISPLAY` into the
+container, so graphical packages (GTK, SDL, Blox/Tk) run from them. If a GUI app
+fails with "cannot open display", run `xhost +SI:localuser:root` on the host once.
+
 Interpreter-only (the bundled `lightning` JIT has no x86-64 backend, so JIT is N/A
-on this arch). Inside
-the podman sandbox add `PODMAN_RUN_FLAGS=--cgroups=disabled` to run targets.
+on this arch). Inside the podman sandbox add `PODMAN_RUN_FLAGS=--cgroups=disabled`
+to run targets.
 
 ## License
 
