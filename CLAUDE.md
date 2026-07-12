@@ -54,24 +54,36 @@ ncurses-devel libtool-ltdl-devel gawk m4 texinfo pkgconf-pkg-config zip unzip
 gdbm-devel expat-devel sqlite-devel`. (SDL 1.2 / GTK2 are EOL and likely gone on
 F44 — keep the optional packages off for the minimal build.)
 
-## The "old C" problem (what Bill couldn't crack) — KEY FINDING
+## The "old C" problem (what Bill couldn't crack) — NOW MODERNIZED to C23
 
-The code is **pre-standard / K&R-ish C**. Its declarations use **empty parens**,
+The code *was* **pre-standard / K&R-ish C**: declarations used **empty parens**,
 e.g. `static void store_jump ();`. In old C, `foo()` means *"unspecified
-arguments"* — you may call it with any args. **GCC 15/16 default to C23, where
-`()` means `(void)` = zero args.** So every call like `store_jump(a,b,c)` errors
-with **"too many arguments to function 'store_jump'; expected 0, have 3"**
-(23 of these in `lib-src/regex.c` alone — the first wall).
+arguments"*; **GCC 15/16 default to C23, where `()` means `(void)`**, so every
+call like `store_jump(a,b,c)` errored ("too many arguments … expected 0, have 3").
 
-- **Legacy build (task 1) workaround:** compile with **`-std=gnu17`** (restores
-  K&R `()` semantics) **+ `-fcommon`** (undo GCC-10's `-fno-common` default, which
-  causes multiple-definition link errors in old tentative-definition code). i.e.
-  `../configure … CFLAGS='-std=gnu17 -fcommon -g -O2'`.
-- **C23 modernization (task 4)** is the opposite: *fix the source* so it compiles
-  under real C23 — add prototypes / `(void)`, kill implicit-int and
-  implicit-function-declarations, fix incompatible pointer conversions, replace or
-  modernize the bundled `lib-src` relics (`regex.c` etc.). Do it incrementally,
-  keeping the build green (see `tasks/`).
+**Task 4 fixed the source so it compiles clean under `-std=gnu2x` (GNU-dialect
+C23) — `build.sh` now uses `CFLAGS="-std=gnu2x -fcommon -g -O2"` with NO
+`-Wno-error` crutches.** History for reference:
+
+- The *legacy* task-1 stopgap was `-std=gnu17 -fcommon` + `-Wno-error=…` (see the
+  archived task-1 doc). That's gone.
+- What the C23 fix actually touched (small — the core VM was nearly clean): real
+  prototypes for the empty-paren decls (`regex.c` `_()` macro; `i18n.c`;
+  `sysdep.h` `SigHandler` `()`→`(int)`); C23 `bool` keyword handling; a few
+  incompatible-pointer casts (`iconv`, `expat`). See the archived task-4 doc.
+- **KEY RUNTIME LESSON — `mst_Boolean` must stay int-width.** The historical
+  `enum {false,true}` is int-sized (4 bytes); the VM stores/passes `mst_Boolean`
+  assuming that. Making it a native 1-byte `bool` on C23 *compiled fine but
+  corrupted object state at runtime* (gst-doc SIGABRT'd under reflection). Fix:
+  `typedef int mst_Boolean` on C23 (true/false are builtin), NOT `bool`. A
+  `static_assert(sizeof(mst_Boolean)==sizeof(int))` in `gstpriv.h` now guards it,
+  alongside asserts for OOP/word-size/header-layout invariants.
+- **`-fcommon` is still on** (undoes GCC-10's `-fno-common`; dropping it — fixing
+  the tentative-definition multiple-defs — is a documented follow-up, not done).
+- **`-j` is unsafe** (legacy BUILT_SOURCES race); `build.sh` does `make -j` then,
+  on failure, a **clean serial rebuild in a fresh dir** (a raced pass leaves
+  corrupt artifacts a same-dir retry would reuse → package core-dump). Meson
+  (task 5) fixes parallelism properly.
 
 ## Container workflow (scaffolded + green — Task 1 done)
 

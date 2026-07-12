@@ -478,8 +478,12 @@ gst_EndNamespaceDeclHandler (void *userData,
 
 static void
 gst_SkippedEntityHandler (void *userData,
-			  const XML_Char * entityName)
+			  const XML_Char * entityName,
+			  int is_parameter_entity)
 {
+  /* is_parameter_entity: added to expat's XML_SkippedEntityHandler typedef;
+     unused here but required to match the function-pointer type.  */
+  (void) is_parameter_entity;
   XML_Parser p = userData;
   OOP parserOOP = XML_GetUserData (p);
   make_event (parserOOP,

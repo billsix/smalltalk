@@ -801,7 +801,7 @@ optimize_basic_block (gst_uchar *from,
 	      continue;
 	    }
 
-	  /* fall through to other pushes.  */
+	  [[fallthrough]];		/* to other pushes */
 
         case PUSH_OUTER_TEMP:
         case PUSH_INTEGER:

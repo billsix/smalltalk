@@ -27,11 +27,17 @@ incrementally (edit → build → test loop), then (5) replace autotools with
    kernel `.st` gets compiled and the image (`gst.im`) generated. **DONE
    2026-07-10** → `tasks/archive/2026/07/10/3-build-system.md` (codegen wiring,
    image bootstrap, packages/.star, custom m4 layer, Meson-migration plan).
-4. **Modernize to C23** — incremental: identify categories (implicit-int, K&R
-   defs, implicit-func-decl, `-fno-common`, incompatible pointers, etc.), fix a
-   slice at a time, keep the build green, commit per slice. → doc(s) when reached.
+4. ✅ **Modernize to C23** — **DONE 2026-07-10** → whole build compiles clean under
+   `-std=gnu2x` (no `-Wno-error`), `make image`/`example`/`gst-doc` green; plus a
+   C23 idiom pass (static_assert invariants, `[[fallthrough]]`). Archived
+   `tasks/archive/2026/07/10/4-c23-modernization.md`. **Follow-up proposals** (in
+   that doc, need Bill's call): `nullptr` sweep (757 sites); `ATTRIBUTE_*` →
+   `[[gnu::…]]`; fixed-underlying-type enums; drop `-fcommon`; full `mst_Boolean`→
+   `bool` width-audit. Key lesson: `mst_Boolean` must stay **int-width** — a 1-byte
+   `bool` corrupted VM state at runtime (gst-doc crash); a `static_assert` now
+   guards it.
 5. **Migrate to Meson** — port the autotools logic to `meson.build`; drop
-   autotools. → doc when reached.
+   autotools. → doc when reached. (in progress)
 
 Work each task on its own `tasks/<n>-*.md`, get it green, **archive** to
 `tasks/archive/<YYYY>/<MM>/<DD>/`, **commit**, then next.

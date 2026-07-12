@@ -65,7 +65,11 @@
 # define volatile
 #endif
 
-#ifdef HAVE_PROTOTYPES
+/* Emit real prototypes on any standard/GCC compiler.  The old guard keyed on
+   HAVE_PROTOTYPES (never defined in this build), so `_((a,b,c))` collapsed to
+   `()` — which C23 reads as `(void)`, breaking every prototyped-then-called
+   static (store_jump, insert_jump, scan_hex, …).  Mirror the PARAMS macro above.  */
+#if defined HAVE_PROTOTYPES || defined __GNUC__ || (defined __STDC__ && __STDC__)
 # define _(args) args
 #else
 # define _(args) ()

@@ -880,7 +880,7 @@ _gst_invoke_croutine (OOP cFuncOOP,
         case CDATA_SYMBOL:
         case CDATA_WSTRING:
 	  needPostprocessing = true;
-	  /* fall through */
+	  [[fallthrough]];
 
 	default:
 	  totalArgs++;

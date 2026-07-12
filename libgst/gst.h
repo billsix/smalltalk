@@ -102,9 +102,16 @@ char *alloca ();
 #endif
 #endif
 
-/* A boolean type */
-#ifdef __cplusplus
+/* A boolean type.  C23 makes bool/true/false keywords, so the historical
+   `enum { false, true }` is ill-formed there.  Use `int` (not `bool`) for the
+   C23 path: the old enum had int width, and the VM stores/passes mst_Boolean in
+   ways that assume that width — switching to 1-byte `bool` corrupts state at
+   runtime (gst-doc-level reflection crashed).  Pre-C23 keeps the enum (which
+   also provides the false/true constants); C++ keeps its native bool.  */
+#if defined __cplusplus
 typedef bool mst_Boolean;
+#elif defined __STDC_VERSION__ && __STDC_VERSION__ >= 202311L
+typedef int mst_Boolean;
 #else
 typedef enum {
   false,

@@ -76,7 +76,12 @@
 #define IS_FINITE(dbl)		(!IS_NAN((dbl) * 0.0))
 #define IS_NAN(dbl)		 ((dbl) != (dbl))
 
-typedef RETSIGTYPE (*SigHandler) ();
+/* A signal handler takes the signal number.  The historical empty-paren type
+   `RETSIGTYPE (*)()` meant "unspecified args" pre-C23, but C23 reads it as
+   `(void)`, which is incompatible with the system's `void (*)(int)` handlers
+   (a hard -Wincompatible-pointer-types error at every _gst_set_signal_handler
+   call).  Give it the real prototype.  */
+typedef RETSIGTYPE (*SigHandler) (int);
 
 /* The path to the executable.  */
 extern const char *_gst_executable_path;
