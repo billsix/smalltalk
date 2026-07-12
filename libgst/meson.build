@@ -109,7 +109,8 @@ libgst_deps = [gmp, libm,
 libgst = library('gst',
   libgst_sources,
   codegen_headers,            # generated .inl/match.h -> built first + on inc path
-  include_directories : common_inc,
+  lightning_gen,              # arch lightning headers (empty unless -Djit=true)
+  include_directories : [common_inc, jit_inc],  # jit_inc adds -Ilightning when on
   link_with : libsrc,
   dependencies : libgst_deps,
   install : true)             # -> libdir (libgst.so)

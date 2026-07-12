@@ -69,7 +69,7 @@ typedef struct method_entry
 }
 method_entry;
 
-extern void _gst_reset_inline_caches ()
+extern void _gst_reset_inline_caches (void)
   ATTRIBUTE_HIDDEN;
 
 extern PTR _gst_get_native_code (OOP methodOOP,
@@ -90,10 +90,10 @@ extern void _gst_discard_native_code (OOP methodOOP)
 extern void _gst_init_translator (void)
   ATTRIBUTE_HIDDEN;
 
-extern PTR (*_gst_run_native_code) ()
+extern PTR (*_gst_run_native_code) (PTR)
   ATTRIBUTE_HIDDEN;
 
-extern PTR (*_gst_return_from_native_code) ()
+extern PTR (*_gst_return_from_native_code) (PTR)
   ATTRIBUTE_HIDDEN;
 
 #define GET_METHOD_ENTRY(nativeCodeStart) ((method_entry *) (		\

@@ -192,8 +192,45 @@ if cc.has_header_symbol('sys/socket.h', 'AF_INET6')
 endif
 conf.set('HAVE_SOCKETS', 1)
 # lightning JIT sources are bundled in-tree, so autotools defines HAVE_LIGHTNING
-# even for --disable-jit builds (the JIT itself is gated separately, milestone 8).
+# even for --disable-jit builds (the JIT itself is gated separately).
 conf.set('HAVE_LIGHTNING', 1)
+
+# ---- JIT (bundled GNU lightning), opt-in via -Djit=true --------------------
+# When enabled we (a) #define ENABLE_JIT_TRANSLATION so interp.c pulls in
+# interp-jit.inl and xlat.c compiles the real dynamic translator instead of a
+# stub, and (b) generate the arch-selected lightning headers (asm/core/fp/funcs.h)
+# that <lightning/lightning.h> includes.  The i386 backend covers x86 and x86-64.
+enable_jit = get_option('jit')
+jit_inc = []
+lightning_gen = []
+if enable_jit
+  jit_cpu = host_machine.cpu_family()
+  if not ['x86_64', 'x86', 'ppc', 'sparc'].contains(jit_cpu)
+    error('-Djit=true: GNU lightning has no backend for CPU "' + jit_cpu + '"')
+  endif
+  # The bundled GNU lightning (1.x) x86-64 backend is INCOMPLETE: i386/asm-64.h and
+  # core-64.h reference instruction-encoding helpers (_r8, _u32P, _s32P, _PSI, the
+  # _qO_* forms) that are defined nowhere in the tree, and the 64-bit long ops don't
+  # resolve — xlat.c cannot compile.  (lightning 1.x abandoned x86-64 for the 2.x
+  # rewrite, which is a different API.)  Fail fast with a clear message instead of a
+  # wall of compiler errors.  The 32-bit x86 / ppc / sparc backends are complete, and
+  # this whole option is what a future lightning-2 port or a completed 64-bit backend
+  # would switch on.
+  if jit_cpu == 'x86_64'
+    error('-Djit=true is not supported on x86-64: the bundled GNU lightning\'s ' +
+          'x86-64 instruction backend is incomplete (undefined encoders in ' +
+          'lightning/i386/{asm,core}-64.h).  See tasks/12-cleanup-unmaintained-code.md.')
+  endif
+  conf.set('ENABLE_JIT_TRANSLATION', 1)
+  lightning_gen = custom_target('lightning-headers',
+    output : 'lightning.stamp',
+    command : [files('build-aux-meson/gen-lightning.sh'),
+               meson.current_source_dir() / 'lightning', jit_cpu, '@OUTPUT@'])
+  # xlat.c uses `#include "lightning.h"`; lightning.h then pulls <lightning/*.h>
+  # off the repo root (already in common_inc).
+  jit_inc = include_directories('lightning')
+  message('JIT: enabled (GNU lightning, ' + jit_cpu + ' backend)')
+endif
 if cc.has_header_symbol('pthread.h', 'PTHREAD_MUTEX_RECURSIVE')
   conf.set('HAVE_PTHREAD_MUTEX_RECURSIVE', 1)
 endif

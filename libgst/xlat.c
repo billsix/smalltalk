@@ -214,8 +214,8 @@ static int sp_delta, self_class_check, stack_cached;
 static jit_insn *do_send_code, *do_super_code, *non_boolean_code,
   *bad_return_code, *does_not_understand_code;
 
-PTR (*_gst_run_native_code) ();
-PTR (*_gst_return_from_native_code) ();
+PTR (*_gst_run_native_code) (PTR);
+PTR (*_gst_return_from_native_code) (PTR);
 
 
 
@@ -3809,7 +3809,7 @@ reset_invalidated_inline_caches ()
 }
 
 void
-_gst_reset_inline_caches ()
+_gst_reset_inline_caches (void)
 {
   method_entry *method, **hashEntry;
   inline_cache *ic;

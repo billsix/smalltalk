@@ -25,14 +25,23 @@ paths and counts below are grounded, not guessed.
 
 ## A. Big dead-weight removals (high value, low risk)
 
-1. **`lightning/` — delete the whole directory. [dead]** 316 KB, 24 files (the
-   bundled GNU lightning JIT headers + `i386/Makefile.frag` + a `.gitignore`).
-   Included only from `libgst/xlat.c:57` under `#ifdef ENABLE_JIT_TRANSLATION`,
-   which is **never defined** (config.h has no `ENABLE_JIT_*`; `xlat.c` compiles to
-   a stub — JIT off, no x86-64 backend). Not on any include path. `HAVE_LIGHTNING 1`
-   in `meson.build:196` is a vestigial autotools mirror that does not enable it.
-   *Caveat: this is the source you'd need back to ever revive a JIT — but as-is it
-   is unused and has no working x86-64 path.* **[decision]** only in that sense.
+1. **`lightning/` — KEPT; now behind an opt-in build flag. [decision — done 2026-07-12]**
+   Rather than delete it, wired a `-Djit=true` Meson option (`meson_options.txt` +
+   the jit block in `meson.build` + `build-aux-meson/gen-lightning.sh`) that sets
+   `ENABLE_JIT_TRANSLATION`, generates the arch-selected lightning headers
+   (`asm/core/fp/funcs.h`), adds `-Ilightning`, and compiles `xlat.c` for real.
+   **Finding from testing it:** the bundled GNU lightning (1.x) **x86-64 backend is
+   incomplete** — `lightning/i386/{asm,core}-64.h` reference instruction-encoding
+   helpers (`_r8`, `_u32P`, `_s32P`, `_PSI`, the `_qO_*` forms) that are **defined
+   nowhere** in the tree, so `xlat.c` cannot compile on x86-64. (lightning 1.x
+   abandoned x86-64 for the incompatible 2.x rewrite.) The 32-bit x86 / ppc / sparc
+   backends are complete. So `-Djit=true` now **errors fast on x86-64** with an
+   explanatory message; the option is the switch a future lightning-2 port or a
+   completed 64-bit backend would flip. Enabling it also required real prototypes
+   for the JIT-path empty-paren decls in `xlat.h`/`xlat.c` (`_gst_run_native_code`
+   etc. — the C23 hazard from item 6, now fixed). *Net: keep `lightning/`; it's no
+   longer silently-dead, and the "no x86-64 backend" claim is now precise (the files
+   exist but are unfinished).* Default build stays interpreter-only, 43/43.
 
 2. **`lib-src/`: ~42 of 52 `.c` files are never compiled — remove them. [dead]**
    Meson builds only 10 (`meson.build:266-269`: getopt/getopt1/md5/avltrees/rbtrees/

@@ -1,0 +1,6 @@
+# Build options for the Meson build (task 5 migration).
+
+option('jit', type : 'boolean', value : false,
+       description : 'Enable the bundled GNU lightning JIT (dynamic translation to ' +
+                     'machine code). Off by default: the interpreter is the shipped ' +
+                     'path. Only wired for x86 / x86-64 (the lightning i386 backend).')
