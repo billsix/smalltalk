@@ -31,8 +31,9 @@ container — Bill merges/pulls later).
   `packages/glib` (see the GUI-bindings section below).
 - **`lib-src/`** — *bundled, ancient* C support libs (e.g. `regex.c`) — the first
   to break on a modern compiler.
-- **`lightning/`** — GNU lightning JIT (arch-specific; wants executable memory).
-  Still bundled but unused (no x86-64 backend; interpreter-only).
+- **`lightning/`** — bundled GNU lightning JIT (1.x). Off by default (interpreter-
+  only); opt-in via `-Djit=true`, but the bundled **x86-64 backend is incomplete**,
+  so that flag errors on x86-64. Parked — see [[13-jit-lightning]] for the full map.
 - **`libgst/gstprintf.{c,h}`** — the glibc-backed printf helper that **replaced**
   the bundled `snprintfv/` (task 7; that directory is gone).
 - **Build:** **Meson** — `meson.build` (+ `libgst/`, `packages/`) and
@@ -80,8 +81,9 @@ everything:
 
 **How to build:** `entrypoint/build.sh` does `meson setup build-meson` (once) +
 `meson compile -C build-meson`. Interactively, just `meson compile -C build-meson`
-after an edit (fast, parallel-safe). `--disable-jit` equivalent is the default
-(config.h has no `ENABLE_JIT_*`); JIT is N/A on x86-64.
+after an edit (fast, parallel-safe). The JIT is off by default (no `ENABLE_JIT_*`);
+opt in with `meson setup … -Djit=true`, though it errors on x86-64 because the
+bundled lightning's 64-bit backend is unfinished — details in [[13-jit-lightning]].
 
 Deps (Dockerfile): core build — `gcc make meson ninja-build gperf bison flex gawk
 m4 libtool-ltdl-devel gmp-devel libffi-devel libsigsegv-devel readline-devel

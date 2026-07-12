@@ -64,9 +64,10 @@ make visualgst # launch the VisualGST GTK IDE (needs an X11/Wayland display)
 container, so graphical packages (GTK, SDL, Blox/Tk) run from them. If a GUI app
 fails with "cannot open display", run `xhost +SI:localuser:root` on the host once.
 
-Interpreter-only (the bundled `lightning` JIT has no x86-64 backend, so JIT is N/A
-on this arch). Inside the podman sandbox add `PODMAN_RUN_FLAGS=--cgroups=disabled`
-to run targets.
+Interpreter-only by default. There's an opt-in `-Djit=true` build flag for the
+bundled GNU lightning JIT, but its x86-64 backend is incomplete so the flag errors
+on x86-64 (see `tasks/13-jit-lightning.md`). Inside the podman sandbox add
+`PODMAN_RUN_FLAGS=--cgroups=disabled` to run targets.
 
 ## License
 
