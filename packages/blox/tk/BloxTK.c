@@ -89,8 +89,8 @@
 #include <ctype.h>
 #include <errno.h>
 #include <tcl.h>
-#define USE_COMPOSITELESS_PHOTO_PUT_BLOCK
-#define USE_OLD_IMAGE
+/* Tk 9.0 removed the USE_COMPOSITELESS_PHOTO_PUT_BLOCK / USE_OLD_IMAGE
+   compatibility shims; the calls below are ported to the current API instead.  */
 #include <tk.h>
 
 /* Hack for API changes in Tcl 8.4.0 */
@@ -187,14 +187,31 @@ tclInit (void)
   return (interp);
 }
 
+/* Tcl 9.0 removed Tcl_Eval (deprecated since 8.0); the Smalltalk side still calls
+   the C function registered as "Tcl_Eval" with an (interp, script) signature, so
+   provide a shim over Tcl_EvalEx.  */
+static int
+gst_tcl_eval (Tcl_Interp *interp, const char *script)
+{
+  return Tcl_EvalEx (interp, script, -1, 0);
+}
+
+/* Tcl 9.0 made Tcl_GetStringResult a macro, so it can't be taken by address for
+   defineCFunc; wrap it in a real function.  */
+static const char *
+gst_tcl_get_string_result (Tcl_Interp *interp)
+{
+  return Tcl_GetStringResult (interp);
+}
+
 void
 gst_initModule (VMProxy * proxy)
 {
   Tcl_FindExecutable ("");
 
   vmProxy = proxy;
-  vmProxy->defineCFunc ("Tcl_Eval", Tcl_Eval);
-  vmProxy->defineCFunc ("Tcl_GetStringResult", Tcl_GetStringResult);
+  vmProxy->defineCFunc ("Tcl_Eval", gst_tcl_eval);
+  vmProxy->defineCFunc ("Tcl_GetStringResult", gst_tcl_get_string_result);
   vmProxy->defineCFunc ("tclInit", tclInit);
   vmProxy->defineCFunc ("bloxIdle", bloxIdle);
 }
@@ -1096,8 +1113,9 @@ xpmStringRead (Tcl_Interp * interp, char *string, char *formatString,
 	  if ((*block == 0) ^ (last == 0))
 	    {
 	      if (last)
-		Tk_PhotoPutBlock (imageHandle, &blk, destX, destY,
-				  blk.width, 1);
+		/* Tk 8.5+ added interp (front) + composite rule (back).  */
+		Tk_PhotoPutBlock (interp, imageHandle, &blk, destX, destY,
+				  blk.width, 1, TK_PHOTO_COMPOSITE_SET);
 	      destX += blk.width;
 	      blk.width = 1;
 	      blk.pixelPtr = (PTR) block;
@@ -1107,7 +1125,8 @@ xpmStringRead (Tcl_Interp * interp, char *string, char *formatString,
 	}
 
       if (last)
-	Tk_PhotoPutBlock (imageHandle, &blk, destX, destY, blk.width, 1);
+	Tk_PhotoPutBlock (interp, imageHandle, &blk, destX, destY, blk.width, 1,
+			  TK_PHOTO_COMPOSITE_SET);
     }
 
   free (img.data);

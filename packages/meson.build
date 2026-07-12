@@ -99,6 +99,14 @@ if glib_dep.found() and gobject_dep.found()
     c_args : pkg_c_args, install : false)
 endif
 
-# Blox/Tk is NOT buildable as-is: its BloxTK.c targets an old Tcl/Tk API that
-# Tcl/Tk 9.0 (Fedora 44) broke (Tk_PhotoPutBlock gained args, Tcl_Eval removed).
-# Like SDL/GTK it needs an API-modernization pass -> task 10, not here.
+# ---- Blox/Tk GUI backend (task 10): ported from Tcl/Tk 8.x to Tcl/Tk 9.0
+#      (Tk_PhotoPutBlock interp+compRule args; Tcl_Eval -> Tcl_EvalEx shim) ----
+tcl_lib = cc.find_library('tcl', required : false, has_headers : 'tcl.h')
+tk_lib  = cc.find_library('tk',  required : false, has_headers : 'tk.h')
+if tcl_lib.found() and tk_lib.found()
+  built_modules += shared_module('blox-tk',
+    files('blox/tk/BloxTK.c'),
+    name_prefix : '', include_directories : common_inc,
+    dependencies : [tcl_lib, tk_lib], link_with : libsrc,
+    c_args : pkg_c_args + ['-DHAVE_TCLTK'], install : false)
+endif

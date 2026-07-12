@@ -227,7 +227,11 @@ conf.set_quoted('PREFIX', '..')
 conf.set_quoted('EXEC_PREFIX', '..')
 conf.set_quoted('KERNEL_PATH', '../share/smalltalk/kernel')
 conf.set_quoted('IMAGE_PATH', '../var/lib/smalltalk')
-conf.set_quoted('MODULE_PATH', '../lib/smalltalk')
+# Derive from libdir so it tracks lib vs lib64: the runtime search path
+# (relative to bindir) must match where install-extras puts the .so modules
+# (moduledir = libdir/smalltalk).  Hardcoding 'lib' broke module loading on
+# lib64 systems (Fedora), where modules install to ../lib64/smalltalk.
+conf.set_quoted('MODULE_PATH', '..' / get_option('libdir') / 'smalltalk')
 conf.set_quoted('LIBEXEC_PATH', '../libexec/smalltalk')
 conf.set_quoted('EXEEXT', '')
 conf.set_quoted('ARGV_EXEEXT', '')

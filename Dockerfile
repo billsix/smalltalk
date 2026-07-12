@@ -47,6 +47,8 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
                  glib2-devel \
                  gobject-introspection-devel \
                  gnutls-devel \
+                 tcl-devel \
+                 tk-devel \
                  gawk \
                  m4 \
                  pkgconf-pkg-config \

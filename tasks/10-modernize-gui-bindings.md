@@ -1,7 +1,32 @@
 # Task 10 — modernize the GUI bindings to current libraries
 
-**Status:** proposed — future work (Bill asked for this as its own task, 2026-07-11)
+**Status:** in progress — Blox/Tk DONE (ported + runtime-verified). GTK, SDL next.
 **Roadmap:** [[roadmap-phase2]] task 10. Depends on / follows [[9-gui-bindings]].
+
+## Progress log
+
+- **Blox/Tk → Tcl/Tk 9.0: DONE and runtime-verified (2026-07-11).**
+  - C port (commit 05107149): `Tk_PhotoPutBlock` 6→8 args (interp + `TK_PHOTO_COMPOSITE_SET`);
+    `Tcl_Eval` (removed in 9.0) → `gst_tcl_eval` shim over `Tcl_EvalEx`;
+    `Tcl_GetStringResult` (now a macro) → `gst_tcl_get_string_result` wrapper so
+    it can be taken by address for `defineCFunc`; dropped the `USE_OLD_IMAGE` /
+    `USE_COMPOSITELESS_PHOTO_PUT_BLOCK` compat macros; `-DHAVE_TCLTK`.
+  - **Found + fixed a separate, broader bug (commit 2cb889e2):** `MODULE_PATH`
+    was hardcoded `'../lib/smalltalk'` but modules install to
+    `libdir/smalltalk` = `../lib64/smalltalk` on Fedora. This broke loading of
+    *every* C-extension module from an installed gst (not just blox-tk) with
+    "requested module … was not found". Now derived from `get_option('libdir')`.
+    This was the actual reason blox-tk "wasn't found" at runtime — the .so was
+    fine; gst looked in the wrong directory.
+  - **Runtime verification under Xvfb :99** (never Bill's :0): blox-tk loads via
+    the default path; `Blox tclInit` succeeds (Tcl 9.0 + Tk 9.0 interp);
+    `BWindow` create → `width:height:` → `BLabel` child → `map` → `destroy` all
+    run clean, gst exits 0, no segfault. Tcl→Smalltalk **event callbacks fire**:
+    a `<Destroy>` binding to a 0-arg selector runs after `win destroy` + idle
+    pump (verified via a flag global). The `dispatchEvents: aWindow` blocking
+    loop needs a `terminateMainLoop` to end — that's upstream design (unchanged
+    by this port), not a Tk 9.0 regression.
+  - Test scripts kept in the session scratchpad (`bloxstep.st`, `bloxcb.st`).
 
 ## Goal
 
