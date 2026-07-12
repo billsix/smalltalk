@@ -22,27 +22,31 @@ GNU `lightning` JIT. This fork is being brought up to a modern toolchain.
 
 ## Status
 
-**Task 1 done** (branch `modernization`) — it builds and runs in a container on
-Fedora 44 / GCC 16:
+**All five tasks done** (branch `modernization`) — on Fedora 44 / GCC 16:
 
-- Autotools bootstrap works with **`autoreconf -vfi`** (force) + `gettext-devel`.
-- The legacy build compiles once the C dialect is pinned with **`-std=gnu17
-  -fcommon`** and the GCC-14+ pointer/implicit hard-errors are demoted with
-  `-Wno-error=…` (GCC's C23 default is what breaks the old K&R `foo()` =
-  unspecified-args declarations — see `CLAUDE.md`).
-- `make image` ships a working `gst`; `make example` evaluates a Smalltalk program.
-- Next: study the source (Task 2), the build system (Task 3), C23 modernization
-  (Task 4), Meson migration (Task 5).
+1. **Containerized** in the Fedora-44 Podman template; `make image`/`shell`/`example`.
+2. **Studied** the source and (3) the build system (archived task docs under `tasks/`).
+4. **Modernized the C to C23** — the whole tree compiles clean under **`-std=gnu2x`**
+   with no `-Wno-error` crutches (the pre-standard K&R `foo()` empty-paren decls got
+   real prototypes; `mst_Boolean` kept int-width — see `CLAUDE.md` for the runtime
+   bug that taught us that). `static_assert` invariants + `[[fallthrough]]` added.
+5. **Migrated the build to Meson** — `meson.build` replaces autotools entirely
+   (configure.ac / Makefile.am / build-aux were deleted): config.h, the
+   genbc/genvm/genprims codegen, libgst, gst/gst-tool, gst.im, 70 `.star` packages,
+   7 C-extension modules, and `meson install`. `make image` builds via Meson.
+
+`make image` ships a working `gst`; `make example` evaluates a Smalltalk program.
 
 ## Build
 
 ```sh
 make image     # build the Fedora-44 image (gst compiled inside)
 make example   # smoke test: run entrypoint/example.st through the shipped gst
-make shell     # dev shell; host repo mounted, rebuild inside with build.sh
+make shell     # dev shell; host repo mounted, `meson compile -C build-meson` to rebuild
 ```
 
-Interpreter-only (`--disable-jit`) for now; the JIT is layered back later. Inside
+Interpreter-only (the bundled `lightning` JIT has no x86-64 backend, so JIT is N/A
+on this arch). Inside
 the podman sandbox add `PODMAN_RUN_FLAGS=--cgroups=disabled` to run targets.
 
 ## License

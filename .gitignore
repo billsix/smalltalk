@@ -82,3 +82,6 @@ snprintfv/snprintfv/compat.stamp
 tests/gst.im
 tests/testsuite.dir/
 tests/testsuite.log
+
+# Meson build dir (task 5, in progress)
+/build-meson/

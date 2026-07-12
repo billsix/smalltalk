@@ -26,11 +26,10 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
      dnf install -y \
                  gcc \
                  make \
-                 automake \
-                 autoconf \
-                 libtool \
+                 meson \
+                 ninja-build \
+                 gperf \
                  libtool-ltdl-devel \
-                 gettext-devel \
                  bison \
                  flex \
                  gmp-devel \
@@ -43,7 +42,6 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
                  sqlite-devel \
                  gawk \
                  m4 \
-                 texinfo \
                  pkgconf-pkg-config \
                  zip \
                  unzip \
@@ -54,10 +52,10 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
     echo "PS1='\[\e[36m\]┌─(\t) \[\e[32m\]\u@\h:\w\n\[\e[36m\]└─λ \[\e[0m\]'" >> ~/.bashrc && \
     echo "build.sh" >> ~/.bash_history
 
-# Build gst at image-build time so the image ships a working interpreter (see
-# entrypoint/build.sh for the legacy-toolchain recipe). .dockerignore keeps .git,
-# build/, tasks/ out of the COPY. This is the whole source tree; edits during
-# `make shell` bind-mount the host repo back over it.
+# Build gst at image-build time so the image ships a working interpreter. build.sh
+# now drives the Meson build (task 5) — config.h, codegen, libgst, gst/gst-tool,
+# gst.im, .star packages, C modules. .dockerignore keeps .git, build*/, tasks/ out
+# of the COPY; edits during `make shell` bind-mount the host repo back over it.
 COPY . /root/smalltalk
 RUN /usr/local/bin/build.sh /root/smalltalk
 

@@ -49,11 +49,11 @@ example: image ## Run the image's prebuilt gst on the example Smalltalk program
 		$(CONTAINER_NAME) /root/smalltalk/entrypoint/example.st
 
 .PHONY: check
-check: image ## Run the project's own `make check` test suite inside the image
+check: image ## Run the regression test suite (meson test) inside the image
 	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(CONTAINER_NAME) \
-		-c 'make -C /root/smalltalk/build check'
+		-c 'meson test -C /root/smalltalk/build-meson'
 
 .PHONY: format
 format: image ## clang-format the VM's C sources (opt-in; not run on shell exit)

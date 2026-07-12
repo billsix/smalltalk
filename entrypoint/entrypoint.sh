@@ -5,7 +5,7 @@
 # only finds gst.im when CWD is the build dir ("couldn't load 'Builtins.st' ...
 # image bootstrap failed"). With no args, prints the version banner; otherwise
 # passes args straight through (e.g. a .st file to run). Used by `make example`.
-BUILD=/root/smalltalk/build
+BUILD=/root/smalltalk/build-meson
 GST="$BUILD/gst"
 if [ "$#" -eq 0 ]; then
     exec "$GST" --version

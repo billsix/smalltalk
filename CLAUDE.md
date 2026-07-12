@@ -23,7 +23,8 @@ unreachable from the container — Bill merges/pulls later).
   to break on a modern compiler.
 - **`lightning/`** — GNU lightning JIT (arch-specific; wants executable memory).
 - **`snprintfv/`** — bundled printf implementation.
-- **Build:** autotools — `configure.ac`, `Makefile.am` (recursive), `build-aux/`.
+- **Build:** **Meson** — `meson.build` (+ `libgst/`, `snprintfv/`, `packages/`) and
+  `build-aux-meson/` helpers (autotools was removed — see the build section below).
 - **Editor:** `smalltalk-mode.el` (the Emacs mode ships in-tree).
 
 > **In-depth architecture study:** `tasks/archive/2026/07/10/2-study-source.md` —
@@ -35,24 +36,37 @@ unreachable from the container — Bill merges/pulls later).
 > generated code (`vm.inl`/`prims.inl`/`match.h`) is a build artifact — modernize
 > the **generators** (`.def`/`.y`/`.l`), never the generated output.
 
-## Build system (autotools) — how to bootstrap it
+## Build system — **Meson** (task 5 migration; autotools is gone)
 
-Upstream CI (`.travis.yml`) does: `autoreconf -vi && ./configure && make && make
-check && make distcheck`. On **Fedora 44 (GCC 16.1.1)** that needs adjustments:
+The build was **migrated from autotools to Meson** and the autotools files
+(`configure.ac`, all `Makefile.am`, `build-aux/*.m4`) were **deleted** (2026-07-11).
+`meson.build` (top level) + `libgst/meson.build`, `snprintfv/meson.build`,
+`packages/meson.build` do everything:
 
-1. **`autoreconf -vfi`** (note the **`-f`** / force). Plain `-vi` dies in
-   `autopoint`: *"Some files have been locally modified. Not overwriting … --force
-   has not been specified."* Requires `gettext`/`gettext-devel` installed.
-2. **Out-of-tree configure** — `mkdir build && cd build && ../configure …`. We do
-   this so the container `Makefile` (Bill's template, at repo root) is never
-   clobbered by `configure`'s generated `Makefile`. `build/` is gitignored.
-3. `make`.
+- generate `config.h` (mirrors what autoconf produced for this platform) and
+  snprintfv's `compat.h` (via `snprintfv/gen-compat.sh`, from `compat.in`);
+- build the `genbc`/`genvm`/`genprims` codegen tools and run them → `vm.inl`,
+  `prims.inl`, `match.h` (explicit `custom_target` deps → **`-j`-safe**, unlike the
+  old autotools BUILT_SOURCES race);
+- build `lib-src` + `snprintfv` (static libs), `libgst` (shared), `gst`/`gst-tool`,
+  the `gst.im` base image, the 70 `.star` package archives (`build-aux-meson/
+  build-star.sh`), and the C-extension modules (iconv/digest/i18n/netlink/sqlite/
+  gdbm/xmlparser `.so`);
+- `meson install` lays out bin/lib/imagedir/pkgdatadir/moduledir (+ `.star`/modules/
+  gst.im via `build-aux-meson/install-extras.sh`); the installed gst runs standalone.
 
-Fedora build deps (Debian→Fedora from `.travis.yml`): `gcc make automake autoconf
-libtool gettext-devel gmp-devel libffi-devel libsigsegv-devel readline-devel
-ncurses-devel libtool-ltdl-devel gawk m4 texinfo pkgconf-pkg-config zip unzip
-gdbm-devel expat-devel sqlite-devel`. (SDL 1.2 / GTK2 are EOL and likely gone on
-F44 — keep the optional packages off for the minimal build.)
+**How to build:** `entrypoint/build.sh` does `meson setup build-meson` (once) +
+`meson compile -C build-meson`. Interactively, just `meson compile -C build-meson`
+after an edit (fast, parallel-safe). `--disable-jit` equivalent is the default
+(config.h has no `ENABLE_JIT_*`); JIT is N/A on x86-64.
+
+Deps (Dockerfile): `gcc make meson ninja-build gperf bison flex gawk m4
+libtool-ltdl-devel gmp-devel libffi-devel libsigsegv-devel readline-devel
+ncurses-devel gdbm-devel expat-devel sqlite-devel zip pkgconf-pkg-config`.
+
+> Full migration record: `tasks/5-meson-migration.md` (milestones 1–8). Open
+> follow-ups: `.star` gating to the enabled 53, snprintfv port-vs-replace, and the
+> C23 idiom proposals in the task-4 doc.
 
 ## The "old C" problem (what Bill couldn't crack) — NOW MODERNIZED to C23
 
@@ -62,8 +76,8 @@ arguments"*; **GCC 15/16 default to C23, where `()` means `(void)`**, so every
 call like `store_jump(a,b,c)` errored ("too many arguments … expected 0, have 3").
 
 **Task 4 fixed the source so it compiles clean under `-std=gnu2x` (GNU-dialect
-C23) — `build.sh` now uses `CFLAGS="-std=gnu2x -fcommon -g -O2"` with NO
-`-Wno-error` crutches.** History for reference:
+C23) — the Meson build uses `c_std=gnu2x` + `-fcommon` with NO `-Wno-error`
+crutches.** History for reference:
 
 - The *legacy* task-1 stopgap was `-std=gnu17 -fcommon` + `-Wno-error=…` (see the
   archived task-1 doc). That's gone.
@@ -80,10 +94,11 @@ C23) — `build.sh` now uses `CFLAGS="-std=gnu2x -fcommon -g -O2"` with NO
   alongside asserts for OOP/word-size/header-layout invariants.
 - **`-fcommon` is still on** (undoes GCC-10's `-fno-common`; dropping it — fixing
   the tentative-definition multiple-defs — is a documented follow-up, not done).
-- **`-j` is unsafe** (legacy BUILT_SOURCES race); `build.sh` does `make -j` then,
-  on failure, a **clean serial rebuild in a fresh dir** (a raced pass leaves
-  corrupt artifacts a same-dir retry would reuse → package core-dump). Meson
-  (task 5) fixes parallelism properly.
+- **Parallelism is safe now.** The old autotools build had a BUILT_SOURCES `-j`
+  race (generated headers vs the units that include them); the **Meson** build
+  declares those `custom_target` deps explicitly, so `meson compile` is fully
+  `-j`-safe — no serial fallback.
+- The C dialect (`c_std=gnu2x`) + `-fcommon` are set in `meson.build`, not build.sh.
 
 ## Container workflow (scaffolded + green — Task 1 done)
 
@@ -96,19 +111,16 @@ Fedora-44 + podman template (`Makefile`/`Dockerfile`/`entrypoint/`). gst is buil
 - `make example` — run `entrypoint/example.st` through the shipped gst (smoke test).
 - `make shell` — dev shell with the **host repo bind-mounted** over the image copy
   so edits persist to the host. Rebuild inside with `build.sh` (full) or
-  `make -C build -j$(nproc)` (fast). The image's prebuilt `build/` is shadowed by
-  the mount — intended; `make example` runs *without* the mount.
-- `make check` / `make format` / `make image-export|import` — as per template.
+  `meson compile -C build-meson` (fast). The image's prebuilt `build-meson/` is
+  shadowed by the mount — intended; `make example` runs *without* the mount.
+- `make format` / `make image-export|import` — as per template.
 - Nested (inside the podman sandbox): pass `PODMAN_RUN_FLAGS=--cgroups=disabled`
   to any run target.
 
-**The proven legacy build recipe** (in `entrypoint/build.sh`): `autoreconf -vfi`
-→ out-of-tree `../configure --disable-jit CFLAGS="-std=gnu17 -fcommon -g -O2
--Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration
--Wno-error=implicit-int -Wno-error=int-conversion"` → `make -j$(nproc) || make`
-(the recursive make isn't `-j`-safe — generated-header races). Builds the VM, the
-`gst.im` kernel image, and all ~48 packages green. gst needs
-`--image-file=build/gst.im --kernel-directory=kernel` to run outside `build/`.
+**The build** (`entrypoint/build.sh`) is now `meson setup build-meson` (once) +
+`meson compile -C build-meson` — see the Meson build-system section above. gst runs
+outside the build dir via `--image-file=build-meson/gst.im
+--kernel-directory=kernel` (the `entrypoint.sh` used by `make example`).
 No format-on-exit trap here (would swamp modernization diffs); `make format` is opt-in.
 
 ## Conventions

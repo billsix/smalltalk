@@ -1,9 +1,16 @@
 # GNU Smalltalk — containerize, modernize to C23, migrate to Meson
 
-**Status:** in progress — started 2026-07-10 (branch `modernization`)
+**Status:** ✅ **ALL 5 TASKS DONE** — 2026-07-10/11 (branch `modernization`)
 **Owner:** autonomous (Bill authorized commits on this project; git signing off).
 Commits land locally on branch `modernization` (the git server `pi@192.168.0.186`
 is unreachable from the container; Bill merges/pulls later).
+
+**Final state:** GNU Smalltalk builds + runs in Bill's Fedora-44 Podman template;
+the C is modernized to C23 (`-std=gnu2x`, no crutches); the build system is
+**Meson** (autotools deleted); `make image` / `make check` (43/43 regression
+tests) / `make example` all green. Optional follow-ups are noted per task below +
+in the archived task-4/5 docs (C23 idiom sweeps, snprintfv port-vs-replace, `.star`
+gating). JIT is N/A on x86-64.
 
 ## Goal
 
@@ -36,32 +43,27 @@ incrementally (edit → build → test loop), then (5) replace autotools with
    `bool` width-audit. Key lesson: `mst_Boolean` must stay **int-width** — a 1-byte
    `bool` corrupted VM state at runtime (gst-doc crash); a `static_assert` now
    guards it.
-5. **Migrate to Meson** — port the autotools logic to `meson.build`; drop
-   autotools. → doc when reached. (in progress)
+5. ✅ **Migrate to Meson** — **DONE (shipped) 2026-07-11.** `meson.build` (+ per-dir
+   ones) build config.h, the genbc/genvm/genprims codegen, libgst, gst/gst-tool,
+   gst.im, 70 `.star` packages, and 7 C-extension modules; `meson install` yields a
+   standalone-running installed gst. **`build.sh`/Dockerfile now build via Meson**
+   (`make image` green), so Meson is the shipped build, and the **autotools files
+   are deleted** (84: configure.ac, all Makefile.am, build-aux/*.m4 — `make image`
+   verified green without them; Bill authorized 2026-07-11). Details in
+   `tasks/archive/2026/07/11/5-meson-migration.md`. Remaining/optional: JIT (N/A on x86-64), `.star`
+   gating to the enabled 53, snprintfv port-vs-replace.
 
 Work each task on its own `tasks/<n>-*.md`, get it green, **archive** to
 `tasks/archive/<YYYY>/<MM>/<DD>/`, **commit**, then next.
 
-## Intel already gathered (2026-07-10 probe, Fedora 44)
+## Where things live now (post-completion)
 
-- **GCC is 16.1.1** — very strict; the old-C fight (task 4) will be real.
-- `autoreconf -vi` fails first in **autopoint**: *"Some files have been locally
-  modified. Not overwriting … --force has not been specified."* → bootstrap must
-  use **`autoreconf -vfi`** (force) and have **`gettext`/`gettext-devel`** installed.
-- So even the *legacy* build (task 1) is a two-front fight: get autotools to
-  bootstrap, THEN survive GCC 16. For task 1 the aim is a **minimal interpreter
-  `gst`**: `--disable-jit`, optional packages (SDL/GTK/SQL) off; layer back later.
-- Debian→Fedora dep mapping (from `.travis.yml`): readline-devel, ncurses-devel,
-  gmp-devel, gdbm-devel, libffi-devel, libsigsegv-devel, libtool-ltdl-devel,
-  expat-devel, sqlite-devel, gnutls-devel, texinfo, gawk, pkgconf, zip/unzip,
-  automake/autoconf/libtool, gettext-devel. (SDL 1.2 / GTK2 may be dropped on
-  Fedora 44 — keep them off for the minimal build.)
-
-## Cross-cutting decisions
-
-- **Out-of-tree autotools build** (`build/` dir) so the container `Makefile`
-  (Bill's template, at repo root) is never overwritten by `configure`'s generated
-  `Makefile`. `build/` gitignored.
-- Container files (`Dockerfile`, `Makefile`, `entrypoint/`) live at repo root per
-  the template; the actual autotools build runs inside the container.
-- Verify builds **nested** (`--cgroups=disabled` on inner `podman run`).
+- **Build:** `meson.build` (+ `libgst/`, `snprintfv/`, `packages/`, `tests/`) and
+  `build-aux-meson/` helpers. `entrypoint/build.sh` = `meson setup` + `meson
+  compile`. Autotools is gone. See `CLAUDE.md` for the build-system rundown.
+- **Container:** `Dockerfile`/`Makefile`/`entrypoint/` at repo root per Bill's
+  template. `make image`/`shell`/`example`/`check`/`format`. Nested runs need
+  `PODMAN_RUN_FLAGS=--cgroups=disabled`.
+- **Full detail** is in the archived task docs under `tasks/archive/2026/07/{10,11}/`
+  — including the historical autotools intel (GCC-16 `-std` fight, `autoreconf
+  -vfi`, the codegen/image bootstrap) that drove the migration.
