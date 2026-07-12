@@ -88,14 +88,14 @@ const struct tool tools[] = {
     "-h|--help --version -q|--quiet -v|-V|--verbose -C|--class: -r|--rule: \
         -c|--category: -f|--format: -o|--output: -I|--image-file: \
         -F|--output-format: --kernel-directory:",
-    NULL, true
+    nullptr, true
   },
   {
     "gst-load", "scripts/Load.st",
     "-h|--help --version -q|--quiet -v|-V|--verbose -n|--dry-run -f|--force \
 	--start:: -t|--test -I|--image-file: --kernel-directory: \
 	-i|--rebuild-image",
-    NULL, true
+    nullptr, true
   },
   {
     "gst-reload", "scripts/Load.st",
@@ -110,13 +110,13 @@ const struct tool tools[] = {
         --prepare --test -t|--target-directory: --list-files: --list-packages \
         --srcdir: --distdir|--destdir: --copy --all-files --vpath -n|--dry-run \
         -I|--image-file: --kernel-directory: --update|--download ",
-    NULL, true
+    nullptr, true
   },
   {
     "gst-sunit", "scripts/Test.st",
     "-h|--help --version -q|--quiet -v|-V|--verbose -f|--file: -p|--package: \
 	-I|--image-file: --kernel-directory: -d|--debug",
-    NULL, true
+    nullptr, true
   },
   {
     "gst-browser", "scripts/Load.st",
@@ -132,23 +132,23 @@ const struct tool tools[] = {
     "gst-doc", "scripts/GenDoc.st",
     "-h|--help --version -p|--package: -f|--file: -I|--image-file: \
         -n|--namespace: -o|--output: --kernel-directory: -F|--output-format: -v|-V|--verbose",
-    NULL, true
+    nullptr, true
   },
   {
     "gst-remote", "scripts/Remote.st",
     "-h|--help --version --daemon --server -p|--port: -f|--file: -e|--eval: \
  	-l|--login: --package: --start: --stop: --pid --kill --snapshot:: \
 	-I|--image-file: --kernel-directory: -v|-V|--verbose --no-line-numbers",
-    NULL, true
+    nullptr, true
   },
   {
     "gst-profile", "scripts/Profile.st",
     "-f|--file: -e|--eval: -o|--output: -h|--help --version \
 	--no-separate-blocks -v|-V|--verbose",
-    NULL, true
+    nullptr, true
   },
 
-  { NULL, NULL, NULL, NULL, false }
+  { nullptr, nullptr, nullptr, nullptr, false }
 };
 
 /* An option parser compatible with the one in the Getopt class.
@@ -200,7 +200,7 @@ setup_option (char *p, char *end)
   while (p)
     {
       unsigned char short_opt = 0;
-      const char *long_opt = NULL;
+      const char *long_opt = nullptr;
 
       if (*p++ != '-')
 	abort ();
@@ -213,7 +213,7 @@ setup_option (char *p, char *end)
 	{
 	  short_opt = *p++;
 	  if (!*p)
-	    p = NULL;
+	    p = nullptr;
 	  else if (*p++ != '|')
 	    abort ();
 	}
@@ -352,11 +352,11 @@ parse_short_options (const char *name, const char *arg)
         option_error ("invalid option -%c", short_opt);
 
       if (have_arg == OPT_NONE || (have_arg == OPT_OPTIONAL && !*name))
-        parse_option (short_opt, NULL, NULL);
+        parse_option (short_opt, nullptr, nullptr);
 
       else if (*name || arg)
         {
-          parse_option (short_opt, NULL, *name ? name : arg);
+          parse_option (short_opt, nullptr, *name ? name : arg);
           return *name ? 1 : 2;
         }
 
@@ -370,7 +370,7 @@ parse_short_options (const char *name, const char *arg)
 int
 parse_long_option (const char *name, const char *arg)
 {
-  struct long_option *all_opts, *opt = NULL;
+  struct long_option *all_opts, *opt = nullptr;
   int num_matches = 0;
   int len;
   const char *p = strchr (name, '=');
@@ -429,7 +429,7 @@ parse_options (const char **argv)
     {
       if (at_end || argv[0][0] != '-' || argv[0][1] == '\0')
 	{
-	  parse_option (0, NULL, argv[0]);
+	  parse_option (0, nullptr, argv[0]);
 	  argv++;
 	}
 

@@ -494,7 +494,7 @@ expected (gst_parser *p, int token, ...)
   const char *sep = ", expected";
   char *msg;
 
-  Filament *out_fil = filnew (NULL, 0);
+  Filament *out_fil = filnew (nullptr, 0);
   filprintf (out_fil, "parse error");
 
   va_start (ap, token);
@@ -584,7 +584,7 @@ execute_doit (gst_parser *p, tree_node temps, tree_node stmts,
 
   method =
     _gst_make_method (&stmts->location, loc(p, 0),
-                      NULL, temps, NULL, stmts,
+                      nullptr, temps, nullptr, stmts,
                       _gst_get_current_namespace (),
                       _gst_current_parser->currentClass,
                       _gst_nil_oop,
@@ -609,7 +609,7 @@ execute_doit (gst_parser *p, tree_node temps, tree_node stmts,
 static void
 parse_doit (gst_parser *p, mst_Boolean fail_at_eof)
 {
-  tree_node statement = NULL;
+  tree_node statement = nullptr;
   mst_Boolean caret;
 
   if (token (p, 0) == '|')
@@ -632,7 +632,7 @@ parse_doit (gst_parser *p, mst_Boolean fail_at_eof)
     }
   else if (statement)
     {
-      execute_doit (p, NULL, statement, NULL, true, false);
+      execute_doit (p, nullptr, statement, nullptr, true, false);
 
       /* Because a '.' could be inserted automagically, the next token
          value might be already on the obstack.  Do not free in that
@@ -655,7 +655,7 @@ parse_doit (gst_parser *p, mst_Boolean fail_at_eof)
 static mst_Boolean
 parse_scoped_definition (gst_parser *p, tree_node first_stmt)
 {	
-  OOP classOOP = NULL;
+  OOP classOOP = nullptr;
   tree_node receiver = first_stmt->v_expr.receiver;
   tree_node expression = first_stmt->v_expr.expression;
   
@@ -696,7 +696,7 @@ parse_scoped_definition (gst_parser *p, tree_node first_stmt)
   else if (first_stmt->nodeType == TREE_UNARY_EXPR
 	   && first_stmt->v_expr.selector == _gst_intern_string ("extend"))
     {
-      OOP classOrMetaclassOOP = NULL;
+      OOP classOrMetaclassOOP = nullptr;
       mst_Boolean ret_value;
 
       if (receiver->nodeType == TREE_VARIABLE_NODE)
@@ -708,7 +708,7 @@ parse_scoped_definition (gst_parser *p, tree_node first_stmt)
 	       && receiver->v_expr.selector == _gst_intern_string ("class"))
  	{
  	  classOOP = parse_class (p, receiver->v_expr.receiver);
-	  classOrMetaclassOOP = classOOP ? OOP_CLASS (classOOP) : NULL;
+	  classOrMetaclassOOP = classOOP ? OOP_CLASS (classOOP) : nullptr;
  	}	   
       if (classOrMetaclassOOP != NULL) 
  	{
@@ -731,7 +731,7 @@ parse_scoped_definition (gst_parser *p, tree_node first_stmt)
 static void
 parse_eval_definition (gst_parser *p)
 {
-  tree_node tmps = NULL, stmts = NULL;
+  tree_node tmps = nullptr, stmts = nullptr;
   OOP oldDictionary = _gst_push_temporaries_dictionary ();
   jmp_buf old_recover;
 
@@ -740,7 +740,7 @@ parse_eval_definition (gst_parser *p)
   if (setjmp (p->recover) == 0)
     {
       tmps = parse_temporaries (p, false);
-      stmts = parse_statements (p, NULL, true);
+      stmts = parse_statements (p, nullptr, true);
       lex_must_be (p, ']');
     }
 
@@ -754,7 +754,7 @@ parse_eval_definition (gst_parser *p)
 	  fflush (stderr);
         }
 
-      resultOOP = execute_doit (p, tmps, stmts, NULL, true,
+      resultOOP = execute_doit (p, tmps, stmts, nullptr, true,
                                 _gst_regression_testing);
 
       if (_gst_regression_testing)
@@ -799,7 +799,7 @@ make_attribute (gst_parser *p, OOP classOOP, tree_node attribute_keywords)
        i++, keyword = keyword->v_list.next)
     {
       tree_node value = keyword->v_list.value;
-      OOP result = execute_doit (p, NULL, value, classOOP, false, true);
+      OOP result = execute_doit (p, nullptr, value, classOOP, false, true);
       if (!result)
         {
           _gst_had_error = true;
@@ -963,7 +963,7 @@ parse_class_definition (gst_parser *p, OOP classOOP, mst_Boolean extend)
 	      if (!_gst_had_error)
 		{
 	          stmt = _gst_make_statement_list (&stmt->location, stmt);
-	          result = execute_doit (p, NULL, stmt, the_class, false, true);
+	          result = execute_doit (p, nullptr, stmt, the_class, false, true);
 
 	          if (result)
 		    DICTIONARY_AT_PUT (class_var_dict, name, result);
@@ -1176,7 +1176,7 @@ parse_class (gst_parser *p,
       if (currentOOP == _gst_nil_oop)
 	{
 	  _gst_errorf_at (list->location.first_line, "key %s not found", name);
-	  return NULL;
+	  return nullptr;
 	}
 
       next = list->v_list.next;
@@ -1187,7 +1187,7 @@ parse_class (gst_parser *p,
 	      _gst_errorf_at (list->location.first_line,
 			      "expected class named %s, found %O", 
 			   name, OOP_INT_CLASS (currentOOP));
-	      return NULL;
+	      return nullptr;
 	    }
 	}
       else
@@ -1197,7 +1197,7 @@ parse_class (gst_parser *p,
 	      _gst_errorf_at  (list->location.first_line,
 			       "expected namespace named %s, found %O", 
 			       name, OOP_INT_CLASS (currentOOP));
-	      return NULL;
+	      return nullptr;
 	    }
 	}
       list = next;
@@ -1223,7 +1223,7 @@ parse_namespace (gst_parser *p, tree_node list)
 	{
 	  _gst_errorf_at (list->location.first_line, 
 			  "key %s not found", list->v_list.name);
-	  return NULL;
+	  return nullptr;
 	}
       
       if (!_gst_object_is_kind_of (current_namespace, _gst_dictionary_class))
@@ -1231,7 +1231,7 @@ parse_namespace (gst_parser *p, tree_node list)
 	  _gst_errorf_at (list->location.first_line, 
 			  "expected namespace named %s, found %O", 
 			  list->v_list.name, OOP_INT_CLASS (current_namespace));
-	  return NULL;
+	  return nullptr;
 	}
 
       list = list->v_list.next;
@@ -1263,7 +1263,7 @@ static void
 parse_instance_variables (gst_parser *p, OOP classOOP, mst_Boolean extend)
 {
   char *vars;
-  Filament *fil = filnew (NULL, 0);
+  Filament *fil = filnew (nullptr, 0);
   
   if (extend)
     {
@@ -1321,7 +1321,7 @@ parse_method_list (gst_parser *p)
 static void
 parse_method (gst_parser *p, int at_end)
 {
-  tree_node pat, temps, stmts, attrs = NULL;
+  tree_node pat, temps, stmts, attrs = nullptr;
   YYLTYPE current_pos;
   tree_node method;
 
@@ -1331,14 +1331,14 @@ parse_method (gst_parser *p, int at_end)
     lex_skip_mandatory (p, '[');
 
   if (token (p, 0) == '<')
-    attrs = parse_attributes (p, NULL);
+    attrs = parse_attributes (p, nullptr);
 
   temps = parse_temporaries (p, false);
 
   if (token (p, 0) == '<')
     attrs = parse_attributes (p, attrs);
 
-  stmts = parse_statements (p, NULL, true);
+  stmts = parse_statements (p, nullptr, true);
 
   /* Don't lex until _gst_free_tree, or we lose a token.  */
   lex_must_be (p, at_end);
@@ -1349,7 +1349,7 @@ parse_method (gst_parser *p, int at_end)
     current_pos.file_offset++;
 
   method = _gst_make_method (&pat->location, &current_pos,
-			     pat, temps, attrs, stmts, NULL,
+			     pat, temps, attrs, stmts, nullptr,
 			     _gst_current_parser->currentClass,
 			     _gst_current_parser->currentCategory,
 			     at_end != ']');
@@ -1390,7 +1390,7 @@ parse_message_pattern (gst_parser *p)
     {
     case IDENTIFIER:
       lex (p);
-      pat = _gst_make_unary_expr (&location, NULL, sval); 
+      pat = _gst_make_unary_expr (&location, nullptr, sval); 
       break;
 
     case BINOP:
@@ -1400,12 +1400,12 @@ parse_message_pattern (gst_parser *p)
     case '|':
       lex (p);
       arg = parse_variable (p);
-      pat = _gst_make_binary_expr (&location, NULL, sval, arg);
+      pat = _gst_make_binary_expr (&location, nullptr, sval, arg);
       break;
 
     case KEYWORD:
       pat = parse_keyword_variable_list (p);
-      pat = _gst_make_keyword_expr (&location, NULL, pat);
+      pat = _gst_make_keyword_expr (&location, nullptr, pat);
       break;
 
     default:
@@ -1419,7 +1419,7 @@ static tree_node
 parse_keyword_variable_list (gst_parser *p)
 {
   YYLTYPE location = *loc (p, 0);
-  tree_node pat = NULL, arg;
+  tree_node pat = nullptr, arg;
 
   do
     {
@@ -1484,7 +1484,7 @@ parse_attribute (gst_parser *p)
       new_instance_with (_gst_array_class, 0, &argsOOP);
       MAKE_OOP_READONLY (selectorOOP, true);
       MAKE_OOP_READONLY (argsOOP, true);
-      message = _gst_make_unary_expr (&location, NULL, sel);
+      message = _gst_make_unary_expr (&location, nullptr, sel);
       attributeOOP = _gst_message_new_args (selectorOOP, argsOOP);
     }
   else
@@ -1513,9 +1513,9 @@ parse_attribute (gst_parser *p)
 static tree_node
 parse_temporaries (gst_parser *p, mst_Boolean implied_pipe)
 {
-  tree_node temps = NULL;
+  tree_node temps = nullptr;
   if (!implied_pipe && !lex_skip_if (p, '|', false))
-    return NULL;
+    return nullptr;
 
   while (!lex_skip_if (p, '|', true))
     {
@@ -1551,7 +1551,7 @@ parse_statements (gst_parser *p, tree_node first_stmt, mst_Boolean accept_caret)
 	return stmts;
     }
   else
-    stmts = NULL;
+    stmts = nullptr;
 
   do
     {
@@ -1584,7 +1584,7 @@ parse_statements (gst_parser *p, tree_node first_stmt, mst_Boolean accept_caret)
 static tree_node
 parse_expression (gst_parser *p, enum expr_kinds kind)
 {
-  tree_node node, assigns = NULL;
+  tree_node node, assigns = nullptr;
   for (;;)
     {
       if (token (p, 0) != IDENTIFIER)
@@ -1682,7 +1682,7 @@ parse_primary (gst_parser *p)
       break;
 
     default:
-      return NULL;
+      return nullptr;
     }
 
   return node;
@@ -1852,7 +1852,7 @@ parse_literal (gst_parser *p, mst_Boolean array)
       break;
 
     default:
-      return NULL;
+      return nullptr;
     }
 
   lex (p);
@@ -1867,7 +1867,7 @@ parse_literal (gst_parser *p, mst_Boolean array)
 static tree_node
 parse_array_literal (gst_parser *p)
 {
-  tree_node elts = NULL;
+  tree_node elts = nullptr;
   assert (token (p, 0) == '(');
   lex (p);
 
@@ -1875,7 +1875,7 @@ parse_array_literal (gst_parser *p)
     {
       tree_node lit = parse_literal (p, true);
       if (lit == NULL)
-	return NULL;
+	return nullptr;
       elts = _gst_add_node (elts, _gst_make_array_elt (&lit->location, lit));
     }
 
@@ -1921,7 +1921,7 @@ parse_builtin_identifier (gst_parser *p)
 static tree_node
 parse_byte_array_literal (gst_parser *p)
 {
-  tree_node elts = NULL;
+  tree_node elts = nullptr;
   assert (token (p, 0) == '[');
   lex (p);
 
@@ -1956,7 +1956,7 @@ parse_compile_time_constant (gst_parser *p)
   lex (p);
   lex_skip_mandatory (p, '(');
   temps = parse_temporaries (p, false);
-  statements = parse_statements (p, NULL, true);
+  statements = parse_statements (p, nullptr, true);
   lex_skip_mandatory (p, ')');
 
   if (!statements || _gst_had_error)
@@ -1968,7 +1968,7 @@ parse_compile_time_constant (gst_parser *p)
     currentClass = OOP_CLASS(_gst_undefined_object_class);
 
   return _gst_make_method (&location, loc(p, 0),
-                           NULL, temps, NULL, statements, NULL,
+                           nullptr, temps, nullptr, statements, nullptr,
                            currentClass,
                            _gst_nil_oop,
                            false);
@@ -2003,7 +2003,7 @@ parse_array_constructor (gst_parser *p)
   assert (token (p, 0) == '{');
   lex (p);
 
-  stmts = parse_statements (p, NULL, false);
+  stmts = parse_statements (p, nullptr, false);
   lex_skip_mandatory (p, '}');
   return _gst_make_array_constructor (&location, stmts); 
 }
@@ -2042,12 +2042,12 @@ parse_block (gst_parser *p)
     }
   else
     {
-      vars = NULL;
+      vars = nullptr;
       implied_pipe = false;
     }
 
   temps = parse_temporaries (p, implied_pipe);
-  stmts = parse_statements (p, NULL, true);
+  stmts = parse_statements (p, nullptr, true);
 
   lex_skip_mandatory (p, ']');
   return _gst_make_block (&location, vars, temps, stmts);
@@ -2060,7 +2060,7 @@ parse_block (gst_parser *p)
 static tree_node
 parse_block_variables (gst_parser *p)
 {
-  tree_node vars = NULL;
+  tree_node vars = nullptr;
   assert (token (p, 0) == ':');
 
   while (lex_skip_if (p, ':', false))
@@ -2137,14 +2137,14 @@ parse_message_expression (gst_parser *p, tree_node receiver, enum expr_kinds kin
 static tree_node
 parse_cascaded_messages (gst_parser *p)
 {
-  tree_node cascade = NULL;
+  tree_node cascade = nullptr;
   while (lex_skip_if (p, ';', false))
     {
       tree_node node;
       switch (token (p, 0))
 	{
 	case IDENTIFIER:
-	  node = parse_unary_expression (p, NULL, EXPR_CASCADED);
+	  node = parse_unary_expression (p, nullptr, EXPR_CASCADED);
 	  break;
 
 	case '>':
@@ -2152,11 +2152,11 @@ parse_cascaded_messages (gst_parser *p)
 	case '<':
         case '-':
 	case '|':
-	  node = parse_binary_expression (p, NULL, EXPR_CASCADED);
+	  node = parse_binary_expression (p, nullptr, EXPR_CASCADED);
 	  break;
 
 	case KEYWORD:
-	  node = parse_keyword_expression (p, NULL, EXPR_CASCADED);
+	  node = parse_keyword_expression (p, nullptr, EXPR_CASCADED);
 	  break;
 
 	default:
@@ -2219,13 +2219,13 @@ parse_keyword_expression (gst_parser *p, tree_node receiver, enum expr_kinds kin
 {
   YYLTYPE location = receiver ? receiver->location : *loc(p,0);
   tree_node list = parse_keyword_list (p, kind);
-  return list ? _gst_make_keyword_expr (&location, receiver, list) : NULL;
+  return list ? _gst_make_keyword_expr (&location, receiver, list) : nullptr;
 }
 
 static tree_node
 parse_keyword_list (gst_parser *p, enum expr_kinds kind)
 {
-  tree_node expr = NULL;
+  tree_node expr = nullptr;
   assert (token (p, 0) == KEYWORD);
 
   do
@@ -2302,18 +2302,18 @@ is_unlikely_selector (register const char *str)
   static const char *rest[] =
     {
       "elf",
-      NULL,
-      NULL,
+      nullptr,
+      nullptr,
       "uper",
-      NULL,
-      NULL,
-      NULL,
+      nullptr,
+      nullptr,
+      nullptr,
       "alse",
-      NULL,
-      NULL,
+      nullptr,
+      nullptr,
       "il",
-      NULL,
-      NULL,
+      nullptr,
+      nullptr,
       "hisContext",
       "rue"
     };

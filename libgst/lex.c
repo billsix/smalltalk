@@ -77,7 +77,7 @@
 #define SYMBOL_CHAR		16
 
 /* The obstack containing parse tree nodes.  */
-struct obstack *_gst_compilation_obstack = NULL;
+struct obstack *_gst_compilation_obstack = nullptr;
 
 /* True if errors must be reported to the standard error, false if
    errors should instead stored so that they are passed to Smalltalk
@@ -96,8 +96,8 @@ mst_Boolean _gst_error_recovery = false;
 
 /* The location of the first error reported, stored here so that
    compilation primitives can pass them to Smalltalk code.  */
-char *_gst_first_error_str = NULL;
-char *_gst_first_error_file = NULL;
+char *_gst_first_error_str = nullptr;
+char *_gst_first_error_file = nullptr;
 int _gst_first_error_line = 0;
 
 /* Last returned token.  */
@@ -240,11 +240,11 @@ static const lex_tab_elt char_table[128] = {
 /*   6 */ {invalid, 0, 0},
 /*   7 */ {invalid, 0, 0},
 /*   8 */ {invalid, 0, 0},
-/*   9 */ {0, 0, WHITE_SPACE},
+/*   9 */ {nullptr, 0, WHITE_SPACE},
 /*  10 */ {scan_newline, 0, 0},
 /*  11 */ {invalid, 0, 0},
-/*  12 */ {0, 0, WHITE_SPACE},
-/*  13 */ {0, 0, WHITE_SPACE},
+/*  12 */ {nullptr, 0, WHITE_SPACE},
+/*  13 */ {nullptr, 0, WHITE_SPACE},
 /*  14 */ {invalid, 0, 0},
 /*  15 */ {invalid, 0, 0},
 /*  16 */ {invalid, 0, 0},
@@ -263,7 +263,7 @@ static const lex_tab_elt char_table[128] = {
 /*  29 */ {invalid, 0, 0},
 /*  30 */ {invalid, 0, 0},
 /*  31 */ {invalid, 0, 0},
-/*     */ {0, 0, WHITE_SPACE},
+/*     */ {nullptr, 0, WHITE_SPACE},
 /*   ! */ {scan_reset_paren, 0, 0},
 /*   " */ {comment, 0, 0},
 /*   # */ {scan_symbol, 0, 0},
@@ -277,7 +277,7 @@ static const lex_tab_elt char_table[128] = {
 /*   + */ {scan_bin_op, 0, BIN_OP_CHAR},
 /*   , */ {scan_bin_op, 0, BIN_OP_CHAR},
 /*   - */ {scan_bin_op, 0, BIN_OP_CHAR},
-/*   . */ {0, '.', 0},
+/*   . */ {nullptr, '.', 0},
 /*   / */ {scan_bin_op, 0, BIN_OP_CHAR},
 /*   0 */ {scan_number, 0, DIGIT | ID_CHAR | SYMBOL_CHAR},
 /*   1 */ {scan_number, 0, DIGIT | ID_CHAR | SYMBOL_CHAR},
@@ -290,7 +290,7 @@ static const lex_tab_elt char_table[128] = {
 /*   8 */ {scan_number, 0, DIGIT | ID_CHAR | SYMBOL_CHAR},
 /*   9 */ {scan_number, 0, DIGIT | ID_CHAR | SYMBOL_CHAR},
 /*   : */ {scan_colon, 0, SYMBOL_CHAR},
-/*   ; */ {0, ';', 0},
+/*   ; */ {nullptr, ';', 0},
 /*   < */ {scan_bin_op, 0, BIN_OP_CHAR},
 /*   = */ {scan_bin_op, 0, BIN_OP_CHAR},
 /*   > */ {scan_bin_op, 0, BIN_OP_CHAR},
@@ -325,8 +325,8 @@ static const lex_tab_elt char_table[128] = {
 /*   [ */ {scan_open_paren, 0, 0},
 /*   \ */ {scan_bin_op, 0, BIN_OP_CHAR},
 /*   ] */ {scan_close_paren, 0, 0},
-/*   ^ */ {0, '^', 0},
-/*   _ */ {0, ASSIGNMENT, ID_CHAR | SYMBOL_CHAR},
+/*   ^ */ {nullptr, '^', 0},
+/*   _ */ {nullptr, ASSIGNMENT, ID_CHAR | SYMBOL_CHAR},
 /*   ` */ {invalid, 0, 0},
 /*   a */ {scan_ident, 0, ID_CHAR | SYMBOL_CHAR},
 /*   b */ {scan_ident, 0, ID_CHAR | SYMBOL_CHAR},
@@ -826,7 +826,7 @@ scan_number (int c,
 	else if (CHAR_TAB (ic)->char_class & DIGIT)
 	  {
 	    /* 123s4 format -- parse the exponent */
-	    floatExponent = scan_digits (ic, false, 10, &dummy, NULL);
+	    floatExponent = scan_digits (ic, false, 10, &dummy, nullptr);
 	  }
 	else if (CHAR_TAB (ic)->char_class & ID_CHAR)
 	  {
@@ -885,12 +885,12 @@ scan_number (int c,
         ;
       else if (ic == '-') {
 	  floatExponent =
-	    scan_digits (_gst_next_char (), true, 10, &dummy, NULL);
+	    scan_digits (_gst_next_char (), true, 10, &dummy, nullptr);
 	  exponent -= (int) floatExponent;
 	}
       else if (CHAR_TAB (ic)->char_class & DIGIT)
 	{
-	  floatExponent = scan_digits (ic, false, 10, &dummy, NULL);
+	  floatExponent = scan_digits (ic, false, 10, &dummy, nullptr);
 	  exponent += (int) floatExponent;
 	}
       else if (CHAR_TAB (ic)->char_class & ID_CHAR)

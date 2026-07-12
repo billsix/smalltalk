@@ -83,12 +83,12 @@ int _gst_verbosity = 2;
 
 /* These contain the default path that was picked (after looking at the
    environment variables) for the kernel files and the image.  */
-const char *_gst_kernel_file_path = NULL;
-const char *_gst_image_file_path = NULL;
+const char *_gst_kernel_file_path = nullptr;
+const char *_gst_image_file_path = nullptr;
 
 /* The ".st" directory, in the current directory or in the user's
    home directory.  */
-const char *_gst_user_file_base_path = NULL;
+const char *_gst_user_file_base_path = nullptr;
 
 /* Whether to look for user files.  */
 static mst_Boolean no_user_files = false;
@@ -97,7 +97,7 @@ static mst_Boolean no_user_files = false;
    command line is parsed, the checking of the dates of the kernel source files
    against the image file date is overridden.  If it is NULL, it is set to
    default_image_name.  */
-const char *_gst_binary_image_name = NULL;
+const char *_gst_binary_image_name = nullptr;
 
 /* This is used by the callin functions to auto-initialize Smalltalk.
    When it's not true, initialization needs to be performed.  It's set
@@ -145,9 +145,9 @@ static int load_standard_files (void);
 /* Path names for the per-user customization files, respectively
    init.st (loaded at every startup) and pre.st (loaded before a local
    image is saved.  */
-static const char *user_init_file = NULL;
-static const char *user_pre_image_file = NULL;
-static const char *site_pre_image_file = NULL;
+static const char *user_init_file = nullptr;
+static const char *user_pre_image_file = nullptr;
+static const char *site_pre_image_file = nullptr;
 
 /* The complete list of "kernel" class and method definitions.  Each
    of these files is loaded, in the order given below.  Their last
@@ -296,12 +296,12 @@ static const char standard_files[] = {
 /* The argc and argv that are passed to libgst via gst_smalltalk_args. 
    The default is passing no parameters.  */
 static int smalltalk_argc = 0;
-static const char **smalltalk_argv = NULL;
+static const char **smalltalk_argv = nullptr;
 
 /* The argc and argv that are made available to Smalltalk programs
    through the -a option.  */
 int _gst_smalltalk_passed_argc = 0;
-const char **_gst_smalltalk_passed_argv = NULL;
+const char **_gst_smalltalk_passed_argv = nullptr;
 
 
 
@@ -349,7 +349,7 @@ _gst_initialize (const char *kernel_dir,
       && !_gst_file_is_readable (kernel_dir))
     {
       if (flags & GST_IGNORE_BAD_KERNEL_PATH)
-	kernel_dir = NULL;
+	kernel_dir = nullptr;
       else
 	{
           _gst_errorf ("kernel path %s not readable", kernel_dir);
@@ -364,7 +364,7 @@ _gst_initialize (const char *kernel_dir,
       && !_gst_file_is_readable (image_file))
     {
       if (flags & GST_IGNORE_BAD_IMAGE_PATH)
-	image_file = NULL;
+	image_file = nullptr;
       else
 	{
 	  _gst_errorf ("Couldn't open image file %s", image_file);
@@ -453,7 +453,7 @@ _gst_initialize (const char *kernel_dir,
   if (!_gst_regression_testing)
     user_init_file = find_user_file (USER_INIT_FILE_NAME);
   else
-    user_init_file = NULL;
+    user_init_file = nullptr;
 
   _gst_init_sysdep ();
   _gst_init_signals ();
@@ -467,7 +467,7 @@ _gst_initialize (const char *kernel_dir,
       _gst_declare_tracing = 0;
       _gst_execution_tracing = 0;
       _gst_verbosity = 2;
-      setvbuf (stdout, NULL, _IOLBF, 1024);
+      setvbuf (stdout, nullptr, _IOLBF, 1024);
     }
 
   if (rebuild_image_flags == 0)
@@ -631,7 +631,7 @@ _gst_find_file (const char *fileName,
     return fullFileName;
 
   xfree (fullFileName);
-  return NULL;
+  return nullptr;
 }
 
 
@@ -640,13 +640,13 @@ find_user_file (const char *fileName)
 {
   char *fullFileName;
   if (no_user_files)
-    return NULL;
+    return nullptr;
 
   asprintf (&fullFileName, "%s/%s", _gst_user_file_base_path, fileName);
   if (!_gst_file_is_readable (fullFileName))
     {
       xfree (fullFileName);
-      return NULL;
+      return nullptr;
     }
   else
     return fullFileName;

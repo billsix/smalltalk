@@ -240,8 +240,10 @@ configure_file(output : 'config.h', configuration : conf)
 
 # All TUs see config.h (autotools DEFS=-DHAVE_CONFIG_H) and the build root for it.
 add_project_arguments('-DHAVE_CONFIG_H', language : 'c')
-# -fcommon retained (see task 4); build-machine root holds the generated config.h.
-add_project_arguments('-fcommon', language : 'c')
+# NOTE: -fcommon was needed by the legacy build (GCC-10+ -fno-common vs old
+# header tentative-definitions), but the task-4 C23 modernization added the real
+# prototypes/externs, so the tree now links clean under the default -fno-common.
+# (Verified: dropping -fcommon → 0 multiple-definition errors.) So it is gone.
 # AC_USE_SYSTEM_EXTENSIONS: glibc gates accept4/mkdtemp/... behind _GNU_SOURCE.
 # On the command line so they're set before any system header (config.h relies on
 # being included first, which is more fragile).

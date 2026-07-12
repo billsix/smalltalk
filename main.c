@@ -128,29 +128,29 @@ static const char copyright_and_legal_stuff_text[] =
 #define OPTIONS "-acDEf:ghiI:K:lL:QqrSvV"
 
 static const struct option long_options[] = {
-  {"smalltalk-args", 0, 0, 'a'},
-  {"core-dump", 0, 0, 'c'},
-  {"declaration-trace", 0, 0, 'D'},
-  {"execution-trace", 0, 0, 'E'},
-  {"file", 0, 0, 'f'},
-  {"kernel-directory", 1, 0, OPT_KERNEL_DIR},
-  {"no-user-files", 0, 0, OPT_NO_USER},
-  {"no-gc-message", 0, 0, 'g'},
-  {"help", 0, 0, 'h'},
-  {"maybe-rebuild-image", 0, 0, OPT_MAYBE_REBUILD},
-  {"rebuild-image", 0, 0, 'i'},
-  {"image-file", 1, 0, 'I'},
-  {"kernel-file", 1, 0, 'K'},
-  {"emacs-mode", 0, 0, OPT_EMACS_MODE},
-  {"quiet", 0, 0, 'q'},
-  {"no-messages", 0, 0, 'q'},
-  {"silent", 0, 0, 'q'},
-  {"regression-test", 0, 0, 'r'},
-  {"snapshot", 0, 0, 'S'},
-  {"version", 0, 0, 'v'},
-  {"verbose", 0, 0, 'V'},
-  {"no-line-numbers", 0, 0, OPT_NO_LINE_NUMBERS},
-  {NULL, 0, 0, 0}
+  {"smalltalk-args", 0, nullptr, 'a'},
+  {"core-dump", 0, nullptr, 'c'},
+  {"declaration-trace", 0, nullptr, 'D'},
+  {"execution-trace", 0, nullptr, 'E'},
+  {"file", 0, nullptr, 'f'},
+  {"kernel-directory", 1, nullptr, OPT_KERNEL_DIR},
+  {"no-user-files", 0, nullptr, OPT_NO_USER},
+  {"no-gc-message", 0, nullptr, 'g'},
+  {"help", 0, nullptr, 'h'},
+  {"maybe-rebuild-image", 0, nullptr, OPT_MAYBE_REBUILD},
+  {"rebuild-image", 0, nullptr, 'i'},
+  {"image-file", 1, nullptr, 'I'},
+  {"kernel-file", 1, nullptr, 'K'},
+  {"emacs-mode", 0, nullptr, OPT_EMACS_MODE},
+  {"quiet", 0, nullptr, 'q'},
+  {"no-messages", 0, nullptr, 'q'},
+  {"silent", 0, nullptr, 'q'},
+  {"regression-test", 0, nullptr, 'r'},
+  {"snapshot", 0, nullptr, 'S'},
+  {"version", 0, nullptr, 'v'},
+  {"verbose", 0, nullptr, 'V'},
+  {"no-line-numbers", 0, nullptr, OPT_NO_LINE_NUMBERS},
+  {nullptr, 0, nullptr, 0}
 };
 
 struct loaded_file {
@@ -164,7 +164,7 @@ int n_loaded_files;
 
 /* These contain the default path that was picked (after looking at the
    environment variables) for the kernel files and the image.  */
-char *kernel_dir = NULL;
+char *kernel_dir = nullptr;
 
 /* Mapped to the corresponding GST variable, with additional care to
    handle more than 1 occurrence of the option.  */
@@ -182,7 +182,7 @@ mst_Boolean snapshot_after_load;
    command line is parsed, the checking of the dates of the kernel source files
    against the image file date is overridden.  If it is NULL, it is set to
    default_image_name.  */
-const char *image_file = NULL;
+const char *image_file = nullptr;
 
 /* Prompt; modified if --emacs-process is given to add a ^A in front of it.  */
 const char *stdin_prompt = "st> ";
@@ -200,7 +200,7 @@ parse_args (int argc,
   opterr = 1;
 
   while ((ch = getopt_long (argc, (char **) argv, OPTIONS,
-			    long_options, NULL)) != -1)
+			    long_options, nullptr)) != -1)
     {
 
 #if DEBUG_GETOPT

@@ -76,108 +76,108 @@ class_definition;
 
 /* Primary class variables.  These variables hold the class objects for
    most of the builtin classes in the system */
-OOP _gst_abstract_namespace_class = NULL;
-OOP _gst_array_class = NULL;
-OOP _gst_arrayed_collection_class = NULL;
-OOP _gst_association_class = NULL;
-OOP _gst_behavior_class = NULL;
-OOP _gst_binding_dictionary_class = NULL;
-OOP _gst_block_closure_class = NULL;
-OOP _gst_block_context_class = NULL;
-OOP _gst_boolean_class = NULL;
-OOP _gst_byte_array_class = NULL;
-OOP _gst_c_callable_class = NULL;
-OOP _gst_c_callback_descriptor_class = NULL;
-OOP _gst_c_func_descriptor_class = NULL;
-OOP _gst_c_object_class = NULL;
-OOP _gst_c_type_class = NULL;
-OOP _gst_callin_process_class = NULL;
-OOP _gst_char_class = NULL;
-OOP _gst_character_array_class = NULL;
-OOP _gst_class_class = NULL;
-OOP _gst_class_description_class = NULL;
-OOP _gst_collection_class = NULL;
-OOP _gst_compiled_block_class = NULL;
-OOP _gst_compiled_code_class = NULL;
-OOP _gst_compiled_method_class = NULL;
-OOP _gst_context_part_class = NULL;
-OOP _gst_continuation_class = NULL;
-OOP _gst_date_class = NULL;
-OOP _gst_deferred_variable_binding_class = NULL;
-OOP _gst_dictionary_class = NULL;
-OOP _gst_directed_message_class = NULL;
-OOP _gst_message_lookup_class = NULL;
-OOP _gst_false_class = NULL;
-OOP _gst_file_descriptor_class = NULL;
-OOP _gst_file_segment_class = NULL;
-OOP _gst_file_stream_class = NULL;
-OOP _gst_float_class = NULL;
-OOP _gst_floatd_class = NULL;
-OOP _gst_floate_class = NULL;
-OOP _gst_floatq_class = NULL;
-OOP _gst_fraction_class = NULL;
-OOP _gst_hashed_collection_class = NULL;
-OOP _gst_homed_association_class = NULL;
-OOP _gst_identity_dictionary_class = NULL;
-OOP _gst_identity_set_class = NULL;
-OOP _gst_integer_class = NULL;
-OOP _gst_interval_class = NULL;
-OOP _gst_iterable_class = NULL;
-OOP _gst_large_integer_class = NULL;
-OOP _gst_large_negative_integer_class = NULL;
-OOP _gst_large_positive_integer_class = NULL;
-OOP _gst_large_zero_integer_class = NULL;
-OOP _gst_link_class = NULL;
-OOP _gst_linked_list_class = NULL;
-OOP _gst_lookup_key_class = NULL;
-OOP _gst_lookup_table_class = NULL;
-OOP _gst_magnitude_class = NULL;
-OOP _gst_memory_class = NULL;
-OOP _gst_message_class = NULL;
-OOP _gst_metaclass_class = NULL;
-OOP _gst_method_context_class = NULL;
-OOP _gst_method_dictionary_class = NULL;
-OOP _gst_method_info_class = NULL;
-OOP _gst_namespace_class = NULL;
-OOP _gst_number_class = NULL;
-OOP _gst_object_class = NULL;
-OOP _gst_object_memory_class = NULL;
-OOP _gst_ordered_collection_class = NULL;
-OOP _gst_permission_class = NULL;
-OOP _gst_positionable_stream_class = NULL;
-OOP _gst_process_class = NULL;
-OOP _gst_processor_scheduler_class = NULL;
-OOP _gst_read_stream_class = NULL;
-OOP _gst_read_write_stream_class = NULL;
-OOP _gst_root_namespace_class = NULL;
-OOP _gst_security_policy_class = NULL;
-OOP _gst_semaphore_class = NULL;
-OOP _gst_sequenceable_collection_class = NULL;
-OOP _gst_set_class = NULL;
-OOP _gst_small_integer_class = NULL;
-OOP _gst_smalltalk_dictionary = NULL;
-OOP _gst_sorted_collection_class = NULL;
-OOP _gst_stream_class = NULL;
-OOP _gst_string_class = NULL;
-OOP _gst_sym_link_class = NULL;
-OOP _gst_symbol_class = NULL;
-OOP _gst_system_dictionary_class = NULL;
-OOP _gst_time_class = NULL;
-OOP _gst_true_class = NULL;
-OOP _gst_undefined_object_class = NULL;
-OOP _gst_unicode_character_class = NULL;
-OOP _gst_unicode_string_class = NULL;
-OOP _gst_variable_binding_class = NULL;
-OOP _gst_weak_array_class = NULL;
-OOP _gst_weak_set_class = NULL;
-OOP _gst_weak_key_dictionary_class = NULL;
-OOP _gst_weak_value_lookup_table_class = NULL;
-OOP _gst_weak_identity_set_class = NULL;
-OOP _gst_weak_key_identity_dictionary_class = NULL;
-OOP _gst_weak_value_identity_dictionary_class = NULL;
-OOP _gst_write_stream_class = NULL;
-OOP _gst_processor_oop = NULL;
-OOP _gst_debug_information_class = NULL;
+OOP _gst_abstract_namespace_class = nullptr;
+OOP _gst_array_class = nullptr;
+OOP _gst_arrayed_collection_class = nullptr;
+OOP _gst_association_class = nullptr;
+OOP _gst_behavior_class = nullptr;
+OOP _gst_binding_dictionary_class = nullptr;
+OOP _gst_block_closure_class = nullptr;
+OOP _gst_block_context_class = nullptr;
+OOP _gst_boolean_class = nullptr;
+OOP _gst_byte_array_class = nullptr;
+OOP _gst_c_callable_class = nullptr;
+OOP _gst_c_callback_descriptor_class = nullptr;
+OOP _gst_c_func_descriptor_class = nullptr;
+OOP _gst_c_object_class = nullptr;
+OOP _gst_c_type_class = nullptr;
+OOP _gst_callin_process_class = nullptr;
+OOP _gst_char_class = nullptr;
+OOP _gst_character_array_class = nullptr;
+OOP _gst_class_class = nullptr;
+OOP _gst_class_description_class = nullptr;
+OOP _gst_collection_class = nullptr;
+OOP _gst_compiled_block_class = nullptr;
+OOP _gst_compiled_code_class = nullptr;
+OOP _gst_compiled_method_class = nullptr;
+OOP _gst_context_part_class = nullptr;
+OOP _gst_continuation_class = nullptr;
+OOP _gst_date_class = nullptr;
+OOP _gst_deferred_variable_binding_class = nullptr;
+OOP _gst_dictionary_class = nullptr;
+OOP _gst_directed_message_class = nullptr;
+OOP _gst_message_lookup_class = nullptr;
+OOP _gst_false_class = nullptr;
+OOP _gst_file_descriptor_class = nullptr;
+OOP _gst_file_segment_class = nullptr;
+OOP _gst_file_stream_class = nullptr;
+OOP _gst_float_class = nullptr;
+OOP _gst_floatd_class = nullptr;
+OOP _gst_floate_class = nullptr;
+OOP _gst_floatq_class = nullptr;
+OOP _gst_fraction_class = nullptr;
+OOP _gst_hashed_collection_class = nullptr;
+OOP _gst_homed_association_class = nullptr;
+OOP _gst_identity_dictionary_class = nullptr;
+OOP _gst_identity_set_class = nullptr;
+OOP _gst_integer_class = nullptr;
+OOP _gst_interval_class = nullptr;
+OOP _gst_iterable_class = nullptr;
+OOP _gst_large_integer_class = nullptr;
+OOP _gst_large_negative_integer_class = nullptr;
+OOP _gst_large_positive_integer_class = nullptr;
+OOP _gst_large_zero_integer_class = nullptr;
+OOP _gst_link_class = nullptr;
+OOP _gst_linked_list_class = nullptr;
+OOP _gst_lookup_key_class = nullptr;
+OOP _gst_lookup_table_class = nullptr;
+OOP _gst_magnitude_class = nullptr;
+OOP _gst_memory_class = nullptr;
+OOP _gst_message_class = nullptr;
+OOP _gst_metaclass_class = nullptr;
+OOP _gst_method_context_class = nullptr;
+OOP _gst_method_dictionary_class = nullptr;
+OOP _gst_method_info_class = nullptr;
+OOP _gst_namespace_class = nullptr;
+OOP _gst_number_class = nullptr;
+OOP _gst_object_class = nullptr;
+OOP _gst_object_memory_class = nullptr;
+OOP _gst_ordered_collection_class = nullptr;
+OOP _gst_permission_class = nullptr;
+OOP _gst_positionable_stream_class = nullptr;
+OOP _gst_process_class = nullptr;
+OOP _gst_processor_scheduler_class = nullptr;
+OOP _gst_read_stream_class = nullptr;
+OOP _gst_read_write_stream_class = nullptr;
+OOP _gst_root_namespace_class = nullptr;
+OOP _gst_security_policy_class = nullptr;
+OOP _gst_semaphore_class = nullptr;
+OOP _gst_sequenceable_collection_class = nullptr;
+OOP _gst_set_class = nullptr;
+OOP _gst_small_integer_class = nullptr;
+OOP _gst_smalltalk_dictionary = nullptr;
+OOP _gst_sorted_collection_class = nullptr;
+OOP _gst_stream_class = nullptr;
+OOP _gst_string_class = nullptr;
+OOP _gst_sym_link_class = nullptr;
+OOP _gst_symbol_class = nullptr;
+OOP _gst_system_dictionary_class = nullptr;
+OOP _gst_time_class = nullptr;
+OOP _gst_true_class = nullptr;
+OOP _gst_undefined_object_class = nullptr;
+OOP _gst_unicode_character_class = nullptr;
+OOP _gst_unicode_string_class = nullptr;
+OOP _gst_variable_binding_class = nullptr;
+OOP _gst_weak_array_class = nullptr;
+OOP _gst_weak_set_class = nullptr;
+OOP _gst_weak_key_dictionary_class = nullptr;
+OOP _gst_weak_value_lookup_table_class = nullptr;
+OOP _gst_weak_identity_set_class = nullptr;
+OOP _gst_weak_key_identity_dictionary_class = nullptr;
+OOP _gst_weak_value_identity_dictionary_class = nullptr;
+OOP _gst_write_stream_class = nullptr;
+OOP _gst_processor_oop = nullptr;
+OOP _gst_debug_information_class = nullptr;
 
 /* Called when a dictionary becomes full, this routine replaces the
    dictionary instance that DICTIONARYOOP is pointing to with a new,
@@ -296,7 +296,7 @@ static const char *feature_strings[] = {
 #ifdef ENABLE_DLD
     "DLD",
 #endif
-  NULL
+  nullptr
 };
 
 
@@ -307,7 +307,7 @@ static const char *feature_strings[] = {
 static const class_definition class_info[] = {
   {&_gst_object_class, &_gst_nil_oop,
    GST_ISP_FIXED, true, 0,
-   "Object", NULL, "Dependencies FinalizableObjects", "VMPrimitives" },
+   "Object", nullptr, "Dependencies FinalizableObjects", "VMPrimitives" },
 
   {&_gst_object_memory_class, &_gst_object_class,
    GST_ISP_FIXED, true, 34,
@@ -321,339 +321,339 @@ static const class_definition class_info[] = {
    "timeToScavenge timeToCollect timeToCompact "
    "reclaimedBytesPerScavenge tenuredBytesPerScavenge "
    "reclaimedBytesPerGlobalGC reclaimedPercentPerScavenge "
-   "allocFailures allocMatches allocSplits allocProbes", NULL, NULL },
+   "allocFailures allocMatches allocSplits allocProbes", nullptr, nullptr },
 
   {&_gst_message_class, &_gst_object_class,
    GST_ISP_FIXED, true, 2,
-   "Message", "selector args", NULL, NULL },
+   "Message", "selector args", nullptr, nullptr },
 
   {&_gst_directed_message_class, &_gst_message_class,
    GST_ISP_FIXED, false, 1,
-   "DirectedMessage", "receiver", NULL, NULL },
+   "DirectedMessage", "receiver", nullptr, nullptr },
 
   {&_gst_message_lookup_class, &_gst_message_class,
    GST_ISP_FIXED, true, 1,
-   "MessageLookup", "startingClass", NULL, NULL },
+   "MessageLookup", "startingClass", nullptr, nullptr },
 
   {&_gst_magnitude_class, &_gst_object_class,
    GST_ISP_FIXED, false, 0,
-   "Magnitude", NULL, NULL, NULL },
+   "Magnitude", nullptr, nullptr, nullptr },
 
   {&_gst_char_class, &_gst_magnitude_class,
    GST_ISP_FIXED, true, 1,
-   "Character", "codePoint", "Table UpperTable LowerTable", NULL },
+   "Character", "codePoint", "Table UpperTable LowerTable", nullptr },
 
   {&_gst_unicode_character_class, &_gst_char_class,
    GST_ISP_FIXED, true, 0,
-   "UnicodeCharacter", NULL, NULL, NULL },
+   "UnicodeCharacter", nullptr, nullptr, nullptr },
 
   {&_gst_time_class, &_gst_magnitude_class,
    GST_ISP_FIXED, false, 1,
    "Time", "seconds",
-   "SecondClockAdjustment ClockOnStartup ClockOnImageSave", NULL },
+   "SecondClockAdjustment ClockOnStartup ClockOnImageSave", nullptr },
 
   {&_gst_date_class, &_gst_magnitude_class,
    GST_ISP_FIXED, false, 4,
    "Date", "days day month year",
-   "DayNameDict MonthNameDict", NULL },
+   "DayNameDict MonthNameDict", nullptr },
 
   {&_gst_number_class, &_gst_magnitude_class,
    GST_ISP_FIXED, false, 0,
-   "Number", NULL, NULL, NULL },
+   "Number", nullptr, nullptr, nullptr },
 
   {&_gst_float_class, &_gst_number_class,
    GST_ISP_UCHAR, true, 0,
-   "Float", NULL, NULL, "CSymbols" },
+   "Float", nullptr, nullptr, "CSymbols" },
 
   {&_gst_floatd_class, &_gst_float_class,
    GST_ISP_UCHAR, true, 0,
-   "FloatD", NULL, NULL, "CSymbols" },
+   "FloatD", nullptr, nullptr, "CSymbols" },
 
   {&_gst_floate_class, &_gst_float_class,
    GST_ISP_UCHAR, true, 0,
-   "FloatE", NULL, NULL, "CSymbols" },
+   "FloatE", nullptr, nullptr, "CSymbols" },
 
   {&_gst_floatq_class, &_gst_float_class,
    GST_ISP_UCHAR, true, 0,
-   "FloatQ", NULL, NULL, "CSymbols" },
+   "FloatQ", nullptr, nullptr, "CSymbols" },
 
   {&_gst_fraction_class, &_gst_number_class,
    GST_ISP_FIXED, false, 2,
-   "Fraction", "numerator denominator", "Zero One", NULL },
+   "Fraction", "numerator denominator", "Zero One", nullptr },
 
   {&_gst_integer_class, &_gst_number_class,
    GST_ISP_FIXED, true, 0,
-   "Integer", NULL, NULL, "CSymbols" },
+   "Integer", nullptr, nullptr, "CSymbols" },
 
   {&_gst_small_integer_class, &_gst_integer_class,
    GST_ISP_FIXED, true, 0,
-   "SmallInteger", NULL, NULL, NULL },
+   "SmallInteger", nullptr, nullptr, nullptr },
 
   {&_gst_large_integer_class, &_gst_integer_class,	/* these four
 							   classes
 							   added by */
    GST_ISP_UCHAR, true, 0,	/* pb Sep 10 18:06:49 1998 */
-   "LargeInteger", NULL,
-   "Zero One ZeroBytes OneBytes LeadingZeros TrailingZeros", NULL },
+   "LargeInteger", nullptr,
+   "Zero One ZeroBytes OneBytes LeadingZeros TrailingZeros", nullptr },
 
   {&_gst_large_positive_integer_class, &_gst_large_integer_class,
    GST_ISP_UCHAR, true, 0,
-   "LargePositiveInteger", NULL, NULL, NULL },
+   "LargePositiveInteger", nullptr, nullptr, nullptr },
 
   {&_gst_large_zero_integer_class, &_gst_large_positive_integer_class,
    GST_ISP_UCHAR, true, 0,
-   "LargeZeroInteger", NULL, NULL, NULL },
+   "LargeZeroInteger", nullptr, nullptr, nullptr },
 
   {&_gst_large_negative_integer_class, &_gst_large_integer_class,
    GST_ISP_UCHAR, true, 0,
-   "LargeNegativeInteger", NULL, NULL, NULL },
+   "LargeNegativeInteger", nullptr, nullptr, nullptr },
 
   {&_gst_lookup_key_class, &_gst_magnitude_class,
    GST_ISP_FIXED, true, 1,
-   "LookupKey", "key", NULL, NULL },
+   "LookupKey", "key", nullptr, nullptr },
 
   {&_gst_deferred_variable_binding_class, &_gst_lookup_key_class,
    GST_ISP_FIXED, true, 4,
    "DeferredVariableBinding", "class defaultDictionary association path",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_association_class, &_gst_lookup_key_class,
    GST_ISP_FIXED, true, 1,
-   "Association", "value", NULL, NULL },
+   "Association", "value", nullptr, nullptr },
 
   {&_gst_homed_association_class, &_gst_association_class,
    GST_ISP_FIXED, false, 1,
-   "HomedAssociation", "environment", NULL, NULL },
+   "HomedAssociation", "environment", nullptr, nullptr },
 
   {&_gst_variable_binding_class, &_gst_homed_association_class,
    GST_ISP_FIXED, true, 0,
-   "VariableBinding", NULL, NULL, NULL },
+   "VariableBinding", nullptr, nullptr, nullptr },
 
   {&_gst_link_class, &_gst_object_class,
    GST_ISP_FIXED, false, 1,
-   "Link", "nextLink", NULL, NULL },
+   "Link", "nextLink", nullptr, nullptr },
 
   {&_gst_process_class, &_gst_link_class,
    GST_ISP_FIXED, true, 7,
    "Process",
    "suspendedContext priority myList name environment interrupts interruptLock",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_callin_process_class, &_gst_process_class,
    GST_ISP_FIXED, true, 1,
    "CallinProcess",
    "returnedValue",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_sym_link_class, &_gst_link_class,
    GST_ISP_FIXED, true, 1,
-   "SymLink", "symbol", NULL, NULL },
+   "SymLink", "symbol", nullptr, nullptr },
 
   {&_gst_iterable_class, &_gst_object_class,
    GST_ISP_FIXED, false, 0,
-   "Iterable", NULL, NULL, NULL },
+   "Iterable", nullptr, nullptr, nullptr },
 
   {&_gst_collection_class, &_gst_iterable_class,
    GST_ISP_FIXED, false, 0,
-   "Collection", NULL, NULL, NULL },
+   "Collection", nullptr, nullptr, nullptr },
 
   {&_gst_sequenceable_collection_class, &_gst_collection_class,
    GST_ISP_FIXED, false, 0,
-   "SequenceableCollection", NULL, NULL, NULL },
+   "SequenceableCollection", nullptr, nullptr, nullptr },
 
   {&_gst_linked_list_class, &_gst_sequenceable_collection_class,
    GST_ISP_FIXED, false, 2,
-   "LinkedList", "firstLink lastLink", NULL, NULL },
+   "LinkedList", "firstLink lastLink", nullptr, nullptr },
 
   {&_gst_semaphore_class, &_gst_linked_list_class,
    GST_ISP_FIXED, true, 2,
-   "Semaphore", "signals name", NULL, NULL },
+   "Semaphore", "signals name", nullptr, nullptr },
 
   {&_gst_arrayed_collection_class, &_gst_sequenceable_collection_class,
    GST_ISP_POINTER, false, 0,
-   "ArrayedCollection", NULL, NULL, NULL },
+   "ArrayedCollection", nullptr, nullptr, nullptr },
 
   {&_gst_array_class, &_gst_arrayed_collection_class,
    GST_ISP_POINTER, true, 0,
-   "Array", NULL, NULL, NULL },
+   "Array", nullptr, nullptr, nullptr },
 
   {&_gst_weak_array_class, &_gst_array_class,
    GST_ISP_FIXED, false, 2,
-   "WeakArray", "values nilValues", NULL, NULL },
+   "WeakArray", "values nilValues", nullptr, nullptr },
 
   {&_gst_character_array_class, &_gst_arrayed_collection_class,
    GST_ISP_ULONG, false, 0,
-   "CharacterArray", NULL, NULL, NULL },
+   "CharacterArray", nullptr, nullptr, nullptr },
 
   {&_gst_string_class, &_gst_character_array_class,
    GST_ISP_CHARACTER, true, 0,
-   "String", NULL, NULL, NULL },
+   "String", nullptr, nullptr, nullptr },
 
   {&_gst_unicode_string_class, &_gst_character_array_class,
    GST_ISP_UTF32, true, 0,
-   "UnicodeString", NULL, NULL, NULL },
+   "UnicodeString", nullptr, nullptr, nullptr },
 
   {&_gst_symbol_class, &_gst_string_class,
    GST_ISP_CHARACTER, true, 0,
-   "Symbol", NULL, NULL, NULL },
+   "Symbol", nullptr, nullptr, nullptr },
 
   {&_gst_byte_array_class, &_gst_arrayed_collection_class,
    GST_ISP_UCHAR, true, 0,
-   "ByteArray", NULL, NULL, "CSymbols" },
+   "ByteArray", nullptr, nullptr, "CSymbols" },
 
   {&_gst_compiled_code_class, &_gst_arrayed_collection_class,
    GST_ISP_UCHAR, false, 2,
    "CompiledCode", "literals header",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_compiled_block_class, &_gst_compiled_code_class,
    GST_ISP_UCHAR, true, 1,
    "CompiledBlock", "method",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_compiled_method_class, &_gst_compiled_code_class,
    GST_ISP_UCHAR, true, 1,
    "CompiledMethod", "descriptor ",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_interval_class, &_gst_arrayed_collection_class,
    GST_ISP_FIXED, true, 3,
-   "Interval", "start stop step", NULL, NULL },
+   "Interval", "start stop step", nullptr, nullptr },
 
   {&_gst_ordered_collection_class, &_gst_sequenceable_collection_class,
    GST_ISP_POINTER, false, 2,
-   "OrderedCollection", "firstIndex lastIndex", NULL, NULL },
+   "OrderedCollection", "firstIndex lastIndex", nullptr, nullptr },
 
   {&_gst_sorted_collection_class, &_gst_ordered_collection_class,
    GST_ISP_POINTER, false, 3,
    "SortedCollection", "lastOrdered sorted sortBlock",
    "DefaultSortBlock",
-   NULL },
+   nullptr },
 
   {&_gst_hashed_collection_class, &_gst_collection_class,
    GST_ISP_POINTER, false, 1,
-   "HashedCollection", "tally", NULL, NULL },
+   "HashedCollection", "tally", nullptr, nullptr },
 
   {&_gst_set_class, &_gst_hashed_collection_class,
    GST_ISP_POINTER, false, 0,
-   "Set", NULL, NULL, NULL },
+   "Set", nullptr, nullptr, nullptr },
 
   {&_gst_weak_set_class, &_gst_set_class,
    GST_ISP_POINTER, false, 0,
-   "WeakSet", NULL, NULL, NULL },
+   "WeakSet", nullptr, nullptr, nullptr },
 
   {&_gst_identity_set_class, &_gst_set_class,
    GST_ISP_POINTER, false, 0,
-   "IdentitySet", NULL, NULL, NULL },
+   "IdentitySet", nullptr, nullptr, nullptr },
 
   {&_gst_weak_identity_set_class, &_gst_weak_set_class,
    GST_ISP_POINTER, false, 0,
-   "WeakIdentitySet", NULL, NULL, NULL },
+   "WeakIdentitySet", nullptr, nullptr, nullptr },
 
   {&_gst_dictionary_class, &_gst_hashed_collection_class,
    GST_ISP_POINTER, true, 0,
-   "Dictionary", NULL, NULL, NULL },
+   "Dictionary", nullptr, nullptr, nullptr },
 
   {&_gst_weak_key_dictionary_class, &_gst_dictionary_class,
    GST_ISP_POINTER, false, 1,
-   "WeakKeyDictionary", "keys", NULL, NULL },
+   "WeakKeyDictionary", "keys", nullptr, nullptr },
 
   {&_gst_weak_key_identity_dictionary_class, &_gst_weak_key_dictionary_class,
    GST_ISP_POINTER, false, 0,
-   "WeakKeyIdentityDictionary", NULL, NULL, NULL },
+   "WeakKeyIdentityDictionary", nullptr, nullptr, nullptr },
 
   {&_gst_lookup_table_class, &_gst_dictionary_class,
    GST_ISP_POINTER, false, 0,
-   "LookupTable", NULL, NULL, NULL },
+   "LookupTable", nullptr, nullptr, nullptr },
 
   {&_gst_weak_value_lookup_table_class, &_gst_lookup_table_class,
    GST_ISP_POINTER, false, 1,
-   "WeakValueLookupTable", "values", NULL, NULL },
+   "WeakValueLookupTable", "values", nullptr, nullptr },
 
   {&_gst_weak_value_identity_dictionary_class, &_gst_weak_value_lookup_table_class,
    GST_ISP_POINTER, false, 0,
-   "WeakValueIdentityDictionary", NULL, NULL, NULL },
+   "WeakValueIdentityDictionary", nullptr, nullptr, nullptr },
 
   {&_gst_identity_dictionary_class, &_gst_lookup_table_class,
    GST_ISP_POINTER, true, 0,
-   "IdentityDictionary", NULL, NULL, NULL },
+   "IdentityDictionary", nullptr, nullptr, nullptr },
 
   {&_gst_method_dictionary_class, &_gst_identity_dictionary_class,
    GST_ISP_POINTER, true, 1,
-   "MethodDictionary", "mutex", NULL, NULL },
+   "MethodDictionary", "mutex", nullptr, nullptr },
 
   /* These five MUST have the same structure as dictionary; they're
      used interchangeably within the C portion of the system */
   {&_gst_binding_dictionary_class, &_gst_dictionary_class,
    GST_ISP_POINTER, true, 1,
-   "BindingDictionary", "environment", NULL, NULL },
+   "BindingDictionary", "environment", nullptr, nullptr },
 
   {&_gst_abstract_namespace_class, &_gst_binding_dictionary_class,
    GST_ISP_POINTER, true, 3,
-   "AbstractNamespace", "name subspaces sharedPools", NULL, NULL },
+   "AbstractNamespace", "name subspaces sharedPools", nullptr, nullptr },
 
   {&_gst_root_namespace_class, &_gst_abstract_namespace_class,
    GST_ISP_POINTER, false, 0,
-   "RootNamespace", NULL, NULL, NULL },
+   "RootNamespace", nullptr, nullptr, nullptr },
 
   {&_gst_namespace_class, &_gst_abstract_namespace_class,
    GST_ISP_POINTER, true, 0,
-   "Namespace", NULL, "Current", NULL },
+   "Namespace", nullptr, "Current", nullptr },
 
   {&_gst_system_dictionary_class, &_gst_root_namespace_class,
    GST_ISP_POINTER, false, 0,
-   "SystemDictionary", NULL, NULL, NULL },
+   "SystemDictionary", nullptr, nullptr, nullptr },
 
   {&_gst_stream_class, &_gst_iterable_class,
    GST_ISP_FIXED, false, 0,
-   "Stream", NULL, NULL, NULL },
+   "Stream", nullptr, nullptr, nullptr },
 
   {&_gst_positionable_stream_class, &_gst_stream_class,
    GST_ISP_FIXED, false, 4,
-   "PositionableStream", "collection ptr endPtr access", NULL, NULL },
+   "PositionableStream", "collection ptr endPtr access", nullptr, nullptr },
 
   {&_gst_read_stream_class, &_gst_positionable_stream_class,
    GST_ISP_FIXED, false, 0,
-   "ReadStream", NULL, NULL, NULL },
+   "ReadStream", nullptr, nullptr, nullptr },
 
   {&_gst_write_stream_class, &_gst_positionable_stream_class,
    GST_ISP_FIXED, false, 0,
-   "WriteStream", NULL, NULL, NULL },
+   "WriteStream", nullptr, nullptr, nullptr },
 
   {&_gst_read_write_stream_class, &_gst_write_stream_class,
    GST_ISP_FIXED, false, 0,
-   "ReadWriteStream", NULL, NULL, NULL },
+   "ReadWriteStream", nullptr, nullptr, nullptr },
 
   {&_gst_file_descriptor_class, &_gst_stream_class,
    GST_ISP_FIXED, true, 6,
-   "FileDescriptor", "access fd file isPipe atEnd peek", "AllOpenFiles", NULL },
+   "FileDescriptor", "access fd file isPipe atEnd peek", "AllOpenFiles", nullptr },
 
   {&_gst_file_stream_class, &_gst_file_descriptor_class,
    GST_ISP_FIXED, true, 5,
-   "FileStream", "collection ptr endPtr writePtr writeEnd", "Verbose Record Includes", NULL },
+   "FileStream", "collection ptr endPtr writePtr writeEnd", "Verbose Record Includes", nullptr },
 
   {&_gst_undefined_object_class, &_gst_object_class,
    GST_ISP_FIXED, true, 0,
-   "UndefinedObject", NULL, NULL, "Smalltalk" },
+   "UndefinedObject", nullptr, nullptr, "Smalltalk" },
 
   {&_gst_boolean_class, &_gst_object_class,
    GST_ISP_FIXED, true, 0,
-   "Boolean", NULL, NULL, NULL },
+   "Boolean", nullptr, nullptr, nullptr },
 
   {&_gst_false_class, &_gst_boolean_class,
    GST_ISP_FIXED, true, 1,
-   "False", "truthValue", NULL, NULL },
+   "False", "truthValue", nullptr, nullptr },
 
   {&_gst_true_class, &_gst_boolean_class,
    GST_ISP_FIXED, true, 1,
-   "True", "truthValue", NULL, NULL },
+   "True", "truthValue", nullptr, nullptr },
 
   {&_gst_processor_scheduler_class, &_gst_object_class,
    GST_ISP_FIXED, false, 7,
    "ProcessorScheduler",
    "processLists activeProcess idleTasks processTimeslice gcSemaphore gcArray "
    "eventSemaphore",
-   NULL, NULL },
+   nullptr, nullptr },
 
   /* Change this, classDescription, or gst_class, and you must change
      the implementaion of new_metaclass some */
@@ -661,93 +661,93 @@ static const class_definition class_info[] = {
    GST_ISP_FIXED, true, 5,
    "Behavior",
    "superClass methodDictionary instanceSpec subClasses instanceVariables",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_class_description_class, &_gst_behavior_class,
    GST_ISP_FIXED, true, 0,
-   "ClassDescription", NULL, NULL, NULL },
+   "ClassDescription", nullptr, nullptr, nullptr },
 
   {&_gst_class_class, &_gst_class_description_class,
    GST_ISP_FIXED, true, 7,
    "Class",
    "name comment category environment classVariables sharedPools "
    "pragmaHandlers",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_metaclass_class, &_gst_class_description_class,
    GST_ISP_FIXED, true, 1,
-   "Metaclass", "instanceClass", NULL, NULL },
+   "Metaclass", "instanceClass", nullptr, nullptr },
 
   {&_gst_context_part_class, &_gst_object_class,
    GST_ISP_POINTER, true, 6,
    "ContextPart", "parent nativeIP ip sp receiver method ",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_method_context_class, &_gst_context_part_class,
    GST_ISP_POINTER, true, 1,
-   "MethodContext", "flags ", NULL, NULL },
+   "MethodContext", "flags ", nullptr, nullptr },
 
   {&_gst_block_context_class, &_gst_context_part_class,
    GST_ISP_POINTER, true, 1,
-   "BlockContext", "outerContext ", NULL, NULL },
+   "BlockContext", "outerContext ", nullptr, nullptr },
 
   {&_gst_continuation_class, &_gst_object_class,
    GST_ISP_FIXED, true, 1,
-   "Continuation", "stack ", NULL, NULL },
+   "Continuation", "stack ", nullptr, nullptr },
 
   {&_gst_block_closure_class, &_gst_object_class,
    GST_ISP_FIXED, true, 3,
-   "BlockClosure", "outerContext block receiver", NULL, NULL },
+   "BlockClosure", "outerContext block receiver", nullptr, nullptr },
 
   {&_gst_permission_class, &_gst_object_class,
    GST_ISP_FIXED, true, 4,
-   "Permission", "name actions target positive", NULL, NULL },
+   "Permission", "name actions target positive", nullptr, nullptr },
 
   {&_gst_security_policy_class, &_gst_object_class,
    GST_ISP_FIXED, true, 2,
-   "SecurityPolicy", "dictionary owner", NULL, NULL },
+   "SecurityPolicy", "dictionary owner", nullptr, nullptr },
 
   {&_gst_c_object_class, &_gst_object_class,
    GST_ISP_ULONG, true, 2,
-   "CObject", "type storage", NULL, "CSymbols" },
+   "CObject", "type storage", nullptr, "CSymbols" },
 
   {&_gst_c_type_class, &_gst_object_class,
    GST_ISP_FIXED, true, 1,
-   "CType", "cObjectType", NULL, NULL },
+   "CType", "cObjectType", nullptr, nullptr },
 
   {&_gst_c_callable_class, &_gst_c_object_class,
    GST_ISP_ULONG, true, 2,
    "CCallable",
    "returnType argTypes",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_c_func_descriptor_class, &_gst_c_callable_class,
    GST_ISP_ULONG, false, 1,
    "CFunctionDescriptor",
    "cFunctionName",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_c_callback_descriptor_class, &_gst_c_callable_class,
    GST_ISP_ULONG, true, 1,
    "CCallbackDescriptor",
    "block",
-   NULL, NULL },
+   nullptr, nullptr },
 
   {&_gst_memory_class, &_gst_object_class,
    GST_ISP_FIXED, false, 0,
-   "Memory", NULL, NULL, NULL },
+   "Memory", nullptr, nullptr, nullptr },
 
   {&_gst_method_info_class, &_gst_object_class,
    GST_ISP_POINTER, true, 5,
-   "MethodInfo", "sourceCode category class selector debugInfo", NULL, NULL },
+   "MethodInfo", "sourceCode category class selector debugInfo", nullptr, nullptr },
 
   {&_gst_file_segment_class, &_gst_object_class,
    GST_ISP_FIXED, true, 3,
-   "FileSegment", "file startPos size", NULL, NULL },
+   "FileSegment", "file startPos size", nullptr, nullptr },
 
   {&_gst_debug_information_class, &_gst_object_class,
     GST_ISP_FIXED, true, 1,
-    "DebugInformation", "variables", NULL, NULL }
+    "DebugInformation", "variables", nullptr, nullptr }
 
 /* Classes not defined here (like Point/Rectangle/RunArray) are
    defined after the kernel has been fully initialized.  */
@@ -1282,7 +1282,7 @@ create_class (const class_definition *ci)
 
   class = (gst_class) _gst_alloc_obj (sizeof (struct gst_class), &classOOP);
 
-  class->objClass = NULL;
+  class->objClass = nullptr;
   class->superclass = superClassOOP;
   class->instanceSpec = GST_ISP_INTMARK
     | ci->instanceSpec
@@ -1348,7 +1348,7 @@ prepare_primitive_numbers_table ()
 					   _gst_vm_primitives_symbol);
 
   for (i = 0; i < NUM_PRIMITIVES; i++)
-    _gst_set_primitive_attributes (i, NULL);
+    _gst_set_primitive_attributes (i, nullptr);
 
   for (i = 0; i < NUM_PRIMITIVES; i++)
     {

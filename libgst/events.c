@@ -241,7 +241,7 @@ poll_timer_thread (void *unused)
 #endif
     }
 
-  return 0;
+  return nullptr;
 }
 
 static void

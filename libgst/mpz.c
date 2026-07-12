@@ -675,7 +675,7 @@ _gst_mpz_mul (gst_mpz *w, const gst_mpz *u, const gst_mpz *v)
   mp_size_t sign_product;
   mp_ptr up, vp;
   mp_ptr wp;
-  mp_ptr free_me = NULL;
+  mp_ptr free_me = nullptr;
 
   sign_product = usize ^ vsize;
   usize = ABS (usize);

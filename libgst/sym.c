@@ -108,73 +108,73 @@ symbol_info;
    included in the builtin selectors list (builtins.gperf) because
    of the way we create symbols in _gst_init_symbols_pass1.  */
 
-OOP _gst_and_symbol = NULL;
-OOP _gst_as_scaled_decimal_radix_scale_symbol = NULL;
-OOP _gst_bad_return_error_symbol = NULL;
-OOP _gst_boolean_symbol = NULL;
-OOP _gst_byte_array_out_symbol = NULL;
-OOP _gst_byte_array_symbol = NULL;
-OOP _gst_c_object_ptr_symbol = NULL;
-OOP _gst_c_object_symbol = NULL;
-OOP _gst_category_symbol = NULL;
-OOP _gst_char_symbol = NULL;
-OOP _gst_does_not_understand_symbol = NULL;
-OOP _gst_double_symbol = NULL;
-OOP _gst_false_symbol = NULL;
-OOP _gst_float_symbol = NULL;
-OOP _gst_if_false_if_true_symbol = NULL;
-OOP _gst_if_false_symbol = NULL;
-OOP _gst_if_true_if_false_symbol = NULL;
-OOP _gst_if_true_symbol = NULL;
-OOP _gst_int_symbol = NULL;
-OOP _gst_long_double_symbol = NULL;
-OOP _gst_long_symbol = NULL;
-OOP _gst_must_be_boolean_symbol = NULL;
-OOP _gst_nil_symbol = NULL;
-OOP _gst_or_symbol = NULL;
-OOP _gst_permission_symbol = NULL;
-OOP _gst_primitive_symbol = NULL;
-OOP _gst_repeat_symbol = NULL;
-OOP _gst_self_smalltalk_symbol = NULL;
-OOP _gst_self_symbol = NULL;
-OOP _gst_short_symbol = NULL;
-OOP _gst_smalltalk_symbol = NULL;
-OOP _gst_smalltalk_namespace_symbol = NULL;
-OOP _gst_string_out_symbol = NULL;
-OOP _gst_string_symbol = NULL;
-OOP _gst_super_symbol = NULL;
-OOP _gst_symbol_symbol = NULL;
-OOP _gst_symbol_out_symbol = NULL;
-OOP _gst_symbol_table = NULL;
-OOP _gst_terminate_symbol = NULL;
-OOP _gst_times_repeat_symbol = NULL;
-OOP _gst_to_by_do_symbol = NULL;
-OOP _gst_to_do_symbol = NULL;
-OOP _gst_true_symbol = NULL;
-OOP _gst_uchar_symbol = NULL;
-OOP _gst_uint_symbol = NULL;
-OOP _gst_ulong_symbol = NULL;
-OOP _gst_ushort_symbol = NULL;
-OOP _gst_undeclared_symbol = NULL;
-OOP _gst_unknown_symbol = NULL;
-OOP _gst_value_with_rec_with_args_symbol = NULL;
-OOP _gst_variadic_smalltalk_symbol = NULL;
-OOP _gst_variadic_symbol = NULL;
-OOP _gst_vm_primitives_symbol = NULL;
-OOP _gst_void_symbol = NULL;
-OOP _gst_wchar_symbol = NULL;
-OOP _gst_wstring_symbol = NULL;
-OOP _gst_wstring_out_symbol = NULL;
-OOP _gst_while_false_colon_symbol = NULL;
-OOP _gst_while_false_symbol = NULL;
-OOP _gst_while_true_colon_symbol = NULL;
-OOP _gst_while_true_symbol = NULL;
-OOP _gst_current_namespace = NULL;
+OOP _gst_and_symbol = nullptr;
+OOP _gst_as_scaled_decimal_radix_scale_symbol = nullptr;
+OOP _gst_bad_return_error_symbol = nullptr;
+OOP _gst_boolean_symbol = nullptr;
+OOP _gst_byte_array_out_symbol = nullptr;
+OOP _gst_byte_array_symbol = nullptr;
+OOP _gst_c_object_ptr_symbol = nullptr;
+OOP _gst_c_object_symbol = nullptr;
+OOP _gst_category_symbol = nullptr;
+OOP _gst_char_symbol = nullptr;
+OOP _gst_does_not_understand_symbol = nullptr;
+OOP _gst_double_symbol = nullptr;
+OOP _gst_false_symbol = nullptr;
+OOP _gst_float_symbol = nullptr;
+OOP _gst_if_false_if_true_symbol = nullptr;
+OOP _gst_if_false_symbol = nullptr;
+OOP _gst_if_true_if_false_symbol = nullptr;
+OOP _gst_if_true_symbol = nullptr;
+OOP _gst_int_symbol = nullptr;
+OOP _gst_long_double_symbol = nullptr;
+OOP _gst_long_symbol = nullptr;
+OOP _gst_must_be_boolean_symbol = nullptr;
+OOP _gst_nil_symbol = nullptr;
+OOP _gst_or_symbol = nullptr;
+OOP _gst_permission_symbol = nullptr;
+OOP _gst_primitive_symbol = nullptr;
+OOP _gst_repeat_symbol = nullptr;
+OOP _gst_self_smalltalk_symbol = nullptr;
+OOP _gst_self_symbol = nullptr;
+OOP _gst_short_symbol = nullptr;
+OOP _gst_smalltalk_symbol = nullptr;
+OOP _gst_smalltalk_namespace_symbol = nullptr;
+OOP _gst_string_out_symbol = nullptr;
+OOP _gst_string_symbol = nullptr;
+OOP _gst_super_symbol = nullptr;
+OOP _gst_symbol_symbol = nullptr;
+OOP _gst_symbol_out_symbol = nullptr;
+OOP _gst_symbol_table = nullptr;
+OOP _gst_terminate_symbol = nullptr;
+OOP _gst_times_repeat_symbol = nullptr;
+OOP _gst_to_by_do_symbol = nullptr;
+OOP _gst_to_do_symbol = nullptr;
+OOP _gst_true_symbol = nullptr;
+OOP _gst_uchar_symbol = nullptr;
+OOP _gst_uint_symbol = nullptr;
+OOP _gst_ulong_symbol = nullptr;
+OOP _gst_ushort_symbol = nullptr;
+OOP _gst_undeclared_symbol = nullptr;
+OOP _gst_unknown_symbol = nullptr;
+OOP _gst_value_with_rec_with_args_symbol = nullptr;
+OOP _gst_variadic_smalltalk_symbol = nullptr;
+OOP _gst_variadic_symbol = nullptr;
+OOP _gst_vm_primitives_symbol = nullptr;
+OOP _gst_void_symbol = nullptr;
+OOP _gst_wchar_symbol = nullptr;
+OOP _gst_wstring_symbol = nullptr;
+OOP _gst_wstring_out_symbol = nullptr;
+OOP _gst_while_false_colon_symbol = nullptr;
+OOP _gst_while_false_symbol = nullptr;
+OOP _gst_while_true_colon_symbol = nullptr;
+OOP _gst_while_true_symbol = nullptr;
+OOP _gst_current_namespace = nullptr;
 
 /* Symbols inside the builtin selectors */
-OOP _gst_initialize_symbol = NULL;
+OOP _gst_initialize_symbol = nullptr;
 
-OOP temporaries_dictionary = NULL;
+OOP temporaries_dictionary = nullptr;
 
 /* The list of selectors for the send immediate bytecode.  */
 struct builtin_selector _gst_builtin_selectors[256] = {};
@@ -320,7 +320,7 @@ static const symbol_info sym_info[] = {
   {&_gst_while_false_symbol, "whileFalse"},
   {&_gst_while_true_colon_symbol, "whileTrue:"},
   {&_gst_while_true_symbol, "whileTrue"},
-  {NULL, NULL},
+  {nullptr, nullptr},
 };
 
 
@@ -355,7 +355,7 @@ _gst_push_new_scope (void)
   scope newScope;
   newScope = (scope) xmalloc (sizeof (*newScope));
   newScope->prevScope = _gst_compiler_state->cur_scope;
-  newScope->symbols = NULL;
+  newScope->symbols = nullptr;
   newScope->numArguments = 0;
   newScope->numTemporaries = 0;
   _gst_compiler_state->cur_scope = newScope;
@@ -626,7 +626,7 @@ add_pool (OOP poolOOP, pool_list *p_end)
 
   entry = xmalloc (sizeof (struct pool_list));
   entry->poolOOP = poolOOP;
-  entry->next = NULL;
+  entry->next = nullptr;
 
   *p_end = entry;
   return &entry->next;
@@ -769,8 +769,8 @@ static pool_list *
 combine_local_pools (OOP sharedPoolsOOP, struct pointer_set_t *white, pool_list *p_end)
 {
   struct pointer_set_t *grey = pointer_set_create ();
-  pool_list head = NULL;
-  pool_list tail = NULL;
+  pool_list head = nullptr;
+  pool_list tail = nullptr;
   int numPools, i;
 
   /* Visit right-to-left because visit_pool adds to the beginning.  */
@@ -819,7 +819,7 @@ add_shared_pool_resolution (OOP class_oop, OOP environmentOOP, pool_list *p_end)
   if (!IS_NIL (class_oop))
     pset = make_with_all_superspaces_set (CLASS_ENVIRONMENT (class_oop));
   else
-    pset = NULL;
+    pset = nullptr;
   
   p_end = add_namespace (environmentOOP, pset, p_end);
   if (pset)
@@ -928,7 +928,7 @@ _gst_find_variable_binding (tree_node list)
       return _gst_make_oop_constant (&list->location, assocOOP);
     }
 
-  return NULL;
+  return nullptr;
 }
 
 OOP

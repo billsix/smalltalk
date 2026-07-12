@@ -163,7 +163,7 @@ unsigned long _gst_cache_misses = 0;
 unsigned long _gst_sample_counter = 0;
 
 /* The OOP for an IdentityDictionary that stores the raw profile.  */
-OOP _gst_raw_profile = NULL;
+OOP _gst_raw_profile = nullptr;
 
 /* A bytecode counter value used while profiling. */
 unsigned long _gst_saved_bytecode_counter = 0;
@@ -201,17 +201,17 @@ static ip_type method_base;
    message.  */
 
 /* The virtual machine's stack and instruction pointers.  */
-OOP *sp = NULL;
+OOP *sp = nullptr;
 ip_type ip;
 
-OOP *_gst_temporaries = NULL;
-OOP *_gst_literals = NULL;
-OOP _gst_self = NULL;
-OOP _gst_this_context_oop = NULL;
-OOP _gst_this_method = NULL;
+OOP *_gst_temporaries = nullptr;
+OOP *_gst_literals = nullptr;
+OOP _gst_self = nullptr;
+OOP _gst_this_context_oop = nullptr;
+OOP _gst_this_method = nullptr;
 
 /* Signal this semaphore at the following instruction.  */
-static OOP single_step_semaphore = NULL;
+static OOP single_step_semaphore = nullptr;
 
 /* CompiledMethod cache which memoizes the methods and some more
    information for each class->selector pairs.  */
@@ -248,7 +248,7 @@ static async_queue_entry *queued_async_signals_sig = &queued_async_signals_tail;
 /* When not NULL, this causes the byte code interpreter to immediately
    send the message whose selector is here to the current stack
    top.  */
-const char *_gst_abort_execution = NULL;
+const char *_gst_abort_execution = nullptr;
 
 /* Set to non-nil if a process must preempt the current one.  */
 static OOP switch_to_process;
@@ -258,7 +258,7 @@ static OOP switch_to_process;
 static mst_Boolean time_to_preempt;
 
 /* Used to bail out of a C callout and back to the interpreter.  */
-static interp_jmp_buf *reentrancy_jmp_buf = NULL;
+static interp_jmp_buf *reentrancy_jmp_buf = nullptr;
 
 /* when this flag is on and execution tracing is in effect, the top of
    the stack is printed as well as the byte code */
@@ -642,7 +642,7 @@ static void * const *dispatch_vec;
 /* CHUNK points to an item of CHUNKS.  CUR_CHUNK_BEGIN is equal
    to *CHUNK (i.e. points to the base of the current chunk) and
    CUR_CHUNK_END is equal to CUR_CHUNK_BEGIN + CHUNK_SIZE.  */
-static gst_context_part cur_chunk_begin = NULL, cur_chunk_end = NULL;
+static gst_context_part cur_chunk_begin = nullptr, cur_chunk_end = nullptr;
 static gst_context_part chunks[MAX_CHUNKS_IN_MEMORY] CACHELINE_ALIGNED;
 static gst_context_part *chunk = chunks - 1;
 
@@ -693,7 +693,7 @@ _gst_empty_context_pool (void)
   else
     {
       chunk = chunks - 1;
-      cur_chunk_begin = cur_chunk_end = NULL;
+      cur_chunk_begin = cur_chunk_end = nullptr;
     }
 }
 
@@ -1577,7 +1577,7 @@ _gst_async_call_internal (async_queue_entry *e)
      already in the list.  Checking that atomically with CAS is the
      simplest way.  */
   do
-    if (__sync_val_compare_and_swap(&e->next, NULL, queued_async_signals_sig))
+    if (__sync_val_compare_and_swap(&e->next, nullptr, queued_async_signals_sig))
       return;
   while (!__sync_bool_compare_and_swap (&queued_async_signals_sig, e->next, e));
   SET_EXCEPT_FLAG (true);
@@ -1655,12 +1655,12 @@ empty_async_queue ()
       OOP data = sig->data;
       barrier ();
 
-      sig->data = NULL;
+      sig->data = nullptr;
       barrier ();
 
       /* ... and we only NULL it after a signal handler can start
          writing to it.  */
-      sig->next = NULL;
+      sig->next = nullptr;
       barrier ();
       func (data);
       sig = next;
@@ -2223,7 +2223,7 @@ _gst_init_interpreter (void)
   _gst_init_translator ();
   ip = 0;
 #else
-  ip = NULL;
+  ip = nullptr;
 #endif
 
   _gst_this_context_oop = _gst_nil_oop;
@@ -2363,14 +2363,14 @@ _gst_invalidate_method_cache (void)
   _gst_reset_inline_caches ();
 #else
   at_cache_class = at_put_cache_class =
-    size_cache_class = class_cache_class = NULL;
+    size_cache_class = class_cache_class = nullptr;
 #endif
 
   _gst_cache_misses = _gst_sample_counter = 0;
 
   for (i = 0; i < METHOD_CACHE_SIZE; i++)
     {
-      method_cache[i].selectorOOP = NULL;
+      method_cache[i].selectorOOP = nullptr;
 #ifdef ENABLE_JIT_TRANSLATION
       method_cache[i].receiverClass = NULL;
 #endif

@@ -85,9 +85,9 @@
 
 
 /* These are the real OOPS for nil, true, and false */
-OOP _gst_nil_oop = NULL;
-OOP _gst_true_oop = NULL;
-OOP _gst_false_oop = NULL;
+OOP _gst_nil_oop = nullptr;
+OOP _gst_true_oop = nullptr;
+OOP _gst_false_oop = nullptr;
 
 /* This is true to show a message whenever a GC happens.  */
 int _gst_gc_message = true;
@@ -428,7 +428,7 @@ _gst_init_oop_table (PTR address, size_t size)
 {
   int i;
 
-  oop_heap = NULL;
+  oop_heap = nullptr;
   for (i = MAX_OOP_TABLE_SIZE; i && !oop_heap; i >>= 1)
     oop_heap = _gst_heap_create (address, i * sizeof (struct oop_s));
 
@@ -631,7 +631,7 @@ void
 _gst_make_oop_weak (OOP oop)
 {
   weak_area_tree *entry;
-  weak_area_tree *node = NULL;
+  weak_area_tree *node = nullptr;
   rb_node_t **p = (rb_node_t **) &_gst_mem.weak_areas;
 
   oop->flags |= F_WEAK;
@@ -652,7 +652,7 @@ _gst_make_oop_weak (OOP oop)
   entry = (weak_area_tree *) xmalloc (sizeof (weak_area_tree));
   entry->oop = oop;
   entry->rb.rb_parent = &node->rb;
-  entry->rb.rb_left = entry->rb.rb_right = NULL;
+  entry->rb.rb_left = entry->rb.rb_right = nullptr;
   *p = &(entry->rb);
 
   rb_rebalance (&entry->rb, (rb_node_t **) &_gst_mem.weak_areas);
@@ -884,7 +884,7 @@ oldspace_before_freeing (heap_data *h, heap_block *blk, size_t sz)
 #endif
   
   /* Remove related entries from the remembered table.  */
-  for (last = NULL, next = &_gst_mem.grey_pages.head; (node = *next); )
+  for (last = nullptr, next = &_gst_mem.grey_pages.head; (node = *next); )
     if (node->base >= (OOP *)blk
 	&& node->base + node->n <= (OOP *)( ((char *)blk) + sz))
       {
@@ -1005,7 +1005,7 @@ grow_memory_no_compact (size_t new_heap_limit)
   _gst_mem.fixed->heap_limit = new_heap_limit;
   _gst_mem.numGrowths++;
   update_stats (&stats.timeOfLastGrowth,
-		&_gst_mem.timeBetweenGrowths, NULL);
+		&_gst_mem.timeBetweenGrowths, nullptr);
 }
 
 void
@@ -1020,7 +1020,7 @@ compact (size_t new_heap_limit)
       _gst_mem.fixed->heap_limit = new_heap_limit;
       _gst_mem.numGrowths++;
       update_stats (&stats.timeOfLastGrowth,
-		    &_gst_mem.timeBetweenGrowths, NULL);
+		    &_gst_mem.timeBetweenGrowths, nullptr);
       stats.timeOfLastCompaction = stats.timeOfLastGrowth;
     }
   else
@@ -1028,7 +1028,7 @@ compact (size_t new_heap_limit)
       /* Do not copy garbage.  */
       _gst_finish_incremental_gc ();
       _gst_mem.numCompactions++;
-      update_stats (&stats.timeOfLastCompaction, NULL, NULL);
+      update_stats (&stats.timeOfLastCompaction, nullptr, nullptr);
     }
 
   _gst_fixup_object_pointers ();
@@ -1056,7 +1056,7 @@ compact (size_t new_heap_limit)
 
   _gst_restore_object_pointers ();
 
-  update_stats (&stats.timeOfLastCompaction, NULL, &_gst_mem.timeToCompact);
+  update_stats (&stats.timeOfLastCompaction, nullptr, &_gst_mem.timeToCompact);
 }
 
 
@@ -1095,7 +1095,7 @@ _gst_global_gc (int next_allocation)
     }
 
   update_stats (&stats.timeOfLastGlobalGC,
-		&_gst_mem.timeBetweenGlobalGCs, NULL);
+		&_gst_mem.timeBetweenGlobalGCs, nullptr);
 
   _gst_finish_incremental_gc ();
   _gst_fixup_object_pointers ();
@@ -1112,7 +1112,7 @@ _gst_global_gc (int next_allocation)
   reset_incremental_gc (_gst_mem.ot);
 
   update_stats (&stats.timeOfLastGlobalGC,
-		NULL, &_gst_mem.timeToCollect);
+		nullptr, &_gst_mem.timeToCollect);
 
   s = "done";
 
@@ -1220,7 +1220,7 @@ _gst_scavenge (void)
 
   _gst_mem.numScavenges++;
   update_stats (&stats.timeOfLastScavenge,
-		&_gst_mem.timeBetweenScavenges, NULL);
+		&_gst_mem.timeBetweenScavenges, nullptr);
 
   _gst_finish_incremental_gc ();
   _gst_fixup_object_pointers ();
@@ -1230,7 +1230,7 @@ _gst_scavenge (void)
   reset_incremental_gc (_gst_mem.ot);
 
   update_stats (&stats.timeOfLastScavenge,
-		NULL, &_gst_mem.timeToScavenge);
+		nullptr, &_gst_mem.timeToScavenge);
 
   reclaimedBytes = oldBytes - _gst_mem.active_half->allocated;
   if (reclaimedBytes < 0)
@@ -1664,7 +1664,7 @@ add_grey_object (OOP oop)
   entry->base = base;
   entry->n = numFields;
   entry->oop = oop;
-  entry->next = NULL;
+  entry->next = nullptr;
   if (_gst_mem.grey_areas.tail)
     _gst_mem.grey_areas.tail->next = entry;
   else
@@ -1679,8 +1679,8 @@ add_to_grey_list (OOP *base, int n)
   grey_area_node *entry = (grey_area_node *) xmalloc (sizeof (grey_area_node));
   entry->base = base;
   entry->n = n;
-  entry->oop = NULL;
-  entry->next = NULL;
+  entry->oop = nullptr;
+  entry->next = nullptr;
   if (_gst_mem.grey_pages.tail)
     _gst_mem.grey_pages.tail->next = entry;
   else
@@ -1822,7 +1822,7 @@ scan_grey_pages ()
   _gst_print_grey_list (true);
 #endif
 
-  for (last = NULL, next = &_gst_mem.grey_pages.head; (node = *next); )
+  for (last = nullptr, next = &_gst_mem.grey_pages.head; (node = *next); )
     {
 #if defined(GC_DEBUG_OUTPUT) || defined(MMAN_DEBUG_OUTPUT)
       printf ("Scanning grey page %p...%p ", node->base, node->base + node->n);
@@ -1922,7 +1922,7 @@ scan_grey_objects()
       _gst_mem.grey_areas.head = next = node->next;
       xfree (node);
       if (!next)
-        _gst_mem.grey_areas.tail = NULL;
+        _gst_mem.grey_areas.tail = nullptr;
 
       cheney_scan ();
 
@@ -2187,7 +2187,7 @@ _gst_mark_an_oop_internal (OOP oop)
 
  markRange:
   {
-    OOP firstOOP = NULL;
+    OOP firstOOP = nullptr;
 
     /* The first unmarked OOP is used for tail recursion.  */
     while (curOOP < atEndOOP)
