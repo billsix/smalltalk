@@ -150,8 +150,8 @@ Fedora-44 + podman template (`Makefile`/`Dockerfile`/`entrypoint/`). gst is buil
   `GtkLauncher open` + `Gtk main`. Needs a display; if it dies with "cannot open
   display", run `xhost +SI:localuser:root` on the host (the container runs as root).
 - `make format` / `make image-export|import` — as per template.
-- Nested (inside the podman sandbox): pass `PODMAN_RUN_FLAGS=--cgroups=disabled`
-  to any run target.
+- Nested (inside the podman sandbox): run targets auto-apply `--cgroups=disabled` via
+  `PODMAN_RUN_FLAGS` (keyed on the sandbox's `NESTED_PODMAN=1` export) — no manual flag.
 
 > **GUI testing**: run graphical apps against a throwaway `Xvfb :99` (never Bill's
 > `:0`) — start `Xvfb :99 …`, pass `-e DISPLAY=:99 -v /tmp/.X11-unix:/tmp/.X11-unix`

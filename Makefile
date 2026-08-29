@@ -6,11 +6,14 @@ USE_EMACS=1
 CONTAINER_CMD = podman
 CONTAINER_NAME = gnu-smalltalk
 
-# Extra flags appended to every `podman run` (not `build`). Empty on a normal
-# host; set to --cgroups=disabled to run nested inside a rootless podman sandbox
-# (the sandbox's /sys/fs/cgroup is read-only). Harmless when empty.
-#   make example PODMAN_RUN_FLAGS=--cgroups=disabled
-PODMAN_RUN_FLAGS ?=
+# Extra flags for every container `run`. Auto-set when running nested inside a
+# runClaudeInContainer/runCrushInContainer sandbox (which exports NESTED_PODMAN=1,
+# making --cgroups=disabled apply so podman-in-podman works); empty — and
+# byte-identical behavior — on a normal host. Overridable:
+#   make shell PODMAN_RUN_FLAGS='--cgroups=disabled --network=host'
+# On `run` lines only, never `build` (podman build rejects --cgroups). Convention:
+# runClaudeInContainer tasks/reference/nested-podman-design.md.
+PODMAN_RUN_FLAGS ?= $(if $(filter 1,$(NESTED_PODMAN)),--cgroups=disabled)
 
 TMUX_FILE := $(HOME)/.tmux.conf
 TMUX_REAL_PATH := $(shell readlink -f $(TMUX_FILE))
