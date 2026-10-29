@@ -1,14 +1,14 @@
-# Task 16 — can the ImGui backend run as WebAssembly?
+# Can the ImGui backend run as WebAssembly?
 
-**Status:** proposed — needs go-ahead. **Depends on [[15-imgui-gui-backend]]**
+**Status:** proposed — needs go-ahead. **Depends on [[imgui-gui-backend]]**
 (a positive feasibility verdict). **Investigation / feasibility**, not applied work.
 **Priority:** 6  **Difficulty:** 9
-**Roadmap:** [[roadmap-phase2]] GUI direction. **Depends on:** [[15-imgui-gui-backend]].
-Relates to [[13-jit-lightning]] (JIT is off — a help here).
+**Roadmap:** [[roadmap-phase2]] GUI direction. **Depends on:** [[imgui-gui-backend]].
+Relates to [[jit-lightning]] (JIT is off — a help here).
 
 ## BLUF
 
-If an ImGui backend is feasible ([[15-imgui-gui-backend]]), investigate compiling
+If an ImGui backend is feasible ([[imgui-gui-backend]]), investigate compiling
 **GNU Smalltalk + the ImGui IDE to WebAssembly** so it runs in a browser — the way
 `github.com/billsix/towersofhanoi` `cpp/` compiles its native ImGui app to wasm.
 "Done" = a feasibility report on wasm-compiling the VM + UI, with the blockers
@@ -24,7 +24,7 @@ named. The hard part is **the VM**, not ImGui.
   on the interpreter/signal path (~20 sites), signals, and `mmap`. Several of those
   are awkward under wasm.
 - **JIT is off** (interpreter-only; the lightning JIT is parked and x86-64-broken —
-  [[13-jit-lightning]]). That is **good** for wasm: no native codegen to port.
+  [[jit-lightning]]). That is **good** for wasm: no native codegen to port.
 
 ## What to investigate
 
@@ -38,7 +38,7 @@ named. The hard part is **the VM**, not ImGui.
 4. **`setjmp`/`longjmp`:** Emscripten supports it (via a flag, with a cost) — confirm
    the interpreter's use is covered, and measure the cost.
 5. **ImGui host:** Emscripten's SDL port + WebGL (as towersofhanoi does); reuse the
-   SDL 3 host from [[15-imgui-gui-backend]].
+   SDL 3 host from [[imgui-gui-backend]].
 6. **Persistence:** can the browser image be snapshotted back (IndexedDB), or is the
    web build read-only-image?
 

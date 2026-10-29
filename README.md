@@ -66,7 +66,7 @@ fails with "cannot open display", run `xhost +SI:localuser:root` on the host onc
 
 Interpreter-only by default. There's an opt-in `-Djit=true` build flag for the
 bundled GNU lightning JIT, but its x86-64 backend is incomplete so the flag errors
-on x86-64 (see `tasks/13-jit-lightning.md`). Inside the podman sandbox, run targets
+on x86-64 (see `tasks/jit-lightning.md`). Inside the podman sandbox, run targets
 auto-apply `--cgroups=disabled` via `PODMAN_RUN_FLAGS` (keyed on `NESTED_PODMAN=1`).
 
 ## License

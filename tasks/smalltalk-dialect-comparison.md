@@ -1,10 +1,10 @@
-# Task 19 — compare Pharo, Squeak, Smalltalk-80, and GNU Smalltalk
+# Compare Pharo, Squeak, Smalltalk-80, and GNU Smalltalk
 
 **Status:** proposed — needs go-ahead. **Research + write-up**, not applied work.
 **Priority:** 4  **Difficulty:** 3
 **Roadmap:** [[roadmap-phase2]] exploration. Feeds the GUI/debugger direction
-([[14-debugger-parity-with-squeak]], [[15-imgui-gui-backend]]) and the Croquet
-investigation ([[17-croquet-teatime-distributed]]).
+([[debugger-parity-with-squeak]], [[imgui-gui-backend]]) and the Croquet
+investigation ([[croquet-teatime-distributed]]).
 
 ## BLUF
 
@@ -17,7 +17,7 @@ reference doc: a feature matrix plus prose on gst's unique strengths and its gap
 
 - **GNU Smalltalk** is a headless-/script-first ANSI Smalltalk: a C bytecode VM, a
   CLI `gst`, file-in/file-out, `.star` packages, with an *optional* GTK IDE
-  (VisualGST). Interpreter-only on x86-64 (JIT parked — [[13-jit-lightning]]).
+  (VisualGST). Interpreter-only on x86-64 (JIT parked — [[jit-lightning]]).
 - **Squeak / Pharo** are **image-centric live environments**: Morphic UI, a rich
   IDE, debugger-driven development, modern JITs (Cog/Sista). **Smalltalk-80** is the
   Blue Book reference the others descend from.

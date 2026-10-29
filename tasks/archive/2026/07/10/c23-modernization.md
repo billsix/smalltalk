@@ -1,8 +1,8 @@
-# Task 4 — incremental C23 modernization
+# Incremental C23 modernization
 
 **Status:** in progress — started 2026-07-10
 **Roadmap:** [[roadmap]] task 4 of 5
-**Depends on the study:** [[2-study-source]] (hazard inventory), [[3-build-system]].
+**Depends on the study:** [[study-source]] (hazard inventory), [[build-system]].
 
 ## Goal / definition of done
 

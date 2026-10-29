@@ -1,7 +1,7 @@
-# Task 12 — clean up the old/unmaintained code (behaviour-preserving)
+# Clean up the old/unmaintained code (behaviour-preserving)
 
 **Status:** proposed — needs go-ahead. This is a **findings list**, not applied work.
-**Roadmap:** [[roadmap-phase2]] follow-on. Companion to [[10-modernize-gui-bindings]] / [[11-sdl3-rewrite]].
+**Roadmap:** [[roadmap-phase2]] follow-on. Companion to [[modernize-gui-bindings]] / [[sdl3-rewrite]].
 
 ## Goal & ground rules
 

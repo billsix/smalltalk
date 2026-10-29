@@ -1,10 +1,10 @@
-# Task 17 — Croquet / TeaTime: research and port feasibility
+# Croquet / TeaTime: research and port feasibility
 
 **Status:** proposed — needs go-ahead. **Research + feasibility**, not applied work.
 **Priority:** 6  **Difficulty:** 7
 **Roadmap:** [[roadmap-phase2]] exploration. Relates to
-[[18-bytecode-sharing-and-llvm]] (shared/deterministic execution) and
-[[19-smalltalk-dialect-comparison]] (Croquet is Squeak-based).
+[[bytecode-sharing-and-llvm]] (shared/deterministic execution) and
+[[smalltalk-dialect-comparison]] (Croquet is Squeak-based).
 
 ## BLUF
 

@@ -1,7 +1,7 @@
-# Task 10 — modernize the GUI bindings to current libraries
+# Modernize the GUI bindings to current libraries
 
 **Status:** in progress — Blox/Tk DONE, GTK 3 DONE (both runtime-verified). SDL 3 is the scoped next milestone.
-**Roadmap:** [[roadmap-phase2]] task 10. Depends on / follows [[9-gui-bindings]].
+**Roadmap:** [[roadmap-phase2]] task 10. Depends on / follows [[gui-bindings]].
 
 ## Progress log
 

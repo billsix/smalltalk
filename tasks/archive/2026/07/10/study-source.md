@@ -1,4 +1,4 @@
-# Task 2 — study the GNU Smalltalk source in depth
+# Study the GNU Smalltalk source in depth
 
 **Status:** DONE — 2026-07-10
 **Roadmap:** [[roadmap]] task 2 of 5
@@ -124,12 +124,12 @@ the code guards `inline`/`restrict` for compilers that lack them).
 
 ## Implications for later tasks
 
-- **Task 4 (C23):** target categories 1–6 above; keep 7. Edit **generators**
+- **C23 modernization ([[c23-modernization]]):** target categories 1–6 above; keep 7. Edit **generators**
   (`.def`/`.y`/`.l`), not generated `.inl`. Land it in slices (headers first — the
   empty-paren prototypes — then per-subsystem), rebuilding green each slice. The
   bundled `lib-src/` relics are a separable sub-effort (could be dropped in favor
   of the platform's libc/gnulib where F44 provides it).
-- **Task 5 (Meson):** the build must reproduce the `gen*` → `.inl` codegen, the
+- **Meson migration ([[meson-migration]]):** the build must reproduce the `gen*` → `.inl` codegen, the
   gperf/awk post-passes, the two-stage image bootstrap (`gst.im`), libtool module
   builds for packages, and the `-j`-unsafe dependency edges (Meson makes these
   explicit, fixing the parallel race noted in task 1). `--disable-jit` keeps

@@ -33,14 +33,14 @@ container — Bill merges/pulls later).
   to break on a modern compiler.
 - **`lightning/`** — bundled GNU lightning JIT (1.x). Off by default (interpreter-
   only); opt-in via `-Djit=true`, but the bundled **x86-64 backend is incomplete**,
-  so that flag errors on x86-64. Parked — see [[13-jit-lightning]] for the full map.
+  so that flag errors on x86-64. Parked — see [[jit-lightning]] for the full map.
 - **`libgst/gstprintf.{c,h}`** — the glibc-backed printf helper that **replaced**
   the bundled `snprintfv/` (task 7; that directory is gone).
 - **Build:** **Meson** — `meson.build` (+ `libgst/`, `packages/`) and
   `build-aux-meson/` helpers (autotools was removed — see the build section below).
 - **Editor:** `smalltalk-mode.el` (the Emacs mode ships in-tree).
 
-> **In-depth architecture study:** `tasks/archive/2026/07/10/2-study-source.md` —
+> **In-depth architecture study:** `tasks/archive/2026/07/10/study-source.md` —
 > the VM layering, the OOP/generational-GC object model, the token-threaded
 > computed-`goto` interpreter, the `gst.im` cold-build bootstrap, the `.def`→`.inl`
 > codegen, and the **C-modernization hazard inventory** (~359 empty-paren decls,
@@ -83,7 +83,7 @@ everything:
 `meson compile -C build-meson`. Interactively, just `meson compile -C build-meson`
 after an edit (fast, parallel-safe). The JIT is off by default (no `ENABLE_JIT_*`);
 opt in with `meson setup … -Djit=true`, though it errors on x86-64 because the
-bundled lightning's 64-bit backend is unfinished — details in [[13-jit-lightning]].
+bundled lightning's 64-bit backend is unfinished — details in [[jit-lightning]].
 
 Deps (Dockerfile): core build — `gcc make meson ninja-build gperf bison flex gawk
 m4 libtool-ltdl-devel gmp-devel libffi-devel libsigsegv-devel readline-devel
@@ -102,7 +102,7 @@ e.g. `static void store_jump ();`. In old C, `foo()` means *"unspecified
 arguments"*; **GCC 15/16 default to C23, where `()` means `(void)`**, so every
 call like `store_jump(a,b,c)` errored ("too many arguments … expected 0, have 3").
 
-**Task 4 fixed the source so it compiles clean under `-std=gnu2x` (GNU-dialect
+**The C23 modernization ([[c23-modernization]]) fixed the source so it compiles clean under `-std=gnu2x` (GNU-dialect
 C23) — the Meson build uses `c_std=gnu2x` + `-fcommon` with NO `-Wno-error`
 crutches.** History for reference:
 
@@ -127,7 +127,7 @@ crutches.** History for reference:
   `-j`-safe — no serial fallback.
 - The C dialect (`c_std=gnu2x`) + `-fcommon` are set in `meson.build`, not build.sh.
 
-## Container workflow (scaffolded + green — Task 1 done)
+## Container workflow (scaffolded + green — [[podman-legacy-build]] done)
 
 Fedora-44 + podman template (`Makefile`/`Dockerfile`/`entrypoint/`). gst is built
 **at image-build time** so the image ships a working interpreter:
@@ -186,12 +186,12 @@ and **runtime-verified under Xvfb**. Each is a C-extension module + Smalltalk
   (`SDL.st`/`SDLVideo.st`/`SDLEvents.st`): init, window+renderer, draw, a polled
   event loop. The SDL-1.2 files were removed (no SDL 3 counterpart). Satellites
   (image/ttf/mixer/net/gl + SDL-cairo) are gated out until ported. See
-  `tasks/11-sdl3-rewrite.md`.
+  `tasks/sdl3-rewrite.md`.
 - **OpenGL/GLUT** (`gstopengl`, `gstglut`), **glib/gobject** (`gst-glib`), **net**
   (`gstnet`, gnutls), **cairo** (pure-`.st`) — build as-is on current libs (task 9);
   OpenGL/GLUT runtime against modern mesa is unverified (needs a GL context).
 
-> Details: `tasks/10-modernize-gui-bindings.md`, `tasks/11-sdl3-rewrite.md`. The
+> Details: `tasks/modernize-gui-bindings.md`, `tasks/sdl3-rewrite.md`. The
 > GTK 3 port also surfaced the `MODULE_PATH` lib64 fix (build section above).
 
 ## Conventions

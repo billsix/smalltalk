@@ -1,17 +1,17 @@
-# Task 15 — can a new GUI backend be built on Dear ImGui?
+# Can a new GUI backend be built on Dear ImGui?
 
 **Status:** proposed — needs go-ahead. **Investigation / feasibility**, not applied work.
 **Priority:** 5  **Difficulty:** 8
 **Roadmap:** [[roadmap-phase2]] GUI direction. Alternative to the GTK/Blox/SDL
-backends ([[10-modernize-gui-bindings]], [[11-sdl3-rewrite]]). Informs
-[[16-imgui-wasm-backend]]; relates to [[14-debugger-parity-with-squeak]].
+backends ([[modernize-gui-bindings]], [[sdl3-rewrite]]). Informs
+[[imgui-wasm-backend]]; relates to [[debugger-parity-with-squeak]].
 
 ## BLUF
 
 Investigate whether a new GUI backend for GNU Smalltalk can be built on **Dear
 ImGui**, and whether it can reach **feature parity with a Squeak-class live IDE** —
 class browser, code editor, object inspector, and a real debugger (breakpoints,
-stepping, current-statement highlighting; see [[14-debugger-parity-with-squeak]]).
+stepping, current-statement highlighting; see [[debugger-parity-with-squeak]]).
 "Done" = a feasibility report (architecture sketch + risks) and a go/no-go.
 
 ## Context (cold-start)
@@ -19,13 +19,13 @@ stepping, current-statement highlighting; see [[14-debugger-parity-with-squeak]]
 - Current GUI backends are each a **C-extension module + Smalltalk `.st`**, gated
   on a dependency: GTK 3 (`packages/gtk`, module `gst-gtk`, drives the VisualGST
   IDE), Blox/Tcl-Tk 9 (`packages/blox/tk`), SDL 3 core (`packages/sdl/libsdl`).
-  See `CLAUDE.md` "GUI / graphics bindings" and [[10-modernize-gui-bindings]].
+  See `CLAUDE.md` "GUI / graphics bindings" and [[modernize-gui-bindings]].
 - **ImGui is C++ immediate-mode.** gst extension modules are **C**; the tree
   already has 13 `.cc` files, so a C++ module with a C-ABI shim is precedented but
   must be confirmed against the Meson module build (`packages/meson.build`).
 - **Fleet precedent for ImGui:** `github.com/billsix/towersofhanoi` `cpp/` — a
   native SDL2 + OpenGL 3 ImGui app (and a wasm build, which drives
-  [[16-imgui-wasm-backend]]). Reuse its toolchain/layout as the model.
+  [[imgui-wasm-backend]]). Reuse its toolchain/layout as the model.
 
 ## What to investigate
 
@@ -44,7 +44,7 @@ stepping, current-statement highlighting; see [[14-debugger-parity-with-squeak]]
   (`packages/visualgst/**`) should be reusable behind an ImGui view — identify the
   model/view seam so an ImGui IDE is not a from-scratch rewrite of the tools.
 - A rendering host: ImGui needs a backend (SDL3 + OpenGL/GL-ES). The SDL 3 work
-  ([[11-sdl3-rewrite]]) is a possible host.
+  ([[sdl3-rewrite]]) is a possible host.
 
 ## Deliverable
 
@@ -59,4 +59,4 @@ stepping, current-statement highlighting; see [[14-debugger-parity-with-squeak]]
    matching the existing `.cc` usage and towersofhanoi.)
 2. Should an ImGui IDE **replace** VisualGST or **coexist** as a second front end?
 3. Minimum parity bar — which Squeak features are must-have vs nice-to-have (tie to
-   [[14-debugger-parity-with-squeak]]'s matrix)?
+   [[debugger-parity-with-squeak]]'s matrix)?

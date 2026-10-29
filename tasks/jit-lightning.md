@@ -1,10 +1,10 @@
-# Task 13 — the JIT (GNU lightning): parked, with resume notes
+# The JIT (GNU lightning): parked, with resume notes
 
 **Status:** parked — NOT being pursued. The opt-in build infrastructure is in place
 (committed); the bundled JIT does not work on x86-64. This doc is the context to
 pick it up later if we ever want to. Do not spend time on it unless we decide to.
 
-**Roadmap:** grew out of [[12-cleanup-unmaintained-code]] item A.1 (the `lightning/`
+**Roadmap:** grew out of [[cleanup-unmaintained-code]] item A.1 (the `lightning/`
 "dead weight" question) — we chose to keep it behind a flag rather than delete it.
 
 ## TL;DR

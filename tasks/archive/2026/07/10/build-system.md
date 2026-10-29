@@ -1,4 +1,4 @@
-# Task 3 — understand the autotools build system
+# Understand the autotools build system
 
 **Status:** DONE — 2026-07-10
 **Roadmap:** [[roadmap]] task 3 of 5
@@ -7,7 +7,7 @@
 
 Map the autoconf/automake/libtool build in enough detail to (a) know what every
 stage does and (b) drive the **Meson migration** (task 5). Companion to the source
-study [[2-study-source]].
+study [[study-source]].
 
 ## Bootstrap & toolchain
 
@@ -70,7 +70,7 @@ gst.im: gst  kernel/stamp-classes
         $(GST) -iQ /dev/null
 ```
 i.e. run the freshly built `gst` in image-build mode (`-i`) over the kernel dir; it
-executes the two-stage cold build ([[2-study-source]] §4) and snapshots `gst.im`.
+executes the two-stage cold build ([[study-source]] §4) and snapshots `gst.im`.
 
 **Kernel file list is data-driven:** `kernel/stamp-classes` depends on the file
 list of the **"Kernel" package in `packages.xml`**, extracted at build time:

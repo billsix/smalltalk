@@ -1,4 +1,4 @@
-# Task 1 — Podman build (get the legacy autotools build green)
+# Podman build (get the legacy autotools build green)
 
 **Status:** DONE — 2026-07-10 (green `make image` + `make example`)
 **Roadmap:** [[roadmap]] task 1 of 5
@@ -70,7 +70,7 @@ configure, make); each fix moves the wall further:
    undeclared deps: generated headers (`vm.inl`, `prims.inl`, `match.h` from
    `genvm`/`genprims`/`genbc`) vs the units that `#include` them. Fix in
    `build.sh`: **`make -j$(nproc) || make`** (parallel for speed, serial pass
-   finishes it). Real parallel-safe deps → a Task 3/5 (build-system) concern.
+   finishes it). Real parallel-safe deps → a build-system ([[build-system]]/[[meson-migration]]) concern.
 
 **Proven legacy recipe (Fedora 44 / GCC 16, interpreter-only):**
 `autoreconf -vfi` → out-of-tree `../configure --disable-jit
@@ -110,6 +110,6 @@ format` is opt-in.
 - *Kernel image regenerated or shipped?* — The build **generates** `build/gst.im`
   from `kernel/*.st` using the freshly built gst (bootstrap). No prebuilt image is
   shipped; gst needs `--image-file` + `--kernel-directory` (or CWD=build) to find
-  it. Feeds Task 3 (build-system study).
+  it. Feeds the build-system study ([[build-system]]).
 - *Parallelism?* — The recursive make is **not `-j`-safe** (generated-header
-  races); `build.sh` does `-j || serial`. A real fix belongs to Task 5 (Meson).
+  races); `build.sh` does `-j || serial`. A real fix belongs to the Meson migration ([[meson-migration]]).

@@ -1,4 +1,4 @@
-# Task 6 — C23 idiom sweeps (post-migration follow-ups)
+# C23 idiom sweeps (post-migration follow-ups)
 
 **Status:** in progress — started 2026-07-11
 **Context:** the task-4 C23 modernization applied the *tasteful* idioms; these are

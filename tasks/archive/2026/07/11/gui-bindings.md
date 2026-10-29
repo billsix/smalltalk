@@ -1,4 +1,4 @@
-# Task 9 — port the GUI/graphics bindings as-is (where the libs exist)
+# Port the GUI/graphics bindings as-is (where the libs exist)
 
 **Status:** DONE (as-is scope) — 2026-07-11 — GTK/SDL are task 10
 **Roadmap:** [[roadmap-phase2]] task 9. Builds on the task-8 gating.
@@ -59,11 +59,11 @@ reasonable as-is rolls into task 10 (modernize to GTK 3/4, SDL 3).
   dlopen's system `libcairo` at runtime), so the task-8 gating already ships its
   `.star` once cairo-devel is present.
 
-### Task 9 scope complete
+### Scope complete
 Reasonable-as-is GUI/graphics bindings now build on Fedora 44: **OpenGL, GLUT,
 glib/gobject** (C modules) + **Cairo** (pure ST). `make image` + `make check`
 (43/43) green. The two Bill named — **GTK** (header-introspection codegen) and
-**SDL** (1.2 gone) — are the genuinely hard ones and are [[10-modernize-gui-bindings]].
+**SDL** (1.2 gone) — are the genuinely hard ones and are [[modernize-gui-bindings]].
 - **Deferred to task 10:**
   - **gtk**: the `Structs/Funcs/Enums.st` codegen sub-build (awk pipeline + C
     helpers introspecting GTK2 headers) — the bulk; belongs with the GTK3/4 upgrade.

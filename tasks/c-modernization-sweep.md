@@ -1,8 +1,8 @@
-# Task 20 — C modernization sweep to the maintainer's C standard
+# C modernization sweep to the maintainer's C standard
 
 **Status:** proposed — needs go-ahead. **Priority:** 3  **Difficulty:** 6
-**Roadmap:** [[roadmap-phase2]]. Builds on archived `4-c23-modernization` and
-`6-c23-idiom-sweeps`; coordinates with [[12-cleanup-unmaintained-code]] §B.
+**Roadmap:** [[roadmap-phase2]]. Builds on archived `c23-modernization` and
+`c23-idiom-sweeps`; coordinates with [[cleanup-unmaintained-code]] §B.
 (Researched 2026-10-29 by reading the maintainer's C standard + surveying the tree —
 William Emerison Six <billsix@gmail.com>.)
 
@@ -19,18 +19,18 @@ behavior** — the contract is behavior-preservation (`c-modernization-sweep.md`
 
 ## Context — what is already done (do NOT redo)
 
-- **Archived `4-c23-modernization`:** the whole tree compiles clean under
+- **Archived `c23-modernization`:** the whole tree compiles clean under
   `-std=gnu2x` (GNU C23), **no `-Wno-error` crutches**; real prototypes for the
   empty-paren decls the core needed; `static_assert` invariants guard the object
   model (OOP/word-size/header layout).
-- **Archived `6-c23-idiom-sweeps`:** **`-fcommon` dropped** (verified: 0 multiple-
+- **Archived `c23-idiom-sweeps`:** **`-fcommon` dropped** (verified: 0 multiple-
   definition errors without it); the `nullptr`-for-`NULL` sweep (scoped to gst's own
   code, not the relics/generated `.inl`); `ATTRIBUTE_*` → C23 `[[gnu::…]]`.
 - **Build:** Meson, `meson.build` `default_options: c_std=gnu2x, warning_level=1`.
   `packages/meson.build` keeps a scoped `-Wno-error=incompatible-pointer-types`/
   `implicit-function-declaration` on the module glue only; `libgst`/`lib-src`
   compile clean.
-- **[[12-cleanup-unmaintained-code]] §B** already scouted the specific K&R remnants
+- **[[cleanup-unmaintained-code]] §B** already scouted the specific K&R remnants
   with file:line lists (see "Inventory" below). This task is the **tooling + warning
   + sanitizer + sweep execution**; §B's C items should be done here (see Open Q 3).
 
@@ -85,7 +85,7 @@ Raw counts (include some false positives; treat as scope, not a punch list):
 - header guards: `re.h` has none; `files.h` guard is mis-named `GST_LIB_H` — normalize
   to `GST_<NAME>_H`. [§B.9]
 - `WIN32`/`__CYGWIN__`/`MSDOS`: **40** — the Windows-drop *decision* lives in
-  [[12-cleanup-unmaintained-code]] §F, not here (needs an explicit yes).
+  [[cleanup-unmaintained-code]] §F, not here (needs an explicit yes).
 
 ## PRESERVATION HAZARDS — where the standard must NOT be applied
 
@@ -122,8 +122,8 @@ unverified** rather than claim a runtime guarantee the tests did not give.
 ## Doc drift found during research (fix as part of this task)
 
 `CLAUDE.md` (the "old C problem" section) still says **"`-fcommon` is still on"** —
-it is **gone** (`meson.build:280-283` confirm; archived `6-c23-idiom-sweeps` dropped
-it; [[12-cleanup-unmaintained-code]] "Confirmed already clean" agrees). Correct the
+it is **gone** (`meson.build:280-283` confirm; archived `c23-idiom-sweeps` dropped
+it; [[cleanup-unmaintained-code]] "Confirmed already clean" agrees). Correct the
 CLAUDE.md line in this task's work commit.
 
 ## Suggested order
@@ -145,6 +145,6 @@ CLAUDE.md line in this task's work commit.
    local-only, and the GC likely needs ASan tuning before it could gate.)
 2. Is `-Wconversion` **tree-clean-ness** a goal, or **audit-and-fix-real-bugs-only**?
    (Recommendation: the latter for a 46 KLOC legacy VM.)
-3. Move [[12-cleanup-unmaintained-code]] §B's C items into this task (one
+3. Move [[cleanup-unmaintained-code]] §B's C items into this task (one
    C-modernization owner), leaving task 12 as dead-code removal + build hygiene?
    (Recommendation: **yes**.)

@@ -1,16 +1,16 @@
-# Task 18 — shareable bytecode, and bytecode → LLVM for performance
+# Shareable bytecode, and bytecode → LLVM for performance
 
 **Status:** proposed — needs go-ahead. **Investigation / feasibility**, not applied work.
 **Priority:** 5  **Difficulty:** 8
-**Roadmap:** [[roadmap-phase2]] exploration. Relates to [[13-jit-lightning]] (the
-parked JIT) and [[17-croquet-teatime-distributed]] (sharing/determinism).
+**Roadmap:** [[roadmap-phase2]] exploration. Relates to [[jit-lightning]] (the
+parked JIT) and [[croquet-teatime-distributed]] (sharing/determinism).
 
 ## BLUF
 
 Investigate two linked questions: **(a)** does GNU Smalltalk store compiled methods
 as bytecode that could be **shared** between images/processes (a distribution or
 exchange format)? and **(b)** could that bytecode be compiled to **LLVM IR** for
-performance — an alternative to the parked GNU lightning JIT ([[13-jit-lightning]])?
+performance — an alternative to the parked GNU lightning JIT ([[jit-lightning]])?
 "Done" = a findings doc on the bytecode format + a feasibility verdict on both.
 
 ## Context (cold-start)
@@ -19,9 +19,9 @@ performance — an alternative to the parked GNU lightning JIT ([[13-jit-lightni
   persisted inside **`gst.im`** (a ~4 MB snapshot of object memory). The interpreter
   is a **token-threaded computed-`goto`** loop over that bytecode (`interp-bc.inl`);
   the bytecode set is defined by the codegen (`libgst/*.def`, `genbc`). See the
-  archived VM study `tasks/archive/2026/07/10/2-study-source.md`.
+  archived VM study `tasks/archive/2026/07/10/study-source.md`.
 - The **JIT** (GNU lightning 1.x, `libgst/xlat.c` translating bytecode→native) is
-  **parked** — the bundled x86-64 backend is incomplete ([[13-jit-lightning]]). The
+  **parked** — the bundled x86-64 backend is incomplete ([[jit-lightning]]). The
   interpreter is the shipped path (43/43).
 
 ## What to investigate
@@ -34,7 +34,7 @@ performance — an alternative to the parked GNU lightning JIT ([[13-jit-lightni
   the `.im` image — can any serve as a method-exchange format (compare to Pharo's
   Fuel, or Smalltalk `.sources`/`.changes`)?
 - What "shared" means here — a distribution format (ship precompiled packages) vs
-  inter-process / distributed exchange (ties to [[17-croquet-teatime-distributed]]).
+  inter-process / distributed exchange (ties to [[croquet-teatime-distributed]]).
 
 **(b) Bytecode → LLVM:**
 - Could a bytecode→LLVM-IR path (AOT over the image's methods, or JIT of hot methods
@@ -59,4 +59,4 @@ performance — an alternative to the parked GNU lightning JIT ([[13-jit-lightni
 2. Is adding **LLVM as a dependency** acceptable given the project's small-footprint,
    self-contained-image ethos?
 3. Is "shared bytecode" meant as a **distribution** format or an **inter-process /
-   distributed** one (→ [[17-croquet-teatime-distributed]])?
+   distributed** one (→ [[croquet-teatime-distributed]])?

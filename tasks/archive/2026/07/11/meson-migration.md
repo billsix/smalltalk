@@ -1,7 +1,7 @@
-# Task 5 — migrate the build to Meson
+# Migrate the build to Meson
 
 **Status:** in progress — started 2026-07-10
-**Roadmap:** [[roadmap]] task 5 of 5. Builds on [[3-build-system]] (autotools map).
+**Roadmap:** [[roadmap]] task 5 of 5. Builds on [[build-system]] (autotools map).
 
 ## Goal
 

@@ -1,7 +1,7 @@
-# Task 11 — rewrite the SDL binding for SDL 3
+# Rewrite the SDL binding for SDL 3
 
 **Status:** MVP done + runtime-verified (2026-07-12, commit 60a17185). Satellites next.
-**Roadmap:** [[roadmap-phase2]] task 10 follow-on; see [[10-modernize-gui-bindings]].
+**Roadmap:** [[roadmap-phase2]] task 10 follow-on; see [[modernize-gui-bindings]].
 
 ## Done (MVP core)
 
