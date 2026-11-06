@@ -1,4 +1,4 @@
-FROM registry.fedoraproject.org/fedora:44
+FROM registry.fedoraproject.org/fedora:45
 
 # Lean by default (bare `podman build`); the Makefile passes --build-arg USE_EMACS=1.
 ARG USE_EMACS=0
