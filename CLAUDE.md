@@ -134,7 +134,9 @@ Fedora-44 + podman template (`Makefile`/`Dockerfile`/`entrypoint/`). gst is buil
 
 - `make image` — build the image (gst compiled inside via `entrypoint/build.sh`).
   `USE_EMACS=1` (default) also installs emacs + clang + the C LSP; `USE_EMACS=0`
-  for a lean/fast image. Doesn't affect the gst build.
+  for a lean/fast image. Doesn't affect the gst build. Emacs's packages are vendored
+  in `entrypoint/dotfiles/.emacs.d/elpa` (refresh: `make update-emacs-packages`),
+  mounted by `make shell`, and byte-compiled by `init.el` on Emacs's first start.
 - `make example` — run `entrypoint/example.st` through the shipped gst (smoke test).
 - `make shell` — dev shell with the **host repo bind-mounted** over the image copy
   so edits persist to the host. Rebuild inside with `build.sh` (full) or

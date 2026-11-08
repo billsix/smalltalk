@@ -1,4 +1,6 @@
 .git
+# The vendored Emacs packages: `make shell` mounts them, so they are never baked.
+entrypoint/dotfiles/.emacs.d/elpa
 build
 build-meson
 tasks
