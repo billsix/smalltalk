@@ -1,6 +1,9 @@
 FROM registry.fedoraproject.org/fedora:45
 
 # Lean by default (bare `podman build`); the Makefile passes --build-arg USE_EMACS=1.
+# USE_EMACS installs the Emacs binary + clang/clangd only. Emacs's packages are never
+# installed here: they are vendored in entrypoint/dotfiles/.emacs.d/elpa, `make shell`
+# mounts that elpa/, and init.el byte-compiles it on Emacs's first start.
 ARG USE_EMACS=0
 
 COPY entrypoint/build.sh /usr/local/bin
@@ -11,7 +14,6 @@ COPY entrypoint/entrypoint.sh /
 COPY entrypoint/dotfiles/.emacs.d/init.el /root/.emacs.d/init.el
 COPY entrypoint/dotfiles/.emacs.d/helm.el /root/.emacs.d/helm.el
 COPY entrypoint/dotfiles/.emacs.d/preferences.el /root/.emacs.d/preferences.el
-COPY entrypoint/dotfiles/.emacs.d/install-melpa-packages.el /root/.emacs.d/install-melpa-packages.el
 COPY .clang-format /root
 
 RUN  --mount=type=cache,target=/var/cache/libdnf5 \
@@ -21,7 +23,6 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
      dnf upgrade -y && \
      if [ "$USE_EMACS" = "1" ]; then \
        dnf install -y emacs clang clang-tools-extra && \
-       emacs --batch --load /root/.emacs.d/install-melpa-packages.el && \
        echo "alias ls='ls --color=auto'" >> ~/.bashrc ; \
      fi ; \
      dnf install -y \
