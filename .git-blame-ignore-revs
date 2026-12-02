@@ -1,0 +1,8 @@
+# Commits that only reformat; git blame skips them with
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# tasks: give each header field its own paragraph (blank lines only)
+ac53caa6d026b6020613feae928d291646feb9f7
+
+# Markdown: rewrap to 88 columns with mdformat
+8461d210962b6690d40ba8babf80ea204a5a1542
