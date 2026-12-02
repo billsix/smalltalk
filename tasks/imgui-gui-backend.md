@@ -1,7 +1,9 @@
 # Can a new GUI backend be built on Dear ImGui?
 
 **Status:** proposed — needs go-ahead. **Investigation / feasibility**, not applied work.
+
 **Priority:** 5  **Difficulty:** 8
+
 **Roadmap:** [[roadmap-phase2]] GUI direction. Alternative to the GTK/Blox/SDL
 backends ([[modernize-gui-bindings]], [[sdl3-rewrite]]). Informs
 [[imgui-wasm-backend]]; relates to [[debugger-parity-with-squeak]].

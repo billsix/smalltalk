@@ -2,7 +2,9 @@
 
 **Status:** proposed — needs go-ahead. **Depends on [[imgui-gui-backend]]**
 (a positive feasibility verdict). **Investigation / feasibility**, not applied work.
+
 **Priority:** 6  **Difficulty:** 9
+
 **Roadmap:** [[roadmap-phase2]] GUI direction. **Depends on:** [[imgui-gui-backend]].
 Relates to [[jit-lightning]] (JIT is off — a help here).
 

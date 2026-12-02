@@ -1,7 +1,9 @@
 # Does the GTK debugger work like Squeak's?
 
 **Status:** proposed — needs go-ahead. **Investigation**, not applied work.
+
 **Priority:** 4  **Difficulty:** 3
+
 **Roadmap:** [[roadmap-phase2]] GUI follow-on. Relates to [[modernize-gui-bindings]]
 and the ImGui-backend investigation [[imgui-gui-backend]].
 

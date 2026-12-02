@@ -1,6 +1,7 @@
 # GNU Smalltalk — containerize, modernize to C23, migrate to Meson
 
 **Status:** ✅ **ALL 5 TASKS DONE** — 2026-07-10/11 (branch `modernization`)
+
 **Owner:** autonomous (Bill authorized commits on this project; git signing off).
 Commits land locally on branch `modernization` (the git server `pi@192.168.0.186`
 is unreachable from the container; Bill merges/pulls later).

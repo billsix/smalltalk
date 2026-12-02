@@ -1,6 +1,7 @@
 # Study the GNU Smalltalk source in depth
 
 **Status:** DONE — 2026-07-10
+
 **Roadmap:** [[roadmap]] task 2 of 5
 
 ## Goal

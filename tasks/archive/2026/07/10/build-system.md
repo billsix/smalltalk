@@ -1,6 +1,7 @@
 # Understand the autotools build system
 
 **Status:** DONE — 2026-07-10
+
 **Roadmap:** [[roadmap]] task 3 of 5
 
 ## Goal

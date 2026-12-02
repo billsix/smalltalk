@@ -1,6 +1,7 @@
 # Clean up the old/unmaintained code (behaviour-preserving)
 
 **Status:** proposed — needs go-ahead. This is a **findings list**, not applied work.
+
 **Roadmap:** [[roadmap-phase2]] follow-on. Companion to [[modernize-gui-bindings]] / [[sdl3-rewrite]].
 
 ## Goal & ground rules

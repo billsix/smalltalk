@@ -1,6 +1,7 @@
 # Rip out snprintfv (use the system libc)
 
 **Status:** in progress — started 2026-07-11
+
 **Roadmap:** [[roadmap-phase2]] task 7. Safety net: `make check` (43 tests).
 
 ## Why

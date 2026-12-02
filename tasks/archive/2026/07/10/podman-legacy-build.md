@@ -1,6 +1,7 @@
 # Podman build (get the legacy autotools build green)
 
 **Status:** DONE — 2026-07-10 (green `make image` + `make example`)
+
 **Roadmap:** [[roadmap]] task 1 of 5
 
 ## Goal

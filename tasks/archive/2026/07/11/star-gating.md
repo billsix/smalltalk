@@ -1,6 +1,7 @@
 # Gate `.star` to upstream's package decisions
 
 **Status:** DONE — 2026-07-11
+
 **Roadmap:** [[roadmap-phase2]] task 8.
 
 ## Goal

@@ -1,7 +1,9 @@
 # Croquet / TeaTime: research and port feasibility
 
 **Status:** proposed — needs go-ahead. **Research + feasibility**, not applied work.
+
 **Priority:** 6  **Difficulty:** 7
+
 **Roadmap:** [[roadmap-phase2]] exploration. Relates to
 [[bytecode-sharing-and-llvm]] (shared/deterministic execution) and
 [[smalltalk-dialect-comparison]] (Croquet is Squeak-based).

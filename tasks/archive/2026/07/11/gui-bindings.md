@@ -1,6 +1,7 @@
 # Port the GUI/graphics bindings as-is (where the libs exist)
 
 **Status:** DONE (as-is scope) — 2026-07-11 — GTK/SDL are task 10
+
 **Roadmap:** [[roadmap-phase2]] task 9. Builds on the task-8 gating.
 
 ## Fedora-44 lib availability (decides what's portable as-is)

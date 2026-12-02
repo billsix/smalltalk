@@ -1,6 +1,7 @@
 # C modernization sweep to the maintainer's C standard
 
 **Status:** proposed — needs go-ahead. **Priority:** 3  **Difficulty:** 6
+
 **Roadmap:** [[roadmap-phase2]]. Builds on archived `c23-modernization` and
 `c23-idiom-sweeps`; coordinates with [[cleanup-unmaintained-code]] §B.
 (Researched 2026-10-29 by reading the maintainer's C standard + surveying the tree —

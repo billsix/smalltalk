@@ -1,6 +1,7 @@
 # C23 idiom sweeps (post-migration follow-ups)
 
 **Status:** in progress — started 2026-07-11
+
 **Context:** the task-4 C23 modernization applied the *tasteful* idioms; these are
 the larger mechanical sweeps proposed there, which Bill asked for now. Safety net:
 `make image` (0 errors) + `make check` (43/43 regression tests) after each sweep.

@@ -1,7 +1,9 @@
 # Compare Pharo, Squeak, Smalltalk-80, and GNU Smalltalk
 
 **Status:** proposed — needs go-ahead. **Research + write-up**, not applied work.
+
 **Priority:** 4  **Difficulty:** 3
+
 **Roadmap:** [[roadmap-phase2]] exploration. Feeds the GUI/debugger direction
 ([[debugger-parity-with-squeak]], [[imgui-gui-backend]]) and the Croquet
 investigation ([[croquet-teatime-distributed]]).

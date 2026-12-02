@@ -1,7 +1,9 @@
 # Shareable bytecode, and bytecode → LLVM for performance
 
 **Status:** proposed — needs go-ahead. **Investigation / feasibility**, not applied work.
+
 **Priority:** 5  **Difficulty:** 8
+
 **Roadmap:** [[roadmap-phase2]] exploration. Relates to [[jit-lightning]] (the
 parked JIT) and [[croquet-teatime-distributed]] (sharing/determinism).
 
