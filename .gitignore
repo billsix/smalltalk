@@ -87,3 +87,5 @@ tests/testsuite.log
 
 # Meson build dir (task 5, in progress)
 /build-meson/
+# clangd's background index
+.cache/
