@@ -753,6 +753,9 @@ static const class_definition class_info[] = {
    defined after the kernel has been fully initialized.  */
 };
 
+/* A numeric table reads better packed in rows than one element per line
+   (.clang-format sets BinPackArguments: false), so it is left as is. */
+/* clang-format off */
 signed char _gst_log2_sizes[32] = {
   0, -1, 0, -1, 0, -1,
   1, -1, 1, -1, 
@@ -762,6 +765,7 @@ signed char _gst_log2_sizes[32] = {
   -1, -1, -1, -1, -1, -1,
   sizeof (long) == 4 ? 2 : 3, -1
 };
+/* clang-format on */
 
 
 

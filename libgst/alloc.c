@@ -103,6 +103,9 @@ static PTR morecore (size_t);
    for 32-bit machines, and similarly with 4064 instead of
    4072 for 64-bit machines.  8 and 16 were added manually.  */
 
+/* A numeric table reads better packed in rows than one element per line
+   (.clang-format sets BinPackArguments: false), so it is left as is. */
+/* clang-format off */
 static unsigned short freelist_size[NUM_FREELISTS + 1] = {
   8, 16, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352,
   384, 448, 480, 576, 672, 800, 992, 1344, 2016,
@@ -110,6 +113,7 @@ static unsigned short freelist_size[NUM_FREELISTS + 1] = {
   8192 - SMALL_OBJ_HEADER_SIZE,
   16384 - SMALL_OBJ_HEADER_SIZE, 0
 };
+/* clang-format on */
 
 static unsigned short sztable[MAX_SMALL_OBJ_SIZE + 1];
 

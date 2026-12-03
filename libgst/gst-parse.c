@@ -2305,6 +2305,9 @@ is_unlikely_selector (register const char *str)
       "rue"
     };
 
+  /* A numeric table reads better packed in rows than one element per line
+     (.clang-format sets BinPackArguments: false), so it is left as is. */
+  /* clang-format off */
   static unsigned char asso_values[] =
     {
       15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
@@ -2334,6 +2337,7 @@ is_unlikely_selector (register const char *str)
       15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
       15, 15, 15, 15, 15, 15
     };
+  /* clang-format on */
 
   register int key = asso_values[(unsigned char)str[1]] + 
     asso_values[(unsigned char)str[0]];

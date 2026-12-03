@@ -380,6 +380,9 @@ init_re (void)
 {
   /* This is a ASCII downcase-table.  We don't make any assumptions
      about what bytes >=128 are, so can't downcase them. */
+  /* A numeric table reads better packed in rows than one element per line
+     (.clang-format sets BinPackArguments: false), so it is left as is. */
+  /* clang-format off */
   static const char casetable[256] =
     {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 
      16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 
@@ -397,6 +400,7 @@ init_re (void)
      208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 
      224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 
      240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255};
+  /* clang-format on */
   pre_set_casetable (casetable);
 
   regexClassOOP = _gst_class_name_to_oop ("Regex");
