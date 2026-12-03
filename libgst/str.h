@@ -5,7 +5,6 @@
  *
  ***********************************************************************/
 
-
 /***********************************************************************
  *
  * Copyright 1988,89,90,91,92,94,95,99,2000,2001,2002,2006
@@ -16,9 +15,9 @@
  *
  * GNU Smalltalk is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the Free
- * Software Foundation; either version 2, or (at your option) any later 
+ * Software Foundation; either version 2, or (at your option) any later
  * version.
- * 
+ *
  * Linking GNU Smalltalk statically or dynamically with other modules is
  * making a combined work based on GNU Smalltalk.  Thus, the terms and
  * conditions of the GNU General Public License cover the whole
@@ -42,16 +41,15 @@
  * modified version which carries forward this exception.
  *
  * GNU Smalltalk is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
  * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
  * more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License along with
  * GNU Smalltalk; see the file COPYING.  If not, write to the Free Software
- * Foundation, 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.  
+ * Foundation, 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  *
  ***********************************************************************/
-
 
 #ifndef GST_STR_H
 #define GST_STR_H
@@ -60,25 +58,19 @@
    to start with a new string.  Instead of allocating fresh memory for
    the data, it is moved to the location pointed by WHERE. WHERE is
    returned */
-extern PTR _gst_copy_buffer (PTR where)
-  ATTRIBUTE_HIDDEN;
+extern PTR _gst_copy_buffer(PTR where) ATTRIBUTE_HIDDEN;
 
 /* Answer the current size of the buffer.  */
-extern size_t _gst_buffer_size (void)
-  ATTRIBUTE_HIDDEN;
+extern size_t _gst_buffer_size(void) ATTRIBUTE_HIDDEN;
 
 /* Resets the pointer to start with a new string.  */
-extern void _gst_reset_buffer (void)
-  ATTRIBUTE_HIDDEN;
+extern void _gst_reset_buffer(void) ATTRIBUTE_HIDDEN;
 
 /* Adds a pointer PTR to the buffer being built.  */
-extern void _gst_add_buf_pointer (PTR ptr)
-  ATTRIBUTE_HIDDEN;
+extern void _gst_add_buf_pointer(PTR ptr) ATTRIBUTE_HIDDEN;
 
 /* Adds N bytes of data starting from PTR to the string being
    accumulated.  */
-extern void _gst_add_buf_data (PTR ptr,
-			       int n)
-  ATTRIBUTE_HIDDEN;
+extern void _gst_add_buf_data(PTR ptr, int n) ATTRIBUTE_HIDDEN;
 
 #endif /* GST_STR_H */

@@ -55,11 +55,10 @@
  *
  ***********************************************************************/
 
-
 #include "gstpriv.h"
 
 #ifdef HAVE_SYS_TIMES_H
-# include <sys/times.h>
+#include <sys/times.h>
 #endif
 
 #ifdef HAVE_SYS_TIMEB_H
@@ -67,53 +66,43 @@
 #endif
 
 #ifdef WIN32
-# define WIN32_LEAN_AND_MEAN /* avoid including junk */
-# include <windows.h>
+#define WIN32_LEAN_AND_MEAN /* avoid including junk */
+#include <windows.h>
 #endif
 
-static inline uint64_t muldiv64(uint64_t a, uint32_t b, uint32_t c)
-{
+static inline uint64_t muldiv64(uint64_t a, uint32_t b, uint32_t c) {
   uint64_t tl = (a & 0xffffffff) * b;
   uint64_t th = (a >> 32) * b + (tl >> 32);
   uint64_t rem = ((th % c) << 32) + (tl & 0xffffffff);
-  return ((uint64_t) (th / c) << 32) | (rem / c);
+  return ((uint64_t)(th / c) << 32) | (rem / c);
 }
 
-uint64_t
-_gst_get_ns_time (void)
-{
+uint64_t _gst_get_ns_time(void) {
   static long frequency = 0;
   LARGE_INTEGER counter;
 
-  if (!frequency)
-    {
-      QueryPerformanceFrequency (&counter);
-      frequency = counter.LowPart;
-    }
+  if (!frequency) {
+    QueryPerformanceFrequency(&counter);
+    frequency = counter.LowPart;
+  }
 
-  QueryPerformanceCounter (&counter);
+  QueryPerformanceCounter(&counter);
   return muldiv64(counter.QuadPart, 1000000000, frequency);
 }
 
-char *
-_gst_current_time_zone_name (void)
-{
-  char *zone;
-  long bias = _gst_current_time_zone_bias () / 60;
+char* _gst_current_time_zone_name(void) {
+  char* zone;
+  long bias = _gst_current_time_zone_bias() / 60;
   TIME_ZONE_INFORMATION tzi;
   LPCWSTR name;
   static char buffer[32];
-  GetTimeZoneInformation (&tzi);
+  GetTimeZoneInformation(&tzi);
   zone = buffer;
-  name = (bias == (tzi.Bias + tzi.StandardBias))
-  	  ? tzi.StandardName : tzi.DaylightName;
+  name = (bias == (tzi.Bias + tzi.StandardBias)) ? tzi.StandardName
+                                                 : tzi.DaylightName;
 
-  WideCharToMultiByte (CP_ACP, 0, name, lstrlenW (name), zone, 32, NULL, NULL);
-  return xstrdup (zone);
+  WideCharToMultiByte(CP_ACP, 0, name, lstrlenW(name), zone, 32, NULL, NULL);
+  return xstrdup(zone);
 }
 
-void
-_gst_usleep (int us)
-{
-  Sleep (us / 1000);
-}
+void _gst_usleep(int us) { Sleep(us / 1000); }

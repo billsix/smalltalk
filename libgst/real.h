@@ -5,7 +5,6 @@
  *
  ***********************************************************************/
 
-
 /***********************************************************************
  *
  * Copyright 2009 Free Software Foundation, Inc.
@@ -15,9 +14,9 @@
  *
  * GNU Smalltalk is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the Free
- * Software Foundation; either version 2, or (at your option) any later 
+ * Software Foundation; either version 2, or (at your option) any later
  * version.
- * 
+ *
  * Linking GNU Smalltalk statically or dynamically with other modules is
  * making a combined work based on GNU Smalltalk.  Thus, the terms and
  * conditions of the GNU General Public License cover the whole
@@ -41,21 +40,20 @@
  * modified version which carries forward this exception.
  *
  * GNU Smalltalk is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
  * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
  * more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License along with
  * GNU Smalltalk; see the file COPYING.  If not, write to the Free Software
- * Foundation, 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.  
+ * Foundation, 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  *
  ***********************************************************************/
-
 
 #ifndef GST_REAL_H
 #define GST_REAL_H
 
-#define SIGSZ		10
+#define SIGSZ 10
 
 struct real {
   /* Little-endian significant.  sig[0] is the least significant part.
@@ -68,38 +66,34 @@ struct real {
 };
 
 /* Convert an integer number S to floating point and move it to OUT.  */
-extern void _gst_real_from_int (struct real *out, int s);
+extern void _gst_real_from_int(struct real* out, int s);
 
 /* Sum S to R and store the result into R.  */
-extern void _gst_real_add_int (struct real *r, int s)
-  ATTRIBUTE_HIDDEN;
+extern void _gst_real_add_int(struct real* r, int s) ATTRIBUTE_HIDDEN;
 
 /* Multiply R by S and store the result into R.  */
-extern void _gst_real_mul_int (struct real *r, int s)
-  ATTRIBUTE_HIDDEN;
+extern void _gst_real_mul_int(struct real* r, int s) ATTRIBUTE_HIDDEN;
 
 /* Compute R^S and store the result into R.  */
-extern void _gst_real_powi (struct real *out, struct real *r, int s)
-  ATTRIBUTE_HIDDEN;
+extern void _gst_real_powi(struct real* out,
+                           struct real* r,
+                           int s) ATTRIBUTE_HIDDEN;
 
 /* Sum S to R and store the result into R.  */
-extern void _gst_real_add (struct real *r, struct real *s)
-  ATTRIBUTE_HIDDEN;
+extern void _gst_real_add(struct real* r, struct real* s) ATTRIBUTE_HIDDEN;
 
 /* Multiply R by S and store the result into R.  */
-extern void _gst_real_mul (struct real *r, struct real *s)
-  ATTRIBUTE_HIDDEN;
+extern void _gst_real_mul(struct real* r, struct real* s) ATTRIBUTE_HIDDEN;
 
 /* Divide R by S and store the result into OUT.  */
-extern void _gst_real_div (struct real *out, struct real *r, struct real *s)
-  ATTRIBUTE_HIDDEN;
+extern void _gst_real_div(struct real* out,
+                          struct real* r,
+                          struct real* s) ATTRIBUTE_HIDDEN;
 
 /* Compute the inverse of R and store it into OUT (OUT and R can overlap).  */
-extern void _gst_real_inv (struct real *out, struct real *r)
-  ATTRIBUTE_HIDDEN;
+extern void _gst_real_inv(struct real* out, struct real* r) ATTRIBUTE_HIDDEN;
 
 /* Convert R to a long double and return it.  */
-extern long double _gst_real_get_ld (struct real *r)
-  ATTRIBUTE_HIDDEN;
+extern long double _gst_real_get_ld(struct real* r) ATTRIBUTE_HIDDEN;
 
 #endif

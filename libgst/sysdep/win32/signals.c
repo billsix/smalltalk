@@ -55,58 +55,45 @@
  *
  ***********************************************************************/
 
-
 #include "gstpriv.h"
 
 static long pending_sigs = 0;
 static SigHandler saved_handlers[NSIG];
 
-static RETSIGTYPE
-dummy_signal_handler (int sig)
-{
+static RETSIGTYPE dummy_signal_handler(int sig) {
   pending_sigs |= 1L << sig;
-  signal (sig, SIG_IGN);
+  signal(sig, SIG_IGN);
 }
 
 int _gst_signal_count;
 
-void
-_gst_disable_interrupts (mst_Boolean from_signal_handler)
-{
-  __sync_synchronize ();
-  if (_gst_signal_count++ == 0)
-    {
-      __sync_synchronize ();
-      saved_handlers[SIGINT] = signal (SIGINT, dummy_signal_handler);
-      saved_handlers[SIGBREAK] = signal (SIGBREAK, dummy_signal_handler);
-      saved_handlers[SIGTERM] = signal (SIGTERM, dummy_signal_handler);
-    }
+void _gst_disable_interrupts(mst_Boolean from_signal_handler) {
+  __sync_synchronize();
+  if (_gst_signal_count++ == 0) {
+    __sync_synchronize();
+    saved_handlers[SIGINT] = signal(SIGINT, dummy_signal_handler);
+    saved_handlers[SIGBREAK] = signal(SIGBREAK, dummy_signal_handler);
+    saved_handlers[SIGTERM] = signal(SIGTERM, dummy_signal_handler);
+  }
 }
 
-void
-_gst_enable_interrupts (mst_Boolean from_signal_handler)
-{
+void _gst_enable_interrupts(mst_Boolean from_signal_handler) {
   int i;
   long local_pending_sigs;
 
-  __sync_synchronize ();
-  if (--_gst_signal_count == 0)
-    {
-      __sync_synchronize ();
-      signal (SIGINT, saved_handlers[SIGINT]);
-      signal (SIGBREAK, saved_handlers[SIGBREAK]);
-      signal (SIGTERM, saved_handlers[SIGTERM]);
-      local_pending_sigs = pending_sigs;
-      pending_sigs = 0;
-      for (i = 0; local_pending_sigs; local_pending_sigs >>= 1, i++)
-      	if (local_pending_sigs & 1)
-	  raise (i);
-    }
+  __sync_synchronize();
+  if (--_gst_signal_count == 0) {
+    __sync_synchronize();
+    signal(SIGINT, saved_handlers[SIGINT]);
+    signal(SIGBREAK, saved_handlers[SIGBREAK]);
+    signal(SIGTERM, saved_handlers[SIGTERM]);
+    local_pending_sigs = pending_sigs;
+    pending_sigs = 0;
+    for (i = 0; local_pending_sigs; local_pending_sigs >>= 1, i++)
+      if (local_pending_sigs & 1) raise(i);
+  }
 }
 
-SigHandler
-_gst_set_signal_handler (int signum,
-			 SigHandler handlerFunc)
-{
-  return signal (signum, handlerFunc);
+SigHandler _gst_set_signal_handler(int signum, SigHandler handlerFunc) {
+  return signal(signum, handlerFunc);
 }

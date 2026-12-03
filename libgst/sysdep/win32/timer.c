@@ -55,20 +55,13 @@
  *
  ***********************************************************************/
 
-
 #include "gstpriv.h"
 
 #ifdef WIN32
-# define WIN32_LEAN_AND_MEAN /* avoid including junk */
-# include <windows.h>
+#define WIN32_LEAN_AND_MEAN /* avoid including junk */
+#include <windows.h>
 #endif
 
-void
-_gst_sigvtalrm_every (int deltaMilli, SigHandler func)
-{
-}
+void _gst_sigvtalrm_every(int deltaMilli, SigHandler func) {}
 
-void
-_gst_init_sysdep_timer (void)
-{
-}
+void _gst_init_sysdep_timer(void) {}
