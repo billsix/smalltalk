@@ -1,0 +1,5 @@
+# clangd: the compile database is in the meson build directory,
+# not the repo root. entrypoint/shell.sh configures build-meson for the
+# container's /root/smalltalk.
+CompileFlags:
+  CompilationDatabase: build-meson
