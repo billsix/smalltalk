@@ -6,3 +6,6 @@ ac53caa6d026b6020613feae928d291646feb9f7
 
 # Markdown: rewrap to 88 columns with mdformat
 8461d210962b6690d40ba8babf80ea204a5a1542
+
+# Reformat the VM sources from GNU style to the fleet style (2026-12-03)
+7faadd4a70e9f12d77fea69f684330c517f9e044
