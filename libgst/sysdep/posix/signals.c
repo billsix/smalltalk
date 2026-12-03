@@ -55,7 +55,6 @@
  *
  ***********************************************************************/
 
-
 #include "gstpriv.h"
 
 #ifndef USE_POSIX_THREADS
@@ -66,54 +65,41 @@
 #define O_ASYNC FASYNC
 #endif
 
-
 /* Yield A - B, measured in seconds.
    This function is copied from the GNU C Library.  */
-static int tm_diff (struct tm *a,
-		    struct tm *b);
+static int tm_diff(struct tm* a, struct tm* b);
 
 static sigset_t oldSet;
 int _gst_signal_count;
 
-void
-_gst_disable_interrupts (mst_Boolean from_signal_handler)
-{
+void _gst_disable_interrupts(mst_Boolean from_signal_handler) {
   sigset_t newSet;
 
-  __sync_synchronize ();
-  if (_gst_signal_count++ == 0)
-    {
-      __sync_synchronize ();
-      if (from_signal_handler)
-        return;
+  __sync_synchronize();
+  if (_gst_signal_count++ == 0) {
+    __sync_synchronize();
+    if (from_signal_handler) return;
 
-      sigfillset (&newSet);
-      sigdelset (&newSet, SIGSEGV);
-      sigdelset (&newSet, SIGBUS);
-      sigdelset (&newSet, SIGILL);
-      sigdelset (&newSet, SIGQUIT);
-      sigdelset (&newSet, SIGABRT);
-      pthread_sigmask (SIG_BLOCK, &newSet, &oldSet);
-    }
+    sigfillset(&newSet);
+    sigdelset(&newSet, SIGSEGV);
+    sigdelset(&newSet, SIGBUS);
+    sigdelset(&newSet, SIGILL);
+    sigdelset(&newSet, SIGQUIT);
+    sigdelset(&newSet, SIGABRT);
+    pthread_sigmask(SIG_BLOCK, &newSet, &oldSet);
+  }
 }
 
-void
-_gst_enable_interrupts (mst_Boolean from_signal_handler)
-{
-  __sync_synchronize ();
-  if (--_gst_signal_count == 0)
-    {
-      __sync_synchronize ();
-      if (from_signal_handler)
-        return;
-      pthread_sigmask (SIG_SETMASK, &oldSet, NULL);
-    }
+void _gst_enable_interrupts(mst_Boolean from_signal_handler) {
+  __sync_synchronize();
+  if (--_gst_signal_count == 0) {
+    __sync_synchronize();
+    if (from_signal_handler) return;
+    pthread_sigmask(SIG_SETMASK, &oldSet, NULL);
+  }
 }
 
-SigHandler
-_gst_set_signal_handler (int signum,
-			 SigHandler handlerFunc)
-{
+SigHandler _gst_set_signal_handler(int signum, SigHandler handlerFunc) {
   /* If we are running on a POSIX-compliant system, then do things the
      POSIX way.  */
   struct sigaction act, o_act;
@@ -121,12 +107,12 @@ _gst_set_signal_handler (int signum,
   act.sa_handler = handlerFunc;
   act.sa_flags = 0;
 
-  sigfillset (&act.sa_mask);
-  sigdelset (&act.sa_mask, SIGSEGV);
-  sigdelset (&act.sa_mask, SIGBUS);
-  sigdelset (&act.sa_mask, SIGILL);
-  sigdelset (&act.sa_mask, SIGQUIT);
-  sigdelset (&act.sa_mask, SIGABRT);
-  sigaction (signum, &act, &o_act);
+  sigfillset(&act.sa_mask);
+  sigdelset(&act.sa_mask, SIGSEGV);
+  sigdelset(&act.sa_mask, SIGBUS);
+  sigdelset(&act.sa_mask, SIGILL);
+  sigdelset(&act.sa_mask, SIGQUIT);
+  sigdelset(&act.sa_mask, SIGABRT);
+  sigaction(signum, &act, &o_act);
   return o_act.sa_handler;
 }

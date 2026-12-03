@@ -55,137 +55,126 @@
  *
  ***********************************************************************/
 
-
 #include "gstpriv.h"
 
 #if defined MAP_ANONYMOUS && !defined MAP_ANON
-# define MAP_ANON MAP_ANONYMOUS
+#define MAP_ANON MAP_ANONYMOUS
 #endif
 
 #ifndef MAP_FAILED
-# define MAP_FAILED ((char *) -1)
+#define MAP_FAILED ((char*)-1)
 #endif
 
-int
-_gst_mem_protect (PTR addr, size_t len, int prot)
-{
+int _gst_mem_protect(PTR addr, size_t len, int prot) {
 #ifdef HAVE_MPROTECT
-  return mprotect (addr, len, prot);
+  return mprotect(addr, len, prot);
 #else
   return -1;
 #endif
 }
 
 /* We have three possible implementations: Win32, mmap-ing /dev/zero
-   or using anonymous mmaps, and anonymous mmaps with MAP_NORESERVE. 
+   or using anonymous mmaps, and anonymous mmaps with MAP_NORESERVE.
    There is support for providing fallback implementations, but it
    is not used currently.  */
 
 typedef struct heap_implementation {
-  mst_Boolean (*check) ();
-  PTR (*reserve) (PTR, size_t);
-  void (*release) (PTR, size_t);
-  PTR (*commit) (PTR, size_t);
-  void (*decommit) (PTR, size_t);
+  mst_Boolean (*check)();
+  PTR (*reserve)(PTR, size_t);
+  void (*release)(PTR, size_t);
+  PTR (*commit)(PTR, size_t);
+  void (*decommit)(PTR, size_t);
 } heap_implementation;
 
 #if defined MAP_AUTORESRV && !defined MAP_NORESERVE
-# define MAP_NORESERVE MAP_AUTORESRV
+#define MAP_NORESERVE MAP_AUTORESRV
 #endif
 #ifdef MAP_NORESERVE
-static PTR noreserve_reserve (PTR, size_t);
-static void noreserve_decommit (PTR, size_t);
+static PTR noreserve_reserve(PTR, size_t);
+static void noreserve_decommit(PTR, size_t);
 #endif
-static mst_Boolean anon_mmap_check (void);
-static PTR anon_mmap_reserve (PTR, size_t);
-static void anon_mmap_release (PTR, size_t);
-static PTR anon_mmap_commit (PTR, size_t);
+static mst_Boolean anon_mmap_check(void);
+static PTR anon_mmap_reserve(PTR, size_t);
+static void anon_mmap_release(PTR, size_t);
+static PTR anon_mmap_commit(PTR, size_t);
 
 struct heap_implementation heap_impl_tab[] = {
 #ifdef MAP_NORESERVE
-  { NULL, noreserve_reserve, _gst_osmem_free, anon_mmap_commit, noreserve_decommit },
+    {NULL,
+     noreserve_reserve,
+     _gst_osmem_free,
+     anon_mmap_commit,
+     noreserve_decommit},
 #endif
-  { anon_mmap_check, anon_mmap_reserve, anon_mmap_release, anon_mmap_commit, _gst_osmem_free },
-  { NULL, NULL, NULL, NULL, NULL }
-};
+    {anon_mmap_check,
+     anon_mmap_reserve,
+     anon_mmap_release,
+     anon_mmap_commit,
+     _gst_osmem_free},
+    {NULL, NULL, NULL, NULL, NULL}};
 
-static heap_implementation *impl;
+static heap_implementation* impl;
 
-
-PTR
-_gst_osmem_reserve (PTR address, size_t size)
-{
-  if (!impl)
-    {
-      /* Find an implementation of heaps that is ok for this machine.
-         The check is done at run-time because it is cheap.  */
-      for (impl = heap_impl_tab; impl->reserve; impl++)
-        if (!impl->check || impl->check ())
-	  return impl->reserve (address, size);
+PTR _gst_osmem_reserve(PTR address, size_t size) {
+  if (!impl) {
+    /* Find an implementation of heaps that is ok for this machine.
+       The check is done at run-time because it is cheap.  */
+    for (impl = heap_impl_tab; impl->reserve; impl++)
+      if (!impl->check || impl->check()) return impl->reserve(address, size);
 
-      /* Not found, check again the next time just in case and return
-         ENOMEM.  */
-      impl = NULL;
-      errno = ENOMEM;
-      return (NULL);
-    }
-  else
-    return impl->reserve (address, size);
+    /* Not found, check again the next time just in case and return
+       ENOMEM.  */
+    impl = NULL;
+    errno = ENOMEM;
+    return (NULL);
+  } else
+    return impl->reserve(address, size);
 }
 
-void
-_gst_osmem_release (PTR base, size_t size)
-{
-  impl->release (base, size);
+void _gst_osmem_release(PTR base, size_t size) { impl->release(base, size); }
+
+PTR _gst_osmem_commit(PTR base, size_t size) {
+  return impl->commit(base, size);
 }
 
-PTR
-_gst_osmem_commit (PTR base, size_t size)
-{
-  return impl->commit (base, size);
-}
+void _gst_osmem_decommit(PTR base, size_t size) { impl->decommit(base, size); }
 
-void
-_gst_osmem_decommit (PTR base, size_t size)
-{
-  impl->decommit (base, size);
-}
-
-PTR
-_gst_osmem_alloc (size_t size)
-{
+PTR _gst_osmem_alloc(size_t size) {
   PTR addr;
-  addr = mmap (NULL, size,
-   	       PROT_READ | PROT_WRITE | PROT_EXEC,
-   	       MAP_ANON | MAP_PRIVATE, -1, 0);
+  addr = mmap(NULL,
+              size,
+              PROT_READ | PROT_WRITE | PROT_EXEC,
+              MAP_ANON | MAP_PRIVATE,
+              -1,
+              0);
 
   return addr == MAP_FAILED ? NULL : addr;
 }
 
-void
-_gst_osmem_free (PTR ptr, size_t size)
-{
-  munmap (ptr, size);
-}
+void _gst_osmem_free(PTR ptr, size_t size) { munmap(ptr, size); }
 
 #ifdef MAP_NORESERVE
 /* Implementation of the four basic primitives when MAP_NORESERVE
    is available.  */
 
-PTR
-noreserve_reserve (PTR address, size_t size)
-{
-  PTR result = mmap (address, size, PROT_NONE,
-   		     MAP_ANON | MAP_PRIVATE | MAP_NORESERVE, -1, 0);
+PTR noreserve_reserve(PTR address, size_t size) {
+  PTR result = mmap(address,
+                    size,
+                    PROT_NONE,
+                    MAP_ANON | MAP_PRIVATE | MAP_NORESERVE,
+                    -1,
+                    0);
 
   return result == MAP_FAILED ? NULL : result;
 }
 
-void
-noreserve_decommit (PTR base, size_t size)
-{
-  mmap (base, size, PROT_NONE,
-	MAP_ANON | MAP_PRIVATE | MAP_NORESERVE | MAP_FIXED, -1, 0);
+void noreserve_decommit(PTR base, size_t size) {
+  mmap(base,
+       size,
+       PROT_NONE,
+       MAP_ANON | MAP_PRIVATE | MAP_NORESERVE | MAP_FIXED,
+       -1,
+       0);
 }
 #endif
 
@@ -193,42 +182,35 @@ noreserve_decommit (PTR base, size_t size)
    is not available.  Not foolproof, but we try to keep the balance
    between simplicity and usefulness.  */
 
-static char *baseaddr;
+static char* baseaddr;
 
-PTR
-anon_mmap_reserve (PTR address, size_t size)
-{
+PTR anon_mmap_reserve(PTR address, size_t size) {
   PTR base;
 
   /* We must check for overflows in baseaddr!  Note that we ignore address.  */
-  if (((uintptr_t) baseaddr) + size < (uintptr_t) baseaddr)
-    {
-      errno = ENOMEM;
-      return NULL;
-    }
-  else
-    {
-      base = baseaddr;
-      baseaddr += size;
-      return base;
-    }
+  if (((uintptr_t)baseaddr) + size < (uintptr_t)baseaddr) {
+    errno = ENOMEM;
+    return NULL;
+  } else {
+    base = baseaddr;
+    baseaddr += size;
+    return base;
+  }
 }
 
-void
-anon_mmap_release (PTR base, size_t size)
-{
-  if ((char *) baseaddr == (char *) base + size)
-    baseaddr = base;
+void anon_mmap_release(PTR base, size_t size) {
+  if ((char*)baseaddr == (char*)base + size) baseaddr = base;
 }
 
-PTR
-anon_mmap_commit (PTR base, size_t size)
-{
-  PTR result = mmap (base, size,
-		     PROT_READ | PROT_WRITE,
-		     MAP_ANON | MAP_PRIVATE | MAP_FIXED, -1, 0);
+PTR anon_mmap_commit(PTR base, size_t size) {
+  PTR result = mmap(base,
+                    size,
+                    PROT_READ | PROT_WRITE,
+                    MAP_ANON | MAP_PRIVATE | MAP_FIXED,
+                    -1,
+                    0);
 
-  return UNCOMMON (result == MAP_FAILED) ? NULL : result;
+  return UNCOMMON(result == MAP_FAILED) ? NULL : result;
 }
 
 /* This is hairy and a hack.  We have to find a place for our heaps...  */
@@ -243,120 +225,131 @@ anon_mmap_commit (PTR base, size_t size)
    it is worth doing because debugging is way more painful if we
    have SIGSEGV's as part of the normal initialization sequence.  */
 
-static RETSIGTYPE not_mapped (int sig);
+static RETSIGTYPE not_mapped(int sig);
 static jmp_buf already_mapped;
 
 RETSIGTYPE
-not_mapped (sig)
-     int sig;
+not_mapped(sig) int sig;
 {
-  _gst_set_signal_handler (sig, not_mapped);
-  longjmp (already_mapped, 1);
+  _gst_set_signal_handler(sig, not_mapped);
+  longjmp(already_mapped, 1);
 }
 
-mst_Boolean
-anon_mmap_check (void)
-{
-  volatile char *mmapGuess, *higher, *lower;	/* reference addresses */
-  volatile char *first = NULL, *second;	/* probed addresses */
-  volatile const int *step;
+mst_Boolean anon_mmap_check(void) {
+  volatile char *mmapGuess, *higher, *lower; /* reference addresses */
+  volatile char *first = NULL, *second;      /* probed addresses */
+  volatile const int* step;
 
-  static const int steps[] = {
-    true, 256, 256, 0,		/* try 256 Mb after the higher address */
-    true, 128, 256, 0,		/* try 128 Mb after the higher address */
-    true, 64, 256, 0,		/* try 64 Mb after the higher address */
-    false, 256, 256, 512,	/* try 256 Mb after the lower address */
-    false, 128, 256, 384,	/* try 128 Mb after the lower address */
-    false, 64, 256, 320,	/* try 64 Mb after the lower address */
-    true, 32, 256, 0,		/* try 32 Mb after the higher address */
-    true, 32, 128, 0,		/* again, for a smaller heap */
-    false, 64, 128, 192,	/* this has a smaller heap too */
-    -1
-  };
+  static const int steps[] = {true,
+                              256,
+                              256,
+                              0, /* try 256 Mb after the higher address */
+                              true,
+                              128,
+                              256,
+                              0, /* try 128 Mb after the higher address */
+                              true,
+                              64,
+                              256,
+                              0, /* try 64 Mb after the higher address */
+                              false,
+                              256,
+                              256,
+                              512, /* try 256 Mb after the lower address */
+                              false,
+                              128,
+                              256,
+                              384, /* try 128 Mb after the lower address */
+                              false,
+                              64,
+                              256,
+                              320, /* try 64 Mb after the lower address */
+                              true,
+                              32,
+                              256,
+                              0, /* try 32 Mb after the higher address */
+                              true,
+                              32,
+                              128,
+                              0, /* again, for a smaller heap */
+                              false,
+                              64,
+                              128,
+                              192, /* this has a smaller heap too */
+                              -1};
 
   volatile int test, *testPtr = &test;
   volatile SigHandler oldSegvHandler;
   int pagesize = getpagesize();
 
-  if (baseaddr)
-    return (true);
+  if (baseaddr) return (true);
 
   /* Placate GNU C's warnings about clobbered variables */
-  testPtr = (volatile int *) &higher;
-  testPtr = (volatile int *) &lower;
-  testPtr = (volatile int *) &first;
-  testPtr = (volatile int *) &step;
-  testPtr = (volatile int *) &test;
+  testPtr = (volatile int*)&higher;
+  testPtr = (volatile int*)&lower;
+  testPtr = (volatile int*)&first;
+  testPtr = (volatile int*)&step;
+  testPtr = (volatile int*)&test;
 
   /* Install custom signal handlers to detect failed memory accesses */
-  oldSegvHandler = _gst_set_signal_handler (SIGSEGV, not_mapped);
+  oldSegvHandler = _gst_set_signal_handler(SIGSEGV, not_mapped);
 
   /* Get two reference addresses which we will base ourselves on */
-  mmapGuess = higher = _gst_osmem_alloc (pagesize);
-  lower = sbrk (0);
+  mmapGuess = higher = _gst_osmem_alloc(pagesize);
+  lower = sbrk(0);
 
-  if (higher < lower)
-    {
-      higher = lower;
-      lower = mmapGuess;
-    }
+  if (higher < lower) {
+    higher = lower;
+    lower = mmapGuess;
+  }
 
   /* Now try each of the possibilities...  */
-  for (step = steps; *step > -1; step += 4)
-    {
-      if (higher > lower + (step[3] << 20))
-	{
-	  first = ((step[0] ? higher : lower) + (step[1] << 20));
-	  second = (first + (step[2] << 20));
-	  assert ( ((intptr_t)first & (pagesize-1)) == 0);
-	  assert ( ((intptr_t)second & (pagesize-1)) == 0);
+  for (step = steps; *step > -1; step += 4) {
+    if (higher > lower + (step[3] << 20)) {
+      first = ((step[0] ? higher : lower) + (step[1] << 20));
+      second = (first + (step[2] << 20));
+      assert(((intptr_t)first & (pagesize - 1)) == 0);
+      assert(((intptr_t)second & (pagesize - 1)) == 0);
 
-	  /* Try reading the two locations */
-	  if (setjmp (already_mapped) == 0)
-	    {
-	      errno = 0;
-	      access ((char *) first, F_OK);
-	      if (errno != EFAULT)
-		{
-		  *testPtr = *first;
-	          continue;
-		}
-	    }
-	  if (setjmp (already_mapped) == 0)
-	    {
-	      errno = 0;
-	      access ((char *) second, F_OK);
-	      if (errno != EFAULT)
-		{
-		  *testPtr = *second;
-	          continue;
-		}
-	    }
+      /* Try reading the two locations */
+      if (setjmp(already_mapped) == 0) {
+        errno = 0;
+        access((char*)first, F_OK);
+        if (errno != EFAULT) {
+          *testPtr = *first;
+          continue;
+        }
+      }
+      if (setjmp(already_mapped) == 0) {
+        errno = 0;
+        access((char*)second, F_OK);
+        if (errno != EFAULT) {
+          *testPtr = *second;
+          continue;
+        }
+      }
 
-	  /* Try mmap-ing them */
-	  if (!anon_mmap_commit ((char *) first, pagesize))
-	    continue;
+      /* Try mmap-ing them */
+      if (!anon_mmap_commit((char*)first, pagesize)) continue;
 
-	  _gst_osmem_free ((char *) first, pagesize);
-	  if (!anon_mmap_commit ((char *) second, pagesize))
-	    continue;
+      _gst_osmem_free((char*)first, pagesize);
+      if (!anon_mmap_commit((char*)second, pagesize)) continue;
 
-	  /* Were not readable and could be mmap-ed.  We're done.  */
-	  _gst_osmem_free ((char *) second, pagesize);
-	  break;
-	}
+      /* Were not readable and could be mmap-ed.  We're done.  */
+      _gst_osmem_free((char*)second, pagesize);
+      break;
     }
+  }
 
   /* Restore things...  */
-  _gst_set_signal_handler (SIGSEGV, oldSegvHandler);
+  _gst_set_signal_handler(SIGSEGV, oldSegvHandler);
 
-  munmap ((char *) mmapGuess, pagesize);
+  munmap((char*)mmapGuess, pagesize);
 
   if (first == NULL || *step == -1)
     return (false);
-  else
-    {
-      baseaddr = (PTR) first;
-      return (true);
-    }
+  else {
+    baseaddr = (PTR)first;
+    return (true);
+  }
 }

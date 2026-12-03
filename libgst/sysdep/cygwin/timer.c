@@ -55,91 +55,78 @@
  *
  ***********************************************************************/
 
-
 #include "gstpriv.h"
 
 #ifdef WIN32
-# define WIN32_LEAN_AND_MEAN /* avoid including junk */
-# include <windows.h>
+#define WIN32_LEAN_AND_MEAN /* avoid including junk */
+#include <windows.h>
 #endif
 
-struct
-{
+struct {
   HANDLE hNewWaitEvent;
   long sleepTime;
-}
-alarms;
+} alarms;
 
 /* thread for precise alarm callbacks */
-void CALLBACK
-alarm_thread (unused)
-     LPVOID unused;
+void CALLBACK alarm_thread(unused)
+LPVOID unused;
 {
-  WaitForSingleObject (alarms.hNewWaitEvent, INFINITE);
-  for (;;)
-    {
-      int sleepTime;
+  WaitForSingleObject(alarms.hNewWaitEvent, INFINITE);
+  for (;;) {
+    int sleepTime;
 
-      sleepTime = alarms.sleepTime;
-      if (sleepTime > 0)
-	{
-	  if (WaitForSingleObject (alarms.hNewWaitEvent, sleepTime) !=
-	      WAIT_TIMEOUT)
-	    {
-	      /* The old wait was canceled by a new one */
-	      continue;
-	    }
-	}
-      raise (SIGALRM);
-      WaitForSingleObject (alarms.hNewWaitEvent, INFINITE);
+    sleepTime = alarms.sleepTime;
+    if (sleepTime > 0) {
+      if (WaitForSingleObject(alarms.hNewWaitEvent, sleepTime) !=
+          WAIT_TIMEOUT) {
+        /* The old wait was canceled by a new one */
+        continue;
+      }
     }
+    raise(SIGALRM);
+    WaitForSingleObject(alarms.hNewWaitEvent, INFINITE);
+  }
 }
 
-void
-_gst_init_sysdep_timer (void)
-{
+void _gst_init_sysdep_timer(void) {
   HANDLE hthread;
   DWORD tid;
 
   /* Starts as non-signaled, so alarm_thread will wait */
-  alarms.hNewWaitEvent = CreateEvent (NULL, FALSE, FALSE, NULL);
+  alarms.hNewWaitEvent = CreateEvent(NULL, FALSE, FALSE, NULL);
 
   /* Start alarm_thread with a 1024 bytes stack */
-  hthread = CreateThread (NULL,
-			  1024,
-			  (LPTHREAD_START_ROUTINE) alarm_thread,
-			  NULL, 0, &tid);
-  
+  hthread = CreateThread(NULL,
+                         1024,
+                         (LPTHREAD_START_ROUTINE)alarm_thread,
+                         NULL,
+                         0,
+                         &tid);
+
   /* This does not terminate the thread - it only releases our handle */
-  CloseHandle (hthread);
+  CloseHandle(hthread);
 }
 
-void
-_gst_sigvtalrm_every (int deltaMilli,
-		      SigHandler func)
-{
+void _gst_sigvtalrm_every(int deltaMilli, SigHandler func) {
 #if defined ITIMER_VIRTUAL
   struct itimerval value;
-  _gst_set_signal_handler (SIGVTALRM, func);
+  _gst_set_signal_handler(SIGVTALRM, func);
 
   value.it_value.tv_sec = value.it_value.tv_usec = 0;
   value.it_interval.tv_sec = deltaMilli / 1000;
   value.it_interval.tv_usec = (deltaMilli % 1000) * 1000;
-  setitimer (ITIMER_VIRTUAL, &value, (struct itimerval *) 0);
+  setitimer(ITIMER_VIRTUAL, &value, (struct itimerval*)0);
 #endif
 }
 
-void
-_gst_sigalrm_at (int64_t nsTime)
-{
+void _gst_sigalrm_at(int64_t nsTime) {
   int64_t deltaMilli = (nsTime - _gst_get_ns_time()) / 1000000;
 
-  if (deltaMilli <= 0)
-    {
-      raise (kind);
-      return;
-    }
+  if (deltaMilli <= 0) {
+    raise(kind);
+    return;
+  }
 
   alarms.sleepTime = deltaMilli;
-  SetEvent (alarms.hNewWaitEvent);
+  SetEvent(alarms.hNewWaitEvent);
 }

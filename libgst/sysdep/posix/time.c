@@ -55,50 +55,42 @@
  *
  ***********************************************************************/
 
-
 #include "gstpriv.h"
 
 #ifdef HAVE_SYS_TIMES_H
-# include <sys/times.h>
+#include <sys/times.h>
 #endif
 
 #ifdef HAVE_SYS_TIMEB_H
 #include <sys/timeb.h>
 #endif
 
-uint64_t
-_gst_get_ns_time (void)
-{
+uint64_t _gst_get_ns_time(void) {
 #if defined HAVE_CLOCK_GETTIME && defined _POSIX_MONOTONIC_CLOCK
   struct timespec tp;
-  clock_gettime (CLOCK_MONOTONIC, &tp);
-  return (tp.tv_sec * (uint64_t) 1000000000 + tp.tv_nsec);
+  clock_gettime(CLOCK_MONOTONIC, &tp);
+  return (tp.tv_sec * (uint64_t)1000000000 + tp.tv_nsec);
 
 #else
   struct timeval t;
-  gettimeofday (&t, NULL);
-  return (t.tv_sec * (uint64_t) 1000000000 + t.tv_usec * 1000);
+  gettimeofday(&t, NULL);
+  return (t.tv_sec * (uint64_t)1000000000 + t.tv_usec * 1000);
 #endif
 }
 
-char *
-_gst_current_time_zone_name (void)
-{
-  const char *zone;
-  zone = getenv ("TZ");
-  if (!zone)
-    zone = "XXX";
+char* _gst_current_time_zone_name(void) {
+  const char* zone;
+  zone = getenv("TZ");
+  if (!zone) zone = "XXX";
 
-  return xstrdup (zone);
+  return xstrdup(zone);
 }
 
-void
-_gst_usleep (int us)
-{
+void _gst_usleep(int us) {
 #if defined HAVE_NANOSLEEP
-  struct timespec ts = { us / 1000000, (us % 1000000) * 1000 };
-  nanosleep (&ts, NULL);
+  struct timespec ts = {us / 1000000, (us % 1000000) * 1000};
+  nanosleep(&ts, NULL);
 #elif defined HAVE_USLEEP
-  usleep (us);
+  usleep(us);
 #endif
 }

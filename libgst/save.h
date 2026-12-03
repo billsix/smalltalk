@@ -15,9 +15,9 @@
  *
  * GNU Smalltalk is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the Free
- * Software Foundation; either version 2, or (at your option) any later 
+ * Software Foundation; either version 2, or (at your option) any later
  * version.
- * 
+ *
  * Linking GNU Smalltalk statically or dynamically with other modules is
  * making a combined work based on GNU Smalltalk.  Thus, the terms and
  * conditions of the GNU General Public License cover the whole
@@ -41,28 +41,25 @@
  * modified version which carries forward this exception.
  *
  * GNU Smalltalk is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
  * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
  * more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License along with
  * GNU Smalltalk; see the file COPYING.  If not, write to the Free Software
- * Foundation, 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.  
+ * Foundation, 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  *
  ***********************************************************************/
-
 
 #ifndef GST_SAVE_H
 #define GST_SAVE_H
 
 /* Try to open FILENAME for output and writing a snapshot to it, and
    return whether the operation succeeded.  */
-extern mst_Boolean _gst_save_to_file (const char *fileName)
-  ATTRIBUTE_HIDDEN;
+extern mst_Boolean _gst_save_to_file(const char* fileName) ATTRIBUTE_HIDDEN;
 
 /* Try to open FILENAME for input and loading a snapshot from it, and
    return whether the operation succeeded.  */
-extern mst_Boolean _gst_load_from_file (const char *fileName)
-  ATTRIBUTE_HIDDEN;
+extern mst_Boolean _gst_load_from_file(const char* fileName) ATTRIBUTE_HIDDEN;
 
 #endif /* GST_SAVE_H */

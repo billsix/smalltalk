@@ -15,9 +15,9 @@
  *
  * GNU Smalltalk is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the Free
- * Software Foundation; either version 2, or (at your option) any later 
+ * Software Foundation; either version 2, or (at your option) any later
  * version.
- * 
+ *
  * Linking GNU Smalltalk statically or dynamically with other modules is
  * making a combined work based on GNU Smalltalk.  Thus, the terms and
  * conditions of the GNU General Public License cover the whole
@@ -41,13 +41,13 @@
  * modified version which carries forward this exception.
  *
  * GNU Smalltalk is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
  * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
  * more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License along with
  * GNU Smalltalk; see the file COPYING.  If not, write to the Free Software
- * Foundation, 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.  
+ * Foundation, 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  *
  ***********************************************************************/
 
@@ -124,18 +124,18 @@
    that class of mistake up front.)  Guarded to C23, where `static_assert` is a
    keyword; pre-C23 compilers skip them (and always use the int-width enum).  */
 #if defined __STDC_VERSION__ && __STDC_VERSION__ >= 202311L
-static_assert (sizeof (OOP) == sizeof (void *),
-	       "an OOP is an indirect pointer; it must be pointer-sized");
-static_assert (sizeof (long) == sizeof (void *),
-	       "tagged-integer arithmetic and oop_s.flags assume long is "
-	       "pointer-width (the 'FIXME, use uintptr_t' in gst.h)");
-static_assert (sizeof (gst_object_header) == 2 * sizeof (OOP),
-	       "the object header is exactly two words (objSize, objClass) "
-	       "with no padding; OBJ_HEADER_SIZE_WORDS depends on it");
+static_assert(sizeof(OOP) == sizeof(void*),
+              "an OOP is an indirect pointer; it must be pointer-sized");
+static_assert(sizeof(long) == sizeof(void*),
+              "tagged-integer arithmetic and oop_s.flags assume long is "
+              "pointer-width (the 'FIXME, use uintptr_t' in gst.h)");
+static_assert(sizeof(gst_object_header) == 2 * sizeof(OOP),
+              "the object header is exactly two words (objSize, objClass) "
+              "with no padding; OBJ_HEADER_SIZE_WORDS depends on it");
 #ifndef __cplusplus
-static_assert (sizeof (mst_Boolean) == sizeof (int),
-	       "the VM stores/passes mst_Boolean assuming int width; a 1-byte "
-	       "bool corrupts object state under reflection");
+static_assert(sizeof(mst_Boolean) == sizeof(int),
+              "the VM stores/passes mst_Boolean assuming int width; a 1-byte "
+              "bool corrupts object state under reflection");
 #endif
 #endif
 
@@ -143,17 +143,17 @@ static_assert (sizeof (mst_Boolean) == sizeof (int),
    work for GCC1, since the _MINOR macros were not defined then, but
    we don't have anything interesting to test for that. :-) */
 #if defined __GNUC__ && defined __GNUC_MINOR__
-# define GNUC_PREREQ(maj, min) \
-	((__GNUC__ << 16) + __GNUC_MINOR__ >= ((maj) << 16) + (min))
+#define GNUC_PREREQ(maj, min) \
+  ((__GNUC__ << 16) + __GNUC_MINOR__ >= ((maj) << 16) + (min))
 #else
-# define GNUC_PREREQ(maj, min) 0
+#define GNUC_PREREQ(maj, min) 0
 #endif
 
 /* For internal functions, we can use the ELF hidden attribute to
    improve code generation.  Unluckily, this is only in GCC 3.2 and
    later */
 #ifdef HAVE_VISIBILITY_HIDDEN
-#define ATTRIBUTE_HIDDEN __attribute__ ((visibility ("hidden")))
+#define ATTRIBUTE_HIDDEN __attribute__((visibility("hidden")))
 #else
 #define ATTRIBUTE_HIDDEN
 #endif
@@ -166,12 +166,12 @@ static_assert (sizeof (mst_Boolean) == sizeof (int),
    GCC 2.96 also introduced branch prediction hints for basic block
    reordering.  We use a shorter syntax than the wordy one that GCC
    wants.  */
-#if GNUC_PREREQ (2, 96)
-#define UNCOMMON(x) (__builtin_expect ((x) != 0, 0))
-#define COMMON(x)   (__builtin_expect ((x) != 0, 1))
+#if GNUC_PREREQ(2, 96)
+#define UNCOMMON(x) (__builtin_expect((x) != 0, 0))
+#define COMMON(x) (__builtin_expect((x) != 0, 1))
 #else
 #define UNCOMMON(x) (x)
-#define COMMON(x)   (x)
+#define COMMON(x) (x)
 #endif
 
 /* Prefetching macros.  The NTA version is for a read that has no
@@ -199,38 +199,41 @@ static_assert (sizeof (mst_Boolean) == sizeof (int),
 #define PREF_NTA 12
 
 /* the prefetch is a loss on a ARM9 (TI Davinci), hack it out */
-#if !defined(DISABLE_PREFETCH) && GNUC_PREREQ (3, 1)
-#define DO_PREFETCH(x, distance, k) \
-  __builtin_prefetch (((char *) (x)) \
-		      + (((k) & PREF_BACKWARDS ? -(distance) : (distance)) \
-			 << L1_CACHE_SHIFT), \
-		      (k) & PREF_WRITE, \
-		      3 - (k) / (PREF_NTA / 3))
+#if !defined(DISABLE_PREFETCH) && GNUC_PREREQ(3, 1)
+#define DO_PREFETCH(x, distance, k)                                     \
+  __builtin_prefetch(                                                   \
+      ((char*)(x)) + (((k) & PREF_BACKWARDS ? -(distance) : (distance)) \
+                      << L1_CACHE_SHIFT),                               \
+      (k) & PREF_WRITE,                                                 \
+      3 - (k) / (PREF_NTA / 3))
 #else
 #define DO_PREFETCH(x, distance, kind) ((void)(x))
 #endif
 
-#define PREFETCH_START(x, k) do { \
-  const char *__addr = (const char *) (x); \
-  DO_PREFETCH (__addr, 0, (k)); \
-  if (L1_CACHE_SHIFT >= 7) break; \
-  DO_PREFETCH (__addr, 1, (k)); \
-  if (L1_CACHE_SHIFT == 6) break; \
-  DO_PREFETCH (__addr, 2, (k)); \
-  DO_PREFETCH (__addr, 3, (k)); \
-} while (0)
+#define PREFETCH_START(x, k)               \
+  do {                                     \
+    const char* __addr = (const char*)(x); \
+    DO_PREFETCH(__addr, 0, (k));           \
+    if (L1_CACHE_SHIFT >= 7) break;        \
+    DO_PREFETCH(__addr, 1, (k));           \
+    if (L1_CACHE_SHIFT == 6) break;        \
+    DO_PREFETCH(__addr, 2, (k));           \
+    DO_PREFETCH(__addr, 3, (k));           \
+  } while (0)
 
 #define PREFETCH_LOOP(x, k) \
-  DO_PREFETCH ((x), (L1_CACHE_SHIFT >= 7 ? 1 : 128 >> L1_CACHE_SHIFT), (k));
+  DO_PREFETCH((x), (L1_CACHE_SHIFT >= 7 ? 1 : 128 >> L1_CACHE_SHIFT), (k));
 
-#define PREFETCH_ADDR(x, k) \
-  DO_PREFETCH ((x), 0, (k));
+#define PREFETCH_ADDR(x, k) DO_PREFETCH((x), 0, (k));
 
 /* Synchronization primitives.  */
-#define __sync_swap(ptr, val) \
-  ({ __typeof__ (*(ptr)) _x; \
-   do _x = *(ptr); while (!__sync_bool_compare_and_swap ((ptr), (_x), (val))); \
-   _x; })
+#define __sync_swap(ptr, val)                                  \
+  ({                                                           \
+    __typeof__(*(ptr)) _x;                                     \
+    do _x = *(ptr);                                            \
+    while (!__sync_bool_compare_and_swap((ptr), (_x), (val))); \
+    _x;                                                        \
+  })
 
 /* Kill a warning when using GNU C.  Note that this allows using
    break or continue inside a macro, unlike do...while(0) */
@@ -238,10 +241,9 @@ static_assert (sizeof (mst_Boolean) == sizeof (int),
 #define BEGIN_MACRO ((void) (
 #define END_MACRO ))
 #else
-#define BEGIN_MACRO if (1) 
-#define END_MACRO else (void)0
+#define BEGIN_MACRO if (1)
+#define END_MACRO else(void) 0
 #endif
-
 
 /* OPTIMIZE disables many checks, including consistency checks at GC
    time and bounds checking on instance variable accesses (not on #at:
@@ -258,11 +260,12 @@ typedef unsigned char gst_uchar;
 #ifdef NO_INLINES
 #define inline
 #else
-#  if defined (__GNUC__)
-#    undef inline
-#    define inline __inline__	/* let's not lose when --ansi is
-				   specified */
-#  endif
+#if defined(__GNUC__)
+#undef inline
+#define inline                                \
+  __inline__ /* let's not lose when --ansi is \
+                specified */
+#endif
 #endif
 
 /* If they have no const, they're likely to have no volatile, either.  */
@@ -271,10 +274,9 @@ typedef unsigned char gst_uchar;
 #endif
 
 #ifndef HAVE_STRDUP
-extern char *strdup ();
+extern char* strdup();
 /* else it is in string.h */
 #endif
-
 
 /* Run-time flags are allocated from the top, while those
    that live across image saves/restores are allocated
@@ -354,9 +356,9 @@ enum {
 
   /* Set to the number of bytes unused in an object with byte-sized
      instance variables.  Note that this field and the following one
-     should be initialized only by INIT_UNALIGNED_OBJECT (not really 
+     should be initialized only by INIT_UNALIGNED_OBJECT (not really
      aesthetic but...) */
-  EMPTY_BYTES = (sizeof (PTR) - 1),
+  EMPTY_BYTES = (sizeof(PTR) - 1),
 
   /* A bit more than what is identified by EMPTY_BYTES.  Selects some
      bits that are never zero if and only if this OOP identifies an
@@ -365,202 +367,174 @@ enum {
 };
 
 /* Answer whether a method, OOP, has already been verified. */
-#define IS_OOP_VERIFIED(oop) \
-  (((oop)->flags & F_VERIFIED) != 0)
+#define IS_OOP_VERIFIED(oop) (((oop)->flags & F_VERIFIED) != 0)
 
 /* Answer whether an object, OOP, is weak.  */
-#define IS_OOP_WEAK(oop) \
-  (((oop)->flags & F_WEAK) != 0)
+#define IS_OOP_WEAK(oop) (((oop)->flags & F_WEAK) != 0)
 
 /* Answer whether an object, OOP, is readonly.  */
-#define IS_OOP_READONLY(oop) \
-  (IS_INT ((oop)) || ((oop)->flags & F_READONLY))
+#define IS_OOP_READONLY(oop) (IS_INT((oop)) || ((oop)->flags & F_READONLY))
 
 /* Set whether an object, OOP, is readonly or readwrite.  */
 #define MAKE_OOP_READONLY(oop, ro) \
-  (((oop)->flags &= ~F_READONLY), \
-   ((oop)->flags |= (ro) ? F_READONLY : 0))
+  (((oop)->flags &= ~F_READONLY), ((oop)->flags |= (ro) ? F_READONLY : 0))
 
 /* Set whether an object, OOP, has ephemeron semantics.  */
-#define MAKE_OOP_EPHEMERON(oop) \
-  (oop)->flags |= F_EPHEMERON;
-
+#define MAKE_OOP_EPHEMERON(oop) (oop)->flags |= F_EPHEMERON;
 
 /* the current execution stack pointer */
 #ifndef ENABLE_JIT_TRANSLATION
-# define sp		_gst_sp
+#define sp _gst_sp
 #endif
 
 /* The VM's stack pointer */
-extern OOP *sp 
-  ATTRIBUTE_HIDDEN;
+extern OOP* sp ATTRIBUTE_HIDDEN;
 
 /* Some useful constants */
-extern OOP _gst_nil_oop 
-  ATTRIBUTE_HIDDEN, _gst_true_oop 
-  ATTRIBUTE_HIDDEN, _gst_false_oop 
-  ATTRIBUTE_HIDDEN;
+extern OOP _gst_nil_oop ATTRIBUTE_HIDDEN, _gst_true_oop ATTRIBUTE_HIDDEN,
+    _gst_false_oop ATTRIBUTE_HIDDEN;
 
 /* Some stack operations */
-#define UNCHECKED_PUSH_OOP(oop) \
-  (*++sp = (oop))
+#define UNCHECKED_PUSH_OOP(oop) (*++sp = (oop))
 
-#define UNCHECKED_SET_TOP(oop) \
-  (*sp = (oop))
+#define UNCHECKED_SET_TOP(oop) (*sp = (oop))
 
 #ifndef OPTIMIZE
-#define PUSH_OOP(oop) \
-  do { \
-    OOP __pushOOP = (oop); \
-    if (IS_OOP (__pushOOP) && !IS_OOP_VALID (__pushOOP)) \
-      abort (); \
-    UNCHECKED_PUSH_OOP (__pushOOP); \
+#define PUSH_OOP(oop)                                           \
+  do {                                                          \
+    OOP __pushOOP = (oop);                                      \
+    if (IS_OOP(__pushOOP) && !IS_OOP_VALID(__pushOOP)) abort(); \
+    UNCHECKED_PUSH_OOP(__pushOOP);                              \
   } while (0)
 #else
-#define PUSH_OOP(oop) \
-  do { \
-    OOP __pushOOP = (oop); \
-    UNCHECKED_PUSH_OOP (__pushOOP); \
+#define PUSH_OOP(oop)              \
+  do {                             \
+    OOP __pushOOP = (oop);         \
+    UNCHECKED_PUSH_OOP(__pushOOP); \
   } while (0)
 #endif
 
-#define POP_OOP() \
-  (*sp--)
+#define POP_OOP() (*sp--)
 
-#define POP_N_OOPS(n) \
-  (sp -= (n))
+#define POP_N_OOPS(n) (sp -= (n))
 
-#define UNPOP(n) \
-  (sp += (n))
+#define UNPOP(n) (sp += (n))
 
-#define STACKTOP() \
-  (*sp)
+#define STACKTOP() (*sp)
 
 #ifndef OPTIMIZE
-#define SET_STACKTOP(oop) \
-  do { \
-    OOP __pushOOP = (oop); \
-    if (IS_OOP (__pushOOP) && !IS_OOP_VALID (__pushOOP)) \
-      abort (); \
-    UNCHECKED_SET_TOP(__pushOOP); \
+#define SET_STACKTOP(oop)                                       \
+  do {                                                          \
+    OOP __pushOOP = (oop);                                      \
+    if (IS_OOP(__pushOOP) && !IS_OOP_VALID(__pushOOP)) abort(); \
+    UNCHECKED_SET_TOP(__pushOOP);                               \
   } while (0)
 #else
-#define SET_STACKTOP(oop) \
-  do { \
-    OOP __pushOOP = (oop); \
+#define SET_STACKTOP(oop)         \
+  do {                            \
+    OOP __pushOOP = (oop);        \
     UNCHECKED_SET_TOP(__pushOOP); \
   } while (0)
 #endif
 
-#define SET_STACKTOP_INT(i) \
-  UNCHECKED_SET_TOP(FROM_INT(i))
+#define SET_STACKTOP_INT(i) UNCHECKED_SET_TOP(FROM_INT(i))
 
 #define SET_STACKTOP_BOOLEAN(exp) \
   UNCHECKED_SET_TOP((exp) ? _gst_true_oop : _gst_false_oop)
 
-#define STACK_AT(i) \
-  (sp[-(i)])
+#define STACK_AT(i) (sp[-(i)])
 
-#define PUSH_INT(i) \
-  UNCHECKED_PUSH_OOP(FROM_INT(i))
+#define PUSH_INT(i) UNCHECKED_PUSH_OOP(FROM_INT(i))
 
-#define POP_INT() \
-  TO_INT(POP_OOP())
+#define POP_INT() TO_INT(POP_OOP())
 
-#define PUSH_BOOLEAN(exp) \
-  PUSH_OOP((exp) ? _gst_true_oop : _gst_false_oop)
-
+#define PUSH_BOOLEAN(exp) PUSH_OOP((exp) ? _gst_true_oop : _gst_false_oop)
 
 /* Answer whether CLASS is the class that the object pointed to by OOP
    belongs to.  OOP can also be a SmallInteger.  */
-#define IS_CLASS(oop, class) \
-  (OOP_INT_CLASS(oop) == class)
+#define IS_CLASS(oop, class) (OOP_INT_CLASS(oop) == class)
 
 /* Answer the CLASS that the object pointed to by OOP belongs to.  OOP
    can also be a SmallInteger. */
 #define OOP_INT_CLASS(oop) \
   (IS_INT(oop) ? _gst_small_integer_class : OOP_CLASS(oop))
 
-
 /* Answer whether OOP is nil.  */
-#define IS_NIL(oop) \
-  ((OOP)(oop) == _gst_nil_oop)
-
+#define IS_NIL(oop) ((OOP)(oop) == _gst_nil_oop)
 
 /* This macro should only be used right after an alloc_oop, when the
    emptyBytes field is guaranteed to be zero.
 
-   Note that F_BYTE is a bit more than EMPTY_BYTES, so that if value 
+   Note that F_BYTE is a bit more than EMPTY_BYTES, so that if value
    is a multiple of sizeof (PTR) the flags identified by F_BYTE are
    not zero.  */
 #define INIT_UNALIGNED_OBJECT(oop, value) \
-    ((oop)->flags |= sizeof (PTR) | (value))
-
+  ((oop)->flags |= sizeof(PTR) | (value))
 
 /* Generally useful conversion functions */
-#define SIZE_TO_BYTES(size) \
-  ((size) * sizeof (PTR))
+#define SIZE_TO_BYTES(size) ((size) * sizeof(PTR))
 
-#define BYTES_TO_SIZE(bytes) \
-  ((bytes) / sizeof (PTR))
+#define BYTES_TO_SIZE(bytes) ((bytes) / sizeof(PTR))
 
 #ifdef __GNUC__
-#define no_opt(x)	({ __typeof__ ((x)) _result; \
-			 asm ("" : "=r" (_result) : "0" ((x))); _result; })
-#define barrier()       asm ("")
+#define no_opt(x)                       \
+  ({                                    \
+    __typeof__((x)) _result;            \
+    asm("" : "=r"(_result) : "0"((x))); \
+    _result;                            \
+  })
+#define barrier() asm("")
 #else
-#define no_opt(x)	(x)
+#define no_opt(x) (x)
 #define barrier()
 #endif
 
 /* integer conversions and some information on SmallIntegers.  */
 
-#define TO_INT(oop) \
-  ((intptr_t)(oop) >> 1)
+#define TO_INT(oop) ((intptr_t)(oop) >> 1)
 
-#define FROM_INT(i) \
-  (OOP)( ((intptr_t)(i) << 1) + 1)
+#define FROM_INT(i) (OOP)(((intptr_t)(i) << 1) + 1)
 
-#define ST_INT_SIZE        ((sizeof (PTR) * 8) - 2)
-#define MAX_ST_INT         ((1L << ST_INT_SIZE) - 1)
-#define MIN_ST_INT         ( ~MAX_ST_INT)
-#define INT_OVERFLOW(i)    (((i) ^ ((i) << 1)) < 0)
-#define OVERFLOWING_INT    (MAX_ST_INT + 1)
+#define ST_INT_SIZE ((sizeof(PTR) * 8) - 2)
+#define MAX_ST_INT ((1L << ST_INT_SIZE) - 1)
+#define MIN_ST_INT (~MAX_ST_INT)
+#define INT_OVERFLOW(i) (((i) ^ ((i) << 1)) < 0)
+#define OVERFLOWING_INT (MAX_ST_INT + 1)
 
-#define INCR_INT(i)         ((OOP) (((intptr_t)i) + 2))	/* 1 << 1 */
-#define DECR_INT(i)         ((OOP) (((intptr_t)i) - 2))	/* 1 << 1 */
+#define INCR_INT(i) ((OOP)(((intptr_t)i) + 2)) /* 1 << 1 */
+#define DECR_INT(i) ((OOP)(((intptr_t)i) - 2)) /* 1 << 1 */
 
 /* Endian conversions, using networking functions if they do
    the correct job (that is, on 32-bit little-endian systems)
    because they are likely to be optimized.  */
 
 #if SIZEOF_OOP == 4
-# if !defined(WORDS_BIGENDIAN) && defined (HAVE_SOCKETS)
-#  define BYTE_INVERT(x) htonl((x))
-# elif defined _OS_OSBYTEORDERPPC_H
-#  define BYTE_INVERT(x) OSReadSwapInt32(&(x), 0)
-# else
-#  define BYTE_INVERT(x) \
-        ((uintptr_t)((((uintptr_t)(x) & 0x000000ffU) << 24) | \
-                     (((uintptr_t)(x) & 0x0000ff00U) <<  8) | \
-                     (((uintptr_t)(x) & 0x00ff0000U) >>  8) | \
-                     (((uintptr_t)(x) & 0xff000000U) >> 24)))
-# endif
+#if !defined(WORDS_BIGENDIAN) && defined(HAVE_SOCKETS)
+#define BYTE_INVERT(x) htonl((x))
+#elif defined _OS_OSBYTEORDERPPC_H
+#define BYTE_INVERT(x) OSReadSwapInt32(&(x), 0)
+#else
+#define BYTE_INVERT(x)                                  \
+  ((uintptr_t)((((uintptr_t)(x) & 0x000000ffU) << 24) | \
+               (((uintptr_t)(x) & 0x0000ff00U) << 8) |  \
+               (((uintptr_t)(x) & 0x00ff0000U) >> 8) |  \
+               (((uintptr_t)(x) & 0xff000000U) >> 24)))
+#endif
 
 #else /* SIZEOF_OOP == 8 */
-# if defined _OS_OSBYTEORDERPPC_H
-#  define BYTE_INVERT(x) OSReadSwapInt64(&(x), 0)
-# else
-#  define BYTE_INVERT(x) \
-        ((uintptr_t)((((uintptr_t)(x) & 0x00000000000000ffU) << 56) | \
-                     (((uintptr_t)(x) & 0x000000000000ff00U) << 40) | \
-                     (((uintptr_t)(x) & 0x0000000000ff0000U) << 24) | \
-                     (((uintptr_t)(x) & 0x00000000ff000000U) <<  8) | \
-                     (((uintptr_t)(x) & 0x000000ff00000000U) >>  8) | \
-                     (((uintptr_t)(x) & 0x0000ff0000000000U) >> 24) | \
-                     (((uintptr_t)(x) & 0x00ff000000000000U) >> 40) | \
-                     (((uintptr_t)(x) & 0xff00000000000000U) >> 56)))
-# endif
+#if defined _OS_OSBYTEORDERPPC_H
+#define BYTE_INVERT(x) OSReadSwapInt64(&(x), 0)
+#else
+#define BYTE_INVERT(x)                                          \
+  ((uintptr_t)((((uintptr_t)(x) & 0x00000000000000ffU) << 56) | \
+               (((uintptr_t)(x) & 0x000000000000ff00U) << 40) | \
+               (((uintptr_t)(x) & 0x0000000000ff0000U) << 24) | \
+               (((uintptr_t)(x) & 0x00000000ff000000U) << 8) |  \
+               (((uintptr_t)(x) & 0x000000ff00000000U) >> 8) |  \
+               (((uintptr_t)(x) & 0x0000ff0000000000U) >> 24) | \
+               (((uintptr_t)(x) & 0x00ff000000000000U) >> 40) | \
+               (((uintptr_t)(x) & 0xff00000000000000U) >> 56)))
+#endif
 #endif /* SIZEOF_OOP == 8 */
 
 /* The standard min/max macros...  */
@@ -569,10 +543,10 @@ extern OOP _gst_nil_oop
 #define ABS(x) (x >= 0 ? x : -x)
 #endif
 #ifndef MAX
-#define MAX(x, y) 		( ((x) > (y)) ? (x) : (y) )
+#define MAX(x, y) (((x) > (y)) ? (x) : (y))
 #endif
 #ifndef MIN
-#define MIN(x, y) 		( ((x) > (y)) ? (y) : (x) )
+#define MIN(x, y) (((x) > (y)) ? (y) : (x))
 #endif
 
 #include "ansidecl.h"
@@ -613,16 +587,20 @@ extern OOP _gst_nil_oop
 #include "gstprintf.h"
 
 #undef obstack_init
-#define obstack_init(h)                                         \
-  _obstack_begin ((h), 0, ALIGNOF_LONG_DOUBLE,                \
-                  (void *(*) (long)) obstack_chunk_alloc,       \
-                  (void (*) (void *)) obstack_chunk_free)
+#define obstack_init(h)                                \
+  _obstack_begin((h),                                  \
+                 0,                                    \
+                 ALIGNOF_LONG_DOUBLE,                  \
+                 (void* (*)(long))obstack_chunk_alloc, \
+                 (void (*)(void*))obstack_chunk_free)
 
 #undef obstack_begin
-#define obstack_begin(h, size)                                  \
-  _obstack_begin ((h), (size), ALIGNOF_LONG_DOUBLE,           \
-                  (void *(*) (long)) obstack_chunk_alloc,       \
-                  (void (*) (void *)) obstack_chunk_free)
+#define obstack_begin(h, size)                         \
+  _obstack_begin((h),                                  \
+                 (size),                               \
+                 ALIGNOF_LONG_DOUBLE,                  \
+                 (void* (*)(long))obstack_chunk_alloc, \
+                 (void (*)(void*))obstack_chunk_free)
 
 #include "oop.inl"
 #include "dict.inl"

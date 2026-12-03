@@ -55,25 +55,21 @@
  *
  ***********************************************************************/
 
-
 #include "gstpriv.h"
 
 #ifdef HAVE_SYS_TIMES_H
-# include <sys/times.h>
+#include <sys/times.h>
 #endif
 
-void
-_gst_sigvtalrm_every (int deltaMilli,
-   		      SigHandler func)
-{
+void _gst_sigvtalrm_every(int deltaMilli, SigHandler func) {
 #if defined ITIMER_VIRTUAL
   struct itimerval value;
-  _gst_set_signal_handler (SIGVTALRM, func);
+  _gst_set_signal_handler(SIGVTALRM, func);
 
   value.it_value.tv_sec = value.it_value.tv_usec = 0;
   value.it_interval.tv_sec = deltaMilli / 1000;
   value.it_interval.tv_usec = (deltaMilli % 1000) * 1000;
-  setitimer (ITIMER_VIRTUAL, &value, (struct itimerval *) 0);
+  setitimer(ITIMER_VIRTUAL, &value, (struct itimerval*)0);
 #endif
 }
 
@@ -82,64 +78,52 @@ static timer_t timer;
 static mst_Boolean have_timer;
 #endif
 
-void
-_gst_sigalrm_cancel ()
-{
+void _gst_sigalrm_cancel() {
 #ifdef HAVE_TIMER_CREATE
-  if (have_timer)
-    {
-      struct itimerspec value;
-      memset(&value, 0, sizeof(value));
-      timer_settime (timer, TIMER_ABSTIME, &value, NULL);
-    }
-  else
+  if (have_timer) {
+    struct itimerspec value;
+    memset(&value, 0, sizeof(value));
+    timer_settime(timer, TIMER_ABSTIME, &value, NULL);
+  } else
 #endif
-    {
-      struct itimerval value;
-      memset(&value, 0, sizeof(value));
-      setitimer (ITIMER_REAL, &value, (struct itimerval *) 0);
-    }
+  {
+    struct itimerval value;
+    memset(&value, 0, sizeof(value));
+    setitimer(ITIMER_REAL, &value, (struct itimerval*)0);
+  }
 }
 
-void
-_gst_sigalrm_at (int64_t nsTime)
-{
+void _gst_sigalrm_at(int64_t nsTime) {
 #ifdef HAVE_TIMER_CREATE
-  if (have_timer)
-    {
-      struct itimerspec value;
+  if (have_timer) {
+    struct itimerspec value;
 
-      value.it_interval.tv_sec = value.it_interval.tv_nsec = 0;
-      value.it_value.tv_sec = nsTime / 1000000000;
-      value.it_value.tv_nsec = nsTime % 1000000000;
-      timer_settime (timer, TIMER_ABSTIME, &value, NULL);
-    }
-  else
+    value.it_interval.tv_sec = value.it_interval.tv_nsec = 0;
+    value.it_value.tv_sec = nsTime / 1000000000;
+    value.it_value.tv_nsec = nsTime % 1000000000;
+    timer_settime(timer, TIMER_ABSTIME, &value, NULL);
+  } else
 #endif
-    {
-      uint64_t now = _gst_get_ns_time();
-      int64_t deltaNano = nsTime - now;
-      int64_t deltaMicro = deltaNano <= 1000 ? 1 : deltaNano / 1000;
-      struct itimerval value;
+  {
+    uint64_t now = _gst_get_ns_time();
+    int64_t deltaNano = nsTime - now;
+    int64_t deltaMicro = deltaNano <= 1000 ? 1 : deltaNano / 1000;
+    struct itimerval value;
 
-      value.it_interval.tv_sec = value.it_interval.tv_usec = 0;
-      value.it_value.tv_sec = deltaMicro / 1000000;
-      value.it_value.tv_usec = deltaMicro % 1000000;
+    value.it_interval.tv_sec = value.it_interval.tv_usec = 0;
+    value.it_value.tv_sec = deltaMicro / 1000000;
+    value.it_value.tv_usec = deltaMicro % 1000000;
 
-      setitimer (ITIMER_REAL, &value, (struct itimerval *) 0);
-    }
+    setitimer(ITIMER_REAL, &value, (struct itimerval*)0);
+  }
 }
 
-void
-_gst_init_sysdep_timer (void)
-{ 
+void _gst_init_sysdep_timer(void) {
 #if defined HAVE_TIMER_CREATE && defined _POSIX_MONOTONIC_CLOCK
   struct sigevent sev;
   memset(&sev, 0, sizeof(sev));
   sev.sigev_notify = SIGEV_SIGNAL;
   sev.sigev_signo = SIGALRM;
-  if (timer_create (CLOCK_MONOTONIC, &sev, &timer) != -1)
-    have_timer = true;
+  if (timer_create(CLOCK_MONOTONIC, &sev, &timer) != -1) have_timer = true;
 #endif
 }
-
