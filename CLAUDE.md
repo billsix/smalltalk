@@ -148,7 +148,12 @@ image-build time** so the image ships a working interpreter:
   `gst-gtk.so`, placed by `install-extras.sh`) then launches `GtkLauncher open` +
   `Gtk main`. Needs a display; if it dies with "cannot open display", run
   `xhost +SI:localuser:root` on the host (the container runs as root).
-- `make format` / `make image-export|import` — as per template.
+- `make format` / `make image-export|import` — as per template. `make format` applies
+  the maintainer's fleet style (Google, one argument per line when a call does not fit;
+  `.clang-format`) to `libgst/`, `main.c` and `gst-tool.c`. Upstream GNU style was
+  dropped because upstream is abandoned (William Emerison Six <billsix@gmail.com>,
+  2026-12-03). `lib-src/` and `lightning/` are third-party and never formatted (each has
+  a `.clang-format` holding `DisableFormat: true`).
 - Nested (inside the podman sandbox): run targets auto-apply `--cgroups=disabled` via
   `PODMAN_RUN_FLAGS` (keyed on the sandbox's `NESTED_PODMAN=1` export) — no manual flag.
 
