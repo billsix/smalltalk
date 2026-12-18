@@ -7,6 +7,9 @@
 #     build.sh                        # full: meson setup (if needed) + compile
 #     meson compile -C build-meson    # fast, parallel-safe: recompile after an edit
 #
+# set -e guards this setup only; the exec'd bash below is a fresh process.
+set -e
+
 cd /root/smalltalk || exit 1
 
 # clangd reads build-meson/compile_commands.json (named by the repo's .clangd).
