@@ -1,9 +1,19 @@
+# Kept out of `COPY . /root/smalltalk` (and `COPY entrypoint/dotfiles/ /root/`), so the
+# image bakes clean source and a change here does not re-run the gst build. Patterns are
+# anchored at the context root, so anything that appears below it starts with **/.
+
+# Git history.
 .git
 # The vendored Emacs packages: `make shell` mounts them, so they are never baked.
 entrypoint/dotfiles/.emacs.d/elpa
+# Host build trees; the image builds its own build-meson/.
 build
 build-meson
+# Task docs and the docs build output: nothing in the build reads them.
 tasks
 output
+# Image tars from `make image-export`.
 *.tar
-*~
+# Editor backups and caches (clangd's index), anywhere in the tree.
+**/*~
+**/.cache

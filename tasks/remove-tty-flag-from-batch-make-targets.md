@@ -1,53 +1,18 @@
 # Remove `-it` from the batch `make` targets that run a container
 
-**Status:** proposed — needs go-ahead
-**Priority:** 5
-**Difficulty:** 1
 **Created:** 2026-11-13 (William Emerison Six <billsix@gmail.com>)
 
-## BLUF
+**Completed:** 2026-12-18, by the agent, as part of
+`tasks/archive/2026/12/18/makefile-dockerfile-contract.md`.
 
-Some Makefile targets pass `-it` (interactive + allocate a TTY) to `podman run` / `docker run` even
-though they run a batch job that needs no terminal. Such a target fails where there is no terminal
-(a CI runner, a cron job, `make format < /dev/null`): Docker refuses with "the input device is not a
-TTY". Remove `-it` from those targets; keep it on `make shell` and the other targets listed below.
-Done means the targets under "Remove `-it` from" have no `-it` / `-ti`, still work, and run with no
-terminal attached.
+## What was done
 
-## Context
+`example`, `check` and `format` ran `podman run -it` for a batch job, so they failed
+wherever no terminal is attached (CI, a cron job, `make format < /dev/null`: "the input
+device is not a TTY" under docker), and the pty merged stderr into stdout. The `-it` was
+removed from those three. `shell` keeps it (interactive), and so does `visualgst` (a
+long-running GUI: without `-t`, Ctrl-C reaches only the container's PID 1 and the window
+does not close). The new `shell-exec` target never had it.
 
-The maintainer asked for this across all their projects (William Emerison Six
-<billsix@gmail.com>, 2026-11-13): "make shell" targets should keep `-it`, and batch targets such as
-`format` should not. The agent found these lines by scanning every tracked Makefile for a TTY flag on
-a container `run` line (2026-11-13). Line numbers are as found then; match on the content, since the
-lines may have moved.
-
-### Remove `-it` from
-
-- `Makefile:75` `example` (runs `example.st` and exits)
-- `Makefile:80` `check` (`meson test`)
-- `Makefile:87` `format`
-
-### Keep `-it` on
-
-- `shell` (interactive)
-- `visualgst` (a long-running GUI)
-
-### Why some targets keep it
-
-- **Anything that reads the keyboard needs a TTY:** an interactive shell, a REPL or TUI, a debugger,
-  or a password prompt (for example `twine upload`).
-- **Long-running GUI and server targets keep it too.** Without `-t`, Ctrl-C reaches only the
-  container's PID 1, which ignores SIGINT unless it installs a handler, so the window or server does
-  not stop. With `-t`, Ctrl-C goes to the app through the pty.
-- **A batch target that finishes on its own needs neither**, so `-it` only makes it fail without a
-  terminal.
-
-## Plan
-
-1. Delete the `-it` (or `-ti`) from each line under "Remove `-it` from". Leave every other flag as is.
-2. Re-grep the Makefile(s) for `-it` / `-ti` and confirm only the "Keep" targets still carry it.
-3. Verify with no terminal attached: `make check < /dev/null | cat`, `make format < /dev/null | cat`, `make example < /dev/null | cat`. Each must exit as before; `< /dev/null | cat` gives the
-   container no TTY on either side, so a leftover `-it` fails loudly.
-4. Stage the Makefile(s). No doc change is expected unless a README or `CLAUDE.md` quotes the
-   recipe.
+Verified with no terminal attached: `make check`, `make example` and `make format`, each
+run `< /dev/null` from a background job, exited 0.

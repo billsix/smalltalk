@@ -54,9 +54,11 @@ Phase 2 (dependency/GUI-binding modernization) followed — see Status and
 ## Build
 
 ```sh
-make image     # build the Fedora-44 image (gst compiled inside)
+make image     # build the Fedora-45 image (gst compiled inside)
 make example   # smoke test: run entrypoint/example.st through the shipped gst
+make check     # run the meson test suite inside the image
 make shell     # dev shell; host repo mounted, `meson compile -C build-meson` to rebuild
+make shell-exec CMD='meson compile -C build-meson'  # the same env, one command, no TTY
 make visualgst # launch the VisualGST GTK IDE (needs an X11/Wayland display)
 ```
 

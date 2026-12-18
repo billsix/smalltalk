@@ -1,92 +1,88 @@
 # Bring the Makefile and Dockerfile up to the container-template contract
 
-**Status:** in progress
-
-**Priority:** 4
-
-**Difficulty:** 4
-
-**Created:** 2026-12-18, by the agent, at the request of William Emerison Six
+**Completed:** 2026-12-18, by the agent, at the request of William Emerison Six
 <billsix@gmail.com> ("make it follow the makefile/dockerfile contract, with all
-targets").
+targets"). Branch `makefile-dockerfile-contract`, commits unsigned.
 
-## BLUF
+The contract is the personal overlay's template half,
+`ai-coding-conventions.personal.template.md` in github.com/billsix/dotfiles; the model
+project was github.com/billsix/spimulator.
 
-The smalltalk `Makefile` and `Dockerfile` predate several fleet standards: there is no
-`make shell-exec`, the batch targets carry `-it`, `CONTAINER_CMD` is hard-coded, the
-packages are installed inline, and the entrypoint `COPY`s sit above the package install
-so a `format.sh` edit re-runs it. Bring both files, and the entrypoint scripts they
-drive, to the contract. Done = every item under "Plan" is done or recorded as a
-deliberate variant, `make image` builds (gst built and its `meson test` run inside),
-`make shell-exec`, `check`, `example` and `format` run with no terminal attached, and
-`CLAUDE.md`'s container section matches the new files.
-
-## Context
-
-- The contract is the personal overlay's template half,
-  `ai-coding-conventions.personal.template.md` ("Makefile contract", "Dockerfile
-  contract", "Host-agnostic setup belongs in a script", "entrypoint contract", "Quick
-  conformance check"), shipped by github.com/billsix/dotfiles. The model project, a C
-  meson tree with vendored Emacs packages, is github.com/billsix/spimulator (`Makefile`,
-  `Dockerfile`, `entrypoint/0N-install-*.sh`).
-- `tasks/remove-tty-flag-from-batch-make-targets.md` (remove `-it` from `example`,
-  `check`, `format`) is one item of this contract; this task does it.
-- `tasks/minimal-nested-image.md` asks for a lean-image default on `USE_EMACS`, keyed on
-  `NESTED_PODMAN`. The standard has since moved that key to `MINIMAL_IMAGE` (template,
-  "`MINIMAL_IMAGE` idiom"); this task writes the `MINIMAL_IMAGE` form, and leaves that
-  task's image-size measurements to it.
-
-## Plan
+## What changed
 
 Makefile:
 
-1. `CONTAINER_CMD ?=` podman-else-docker detection.
-2. `FILES_TO_MOUNT` holding the repo mount (`:Z`, as across the fleet) and
-   `TMUX_MOUNT`.
-3. `shell-exec` with `SHELL_RUN_FLAGS` shared with `shell`, `REPO_MOUNT`,
-   `SHELL_EXEC_ARGS` and `REQUIRE_IMAGE`; `shell.sh` run from the repo mount so an edit
-   to it is live.
-4. `-it` off `example`, `check`, `format`; kept on `shell` and `visualgst`.
-5. `USE_EMACS ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)`.
-6. `TMUX_MOUNT` off the `podman build` line (it bind-mounted the host tmux config into
-   the build's `RUN` steps, which use nothing from it).
-7. `format` runs `entrypoint/format.sh` from the repo mount.
+- `CONTAINER_CMD ?=` podman, else docker.
+- `USE_EMACS ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)`: on unless
+  `make image MINIMAL_IMAGE=1`.
+- `REPO_MOUNT = /root/smalltalk` and `FILES_TO_MOUNT` (the repo, `:Z`, plus the host
+  tmux config) replace `SRC_MOUNT`.
+- **`make shell-exec SCRIPT=… | CMD=…`**, sharing `SHELL_RUN_FLAGS` (mounts, elpa,
+  display) with `make shell`, with the empty-invocation guard, the `REPO_MOUNT`-pinned
+  payload and `REQUIRE_IMAGE` in place of an `image` prerequisite.
+- `shell`, `shell-exec`, `format` and `visualgst` run their scripts from
+  `$(REPO_MOUNT)/entrypoint/`: the live mount for the first three, the baked source for
+  `visualgst`, which mounts nothing.
+- `-it` removed from `example`, `check` and `format`; kept on `shell` and `visualgst`.
+- `TMUX_MOUNT` removed from the `podman build` line, where it mounted the host tmux
+  config into `RUN` steps that read nothing from it.
 
 Dockerfile:
 
-8. Package installs move to `entrypoint/01-install-base.sh` (base, `dnf` guarded) and
-   `entrypoint/02-install-emacs.sh` (the `USE_EMACS` group), each bind-mounted into its
-   `RUN`; the package set must not change.
-9. `ARG USE_EMACS` declared just before the layer that reads it.
-10. The entrypoint `COPY`s, the dotfiles and the mdformat install move below the package
-    layers and above `COPY . /root/smalltalk`, so a script edit or a source edit
-    re-runs only what depends on it.
-11. `COPY entrypoint/dotfiles/ /root/` with a new `.extrabashrc` (the prompt and the
-    `ls` alias the `RUN` used to append), sourced from `~/.bashrc`.
-12. `.dockerignore` comments and `**/`-anchored patterns.
+- The packages moved to `entrypoint/01-install-base.sh` (`dnf upgrade` + the 39 base
+  packages, `dnf` guarded, statuses accumulated) and `entrypoint/02-install-emacs.sh`
+  (`emacs clang clang-tools-extra`), each bind-mounted into its own `RUN`. The base set
+  is identical to the old inline list (a sorted diff of the two, 39 packages).
+- `ARG USE_EMACS` sits just above the Emacs layer, so the base layer's cache does not
+  depend on it.
+- Layer order: base packages, Emacs, mdformat, dotfiles, `build.sh`/`entrypoint.sh`/
+  `.clang-format`, then `COPY . /root/smalltalk` and the gst build. The script `COPY`s
+  were above the package install, and the mdformat install was below the gst build, so
+  an edit to `format.sh` re-ran the package install and any source edit re-ran the
+  mdformat install.
+- `COPY entrypoint/dotfiles/ /root/` with a new `entrypoint/dotfiles/.extrabashrc` (the
+  prompt, and the `ls` alias that used to be set only with `USE_EMACS`), sourced from
+  `~/.bashrc`. `shell.sh`, `format.sh` and `visualgst.sh` are no longer copied to
+  `/usr/local/bin`.
+- `.dockerignore`: a comment per entry, plus `**/*~` and `**/.cache`.
 
-Entrypoint scripts:
+Entrypoint scripts: `shell.sh` starts `set -e` (it guards the setup; `exec bash "$@"`
+starts a fresh shell); `format.sh` runs both clang-format steps and exits non-zero if
+either failed (it used to end `|| true`).
 
-13. `shell.sh` starts `set -e`.
-14. `format.sh` reports every failed step and exits non-zero if any failed.
+Docs: `CLAUDE.md`'s container section (Fedora 45, `shell-exec`, `MINIMAL_IMAGE`, the
+install scripts) and `README.md`'s command block. A separate commit applied the format
+gate's fix to `libgst/sysdep/posix/files.c`, which was not format-clean before.
 
-Docs: `CLAUDE.md`'s container section, and `README.md` if it quotes a recipe.
+This finished `tasks/remove-tty-flag-from-batch-make-targets.md` (archived with this
+task) and the Makefile line of `tasks/minimal-nested-image.md`, whose image-size
+measurements are still open.
 
-## Deliberate variants (kept)
+## Kept as deliberate variants
 
-- **`CONTAINER_NAME = gnu-smalltalk`, not `smalltalk`.** The image tag predates this
-  task and names the product; renaming it orphans every existing image and changes
-  nothing else.
-- **The repo mounts at `/root/smalltalk`, not `/smalltalk`.** Meson's `build-meson/`
-  records the path, as do `entrypoint.sh`, `visualgst.sh`, `build.sh` and `shell.sh`.
-- **The meson build tree stays inside the source tree** (`build-meson/`). The template's
-  "keep the build tree outside the mount" gotcha applies, and `shell.sh` already
-  reconfigures a build dir configured for another path. Moving it touches the clangd
-  setup and every script above, so it is a follow-up, not part of this task.
-- **No format-on-exit hook.** `CLAUDE.md` records why: it would swamp the modernization
-  diffs.
-- **No `ci-local`:** the project has no CI files.
+- `CONTAINER_NAME = gnu-smalltalk`, not the directory name: the tag names the product,
+  and renaming it orphans existing images.
+- The repo mounts at `/root/smalltalk`, not `/smalltalk`: meson's `build-meson/`,
+  `.clangd` and every entrypoint script name that path.
+- The meson build tree stays in the source tree (`build-meson/`), against the template's
+  "keep the build tree outside the mount" gotcha; `shell.sh` reconfigures a build dir
+  configured for another path. Moving it would touch the clangd setup and every script,
+  so it was left out.
+- No format-on-exit hook (`CLAUDE.md`: it would swamp the modernization diffs), and no
+  `ci-local` (no CI files).
 
-## Open questions
+## Verification
 
-None.
+All nested, one build at a time, with no terminal attached (`< /dev/null`):
+
+- `make image` built from scratch (99 s), gst compiled inside; `make check`: meson test
+  43 OK, 0 failed; `make example` printed the four results; `make format` exit 0.
+- `make shell-exec CMD='pwd; ls build-meson/gst; test -t 0 …'` ran in `/root/smalltalk`,
+  found the built gst, and had no TTY. `make shell-exec` with no image prints the
+  `make image` hint (`REQUIRE_IMAGE`).
+- Full image: `emacs`, `clang-tools-extra`, `gtk3-devel`, `SDL3-devel` installed;
+  `/usr/local/bin` holds only `build.sh` and `mdformat`. `make image MINIMAL_IMAGE=1`:
+  no `emacs`, no `clang-tools-extra`, no `clang-format` (`make format` then skips the C
+  and still exits 0), `gtk3-devel` present.
+- `make help` lists every target with its description; shellcheck is clean on the four
+  edited or new scripts.
