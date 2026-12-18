@@ -11,9 +11,9 @@ Smalltalk kernel/packages, with a `lightning` JIT). Two rounds of work are done:
   bindings** — Blox/Tk to Tcl/Tk 9.0, GTK 2 → **GTK 3** (the VisualGST IDE runs), SDL
   1.2 → **SDL 3**, plus OpenGL/GLUT/glib/cairo/net.
 
-Work happens on branch **`modernization`**; commits are authorized (git signing is off)
-and land locally (the `pi@192.168.0.186` git server is unreachable from the container —
-Bill merges/pulls later).
+Work happens on a branch off `master`, one per task (the old `modernization` branch was
+merged into `master`). When the maintainer authorizes commits, each one is unsigned
+(`git commit --no-gpg-sign`) and stays local; the maintainer merges and pushes.
 
 > This file is the working guide; keep it updated as we learn more. `README.md` is the
 > human-facing overview of the containerization effort. The upstream `README` (no
@@ -210,7 +210,7 @@ on its dependency.
 
 ## Conventions
 
-- Branch **`modernization`**; small commits, build green at each step; commits
-  authorized (signing off), local-only.
+- A branch off `master` per task; small commits, build green at each step; commits
+  unsigned (`--no-gpg-sign`), local-only.
 - Task docs in `tasks/` (roadmap + one per task); archive to
   `tasks/archive/<YYYY>/<MM>/<DD>/` when a task is green, then commit.
