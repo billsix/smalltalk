@@ -127,8 +127,9 @@ with NO `-Wno-error` crutches.** History for reference:
 ## Container workflow (scaffolded + green — \[[podman-legacy-build]\] done)
 
 Fedora-45 + podman template (`Makefile`/`Dockerfile`/`entrypoint/`), conformed to the
-template contract 2026-12-18 (`tasks/makefile-dockerfile-contract.md`). gst is built
-**at image-build time** so the image ships a working interpreter. The packages are in
+template contract 2026-12-18
+(`tasks/archive/2026/12/18/makefile-dockerfile-contract.md`). gst is built **at
+image-build time** so the image ships a working interpreter. The packages are in
 `entrypoint/01-install-base.sh` and `entrypoint/02-install-emacs.sh`, each bind-mounted
 into its `RUN`.
 
