@@ -124,7 +124,8 @@ char* _gst_get_full_file_name(const char* name) {
     while (*start == '/') ++start;
 
     /* Find end of path component.  */
-    for (end = start; *end && *end != '/'; ++end) /* Nothing.  */;
+    for (end = start; *end && *end != '/'; ++end) /* Nothing.  */
+      ;
 
     if (end - start == 0)
       break;

@@ -54,8 +54,12 @@ the base list.
 
 ## Plan
 
-- [ ] Makefile: `USE_EMACS ?= $(if $(filter 1,$(NESTED_PODMAN)),0,1)` (note: `?=`,
-  replacing the plain `=`).
+- [x] Makefile: `USE_EMACS ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)`, done 2026-12-18
+  by `tasks/archive/2026/12/18/makefile-dockerfile-contract.md`. The standard keys the
+  lean image on `MINIMAL_IMAGE` now, not `NESTED_PODMAN` (runClaudeInContainer
+  `tasks/reference/minimal-nested-images.md`), so a nested `make image` builds full and
+  `make image MINIMAL_IMAGE=1` builds lean. `format.sh` skips clang-format in the lean
+  image, which has none.
 - [ ] Measure both images; `CLAUDE.md`.
 - [ ] Record both sizes (host full vs nested lean) here and in `CLAUDE.md`; add the
   standard's one-line rule to `CLAUDE.md` ("nested = lean image automatically; `FLAG=1`

@@ -84,7 +84,7 @@ an edit (fast, parallel-safe). The JIT is off by default (no `ENABLE_JIT_*`); op
 with `meson setup … -Djit=true`, though it errors on x86-64 because the bundled
 lightning's 64-bit backend is unfinished — details in \[[jit-lightning]\].
 
-Deps (Dockerfile): core build —
+Deps (`entrypoint/01-install-base.sh`): core build —
 `gcc make meson ninja-build gperf bison flex gawk m4 libtool-ltdl-devel gmp-devel libffi-devel libsigsegv-devel readline-devel ncurses-devel gdbm-devel expat-devel sqlite-devel pkgconf-pkg-config`;
 GUI/graphics bindings —
 `mesa-libGL-devel mesa-libGLU-devel freeglut-devel cairo-devel glib2-devel gobject-introspection-devel gnutls-devel tcl-devel tk-devel gtk3-devel gdk-pixbuf2-devel atk-devel pango-devel SDL3-devel`.
@@ -126,15 +126,25 @@ with NO `-Wno-error` crutches.** History for reference:
 
 ## Container workflow (scaffolded + green — \[[podman-legacy-build]\] done)
 
-Fedora-44 + podman template (`Makefile`/`Dockerfile`/`entrypoint/`). gst is built **at
-image-build time** so the image ships a working interpreter:
+Fedora-45 + podman template (`Makefile`/`Dockerfile`/`entrypoint/`), conformed to the
+template contract 2026-12-18
+(`tasks/archive/2026/12/18/makefile-dockerfile-contract.md`). gst is built **at
+image-build time** so the image ships a working interpreter. The packages are in
+`entrypoint/01-install-base.sh` and `entrypoint/02-install-emacs.sh`, each bind-mounted
+into its `RUN`.
 
 - `make image` — build the image (gst compiled inside via `entrypoint/build.sh`).
-  `USE_EMACS=1` (default) also installs emacs + clang + the C LSP; `USE_EMACS=0` for a
-  lean/fast image. Doesn't affect the gst build. Emacs's packages are vendored in
-  `entrypoint/dotfiles/.emacs.d/elpa` (refresh: `make update-emacs-packages`), mounted
-  by `make shell`, and byte-compiled by `init.el` on Emacs's first start.
+  `USE_EMACS` (on unless `MINIMAL_IMAGE=1`) also installs emacs + clang + the C LSP and
+  clang-format; `make image MINIMAL_IMAGE=1` (or `USE_EMACS=0`) for a lean/fast image,
+  in which `make format` skips the C. Doesn't affect the gst build. Emacs's packages are
+  vendored in `entrypoint/dotfiles/.emacs.d/elpa` (refresh:
+  `make update-emacs-packages`), mounted by `make shell`, and byte-compiled by `init.el`
+  on Emacs's first start.
 - `make example` — run `entrypoint/example.st` through the shipped gst (smoke test).
+- `make shell-exec SCRIPT=<repo-relative path> | CMD='...'` — `make shell`'s batch twin:
+  the same mounts and setup (`entrypoint/shell.sh`, run from the repo mount), one
+  command, no TTY, and it never builds the image (it says to run `make image` when the
+  image is missing).
 - `make shell` — dev shell with the **host repo bind-mounted** over the image copy so
   edits persist to the host. Rebuild inside with `build.sh` (full) or
   `meson compile -C build-meson` (fast). The image's prebuilt `build-meson/` is shadowed

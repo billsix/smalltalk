@@ -1,9 +1,13 @@
 .DEFAULT_GOAL := help
 
-# Set to 0 for a leaner/quicker image without Emacs + the C LSP toolchain.
-USE_EMACS=1
+# Optional features a lean image drops: `make image MINIMAL_IMAGE=1` (a small export)
+# turns these off; otherwise they default on. USE_EMACS installs Emacs + clang/clangd
+# (the C LSP) and clang-format, which `make format` needs. Convention:
+# runClaudeInContainer tasks/reference/minimal-nested-images.md.
+USE_EMACS ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
 
-CONTAINER_CMD = podman
+CONTAINER_CMD ?= $(shell command -v podman >/dev/null 2>&1 && echo podman || echo docker)
+# The image tag names the product (GNU Smalltalk), not the directory.
 CONTAINER_NAME = gnu-smalltalk
 
 # Extra flags for every container `run`. Auto-set when running nested inside a
@@ -19,12 +23,18 @@ TMUX_FILE := $(HOME)/.tmux.conf
 TMUX_REAL_PATH := $(shell readlink -f $(TMUX_FILE))
 TMUX_MOUNT := $(shell if [ -f $(TMUX_REAL_PATH) ]; then echo "-v $(TMUX_REAL_PATH):/root/.tmux.conf:Z" ; fi)
 
+# In-container repo path. The Dockerfile bakes the source here, and meson's
+# build-meson/, .clangd and the entrypoint scripts all name it.
+REPO_MOUNT = /root/smalltalk
+
 # `make shell` bind-mounts the whole host repo over the image's copy so edits to
 # the C/Smalltalk source persist to the host (and can be committed). Rebuild in
-# the shell with `build.sh`. The image's prebuilt build/ is shadowed by this
+# the shell with `build.sh`. The image's prebuilt build-meson/ is shadowed by this
 # mount — that's intended; `make example` runs WITHOUT the mount so it uses the
-# image's prebuilt gst.
-SRC_MOUNT = -v $(CURDIR):/root/smalltalk:Z
+# image's prebuilt gst. Absolute host paths ($(CURDIR)), which both podman and
+# docker accept.
+FILES_TO_MOUNT = -v $(CURDIR):$(REPO_MOUNT):Z \
+                 $(TMUX_MOUNT)
 
 # USE_EMACS=1 (the default) bind-mounts the vendored elpa/ package tree into the
 # container so an interactive `make shell` can USE the packages (:U chowns to the
@@ -62,19 +72,36 @@ image: ## Build the podman image (builds gst inside at image-build time)
 	$(CONTAINER_CMD) build \
 	                 -t $(CONTAINER_NAME) \
 	                 --build-arg USE_EMACS=$(USE_EMACS) \
-	                 $(TMUX_MOUNT) \
 	                 .
+
+# --- shell / shell-exec share ONE container invocation, so the two targets can never
+# drift. Scoped to this pair only. shell.sh runs from the repo mount, so an edit to it
+# takes effect without `make image`. Design: runClaudeInContainer
+# tasks/reference/shell-exec-and-container-template.md.
+SHELL_RUN_FLAGS = \
+		--entrypoint /bin/bash \
+		$(FILES_TO_MOUNT) \
+		$(ELPA_MOUNT) \
+		$(DISPLAY_FLAGS)
+
+# shell-exec payload: cd to the repo root (independent of shell.sh's own cd), then
+# run the inline CMD, else the repo-relative SCRIPT. Prefers CMD when both are set.
+SHELL_EXEC_ARGS = -c 'cd $(REPO_MOUNT) && $(if $(CMD),$(CMD),exec bash $(SCRIPT))'
+
+# First line of a target that runs in the image and must not build it: say what to run
+# when the image is absent.
+REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
+	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
 
 .PHONY: shell
 shell: image ## Dev shell with the host repo mounted (edit + rebuild inside; GUI-capable)
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
-		--entrypoint /bin/bash \
-		$(SRC_MOUNT) \
-		$(ELPA_MOUNT) \
-		$(TMUX_MOUNT) \
-		$(DISPLAY_FLAGS) \
-		$(CONTAINER_NAME) \
-		/usr/local/bin/shell.sh
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) -it --rm $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) $(REPO_MOUNT)/entrypoint/shell.sh
+
+.PHONY: shell-exec
+shell-exec: ## Run a script/command in the container env (no TTY): make shell-exec SCRIPT=path | CMD='...'
+	$(if $(strip $(SCRIPT)$(CMD)),,$(error usage: make shell-exec SCRIPT=<repo-relative path> | CMD="..."))
+	$(REQUIRE_IMAGE)
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) $(REPO_MOUNT)/entrypoint/shell.sh $(SHELL_EXEC_ARGS)
 
 .PHONY: visualgst
 visualgst: image ## Launch the VisualGST GTK IDE (class browser + editor; needs a display)
@@ -82,27 +109,27 @@ visualgst: image ## Launch the VisualGST GTK IDE (class browser + editor; needs 
 		--entrypoint /bin/bash \
 		$(DISPLAY_FLAGS) \
 		$(CONTAINER_NAME) \
-		/usr/local/bin/visualgst.sh
+		$(REPO_MOUNT)/entrypoint/visualgst.sh
 
 .PHONY: example
 example: image ## Run the image's prebuilt gst on the example Smalltalk program
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
-		$(CONTAINER_NAME) /root/smalltalk/entrypoint/example.st
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
+		$(CONTAINER_NAME) $(REPO_MOUNT)/entrypoint/example.st
 
 .PHONY: check
 check: image ## Run the regression test suite (meson test) inside the image
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
 		$(CONTAINER_NAME) \
-		-c 'meson test -C /root/smalltalk/build-meson'
+		-c 'meson test -C $(REPO_MOUNT)/build-meson'
 
 .PHONY: format
 format: image ## clang-format the VM's C sources (opt-in; not run on shell exit)
-	$(CONTAINER_CMD) run -it --rm $(PODMAN_RUN_FLAGS) \
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) \
 		--entrypoint /bin/bash \
-		$(SRC_MOUNT) \
+		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
-		/usr/local/bin/format.sh
+		$(REPO_MOUNT)/entrypoint/format.sh
 	$(MAKE) format-markdown
 
 # Refresh the vendored Emacs packages. Forces USE_EMACS=1 and rebuilds the image
