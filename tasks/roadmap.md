@@ -62,7 +62,8 @@ Work each task on its own `tasks/<slug>.md`, get it green, **archive** to
   Autotools is gone. See `CLAUDE.md` for the build-system rundown.
 - **Container:** `Dockerfile`/`Makefile`/`entrypoint/` at repo root per Bill's template.
   `make image`/`shell`/`example`/`check`/`format`. Nested runs auto-apply
-  `--cgroups=disabled` via `PODMAN_RUN_FLAGS` (keyed on `NESTED_PODMAN=1`).
+  `--cgroups=disabled` where the cgroup tree is read-only via `PODMAN_RUN_FLAGS` (keyed
+  on `NESTED_PODMAN=1`).
 - **Full detail** is in the archived task docs under `tasks/archive/2026/07/{10,11}/` —
   including the historical autotools intel (GCC-16 `-std` fight, `autoreconf -vfi`, the
   codegen/image bootstrap) that drove the migration.
