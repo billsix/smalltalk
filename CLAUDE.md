@@ -164,8 +164,9 @@ into its `RUN`.
   dropped because upstream is abandoned (William Emerison Six <billsix@gmail.com>,
   2026-12-03). `lib-src/` and `lightning/` are third-party and never formatted (each has
   a `.clang-format` holding `DisableFormat: true`).
-- Nested (inside the podman sandbox): run targets auto-apply `--cgroups=disabled` via
-  `PODMAN_RUN_FLAGS` (keyed on the sandbox's `NESTED_PODMAN=1` export) — no manual flag.
+- Nested (inside the podman sandbox): run targets auto-apply `--cgroups=disabled` where
+  the cgroup tree is read-only via `PODMAN_RUN_FLAGS` (keyed on the sandbox's
+  `NESTED_PODMAN=1` export) — no manual flag.
 
 > **GUI testing**: run graphical apps against a throwaway `Xvfb :99` (never Bill's `:0`)
 > — start `Xvfb :99 …`, pass `-e DISPLAY=:99 -v /tmp/.X11-unix:/tmp/.X11-unix` to the
