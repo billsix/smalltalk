@@ -1,0 +1,162 @@
+ChangeLog:2785:	* kernel/Regex.st: Add #allOccurrencesOfRegex:do:.
+ChangeLog:3030:	* kernel/Regex.st: Do same fix for #allOccurrencesOfRegex:.
+ChangeLog:3052:	* kernel/Regex.st: Add #allOccurrencesOfRegex:, remove dead code.
+ChangeLog:3746:	* kernel/Regex.st: add #replaceRegex:with: and #replacingAllRegex:with:.
+ChangeLog:4969:	* examples/regex.st: Always return a RegexResults object from =~.
+ChangeLog:4982:	New class RegexResults, return it from #searchRegex:from:to:,
+ChangeLog:4983:	#searchRegex:startingAt:, #searchRegex:.
+Makefile:167:	@grep --extended-regexp '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+NEWS:759:    String>>allOccurrencesOfRegex:do:
+NEWS:760:    String>>allOccurrencesOfRegex:from:to:do:
+NEWS:844:o   Added SequenceableCollection>>#atRandom and String>>#allOccurrencesOfRegex:
+doc/gst.texi:965:@code{#asRegex} to a string to retrieved a compiled form, which
+doc/gst.texi:982:The fundamental operator is @code{#searchRegex:}, usually written as
+doc/gst.texi:983:@code{#=~}, reminiscent of Perl syntax.  This method will always
+doc/gst.texi:994:    (line =~ '(\w+)\s*=\s*((?: ?\w+)+)') ifMatched: [:match |
+doc/gst.texi:1000:As with Perl, @code{=~} will scan the entire string and answer the
+doc/gst.texi:1003:messages like @code{#matchRegex:}, or of course @code{^} and
+doc/gst.texi:1012:@code{#replacingRegex:with:}.  Unlike Perl, @gst{} employs the pattern expansion
+doc/gst.texi:1014:16/9.' replacingRegex: '(\d+)/(\d+)' with: '$%1\over%2$'} answers
+doc/gst.texi:1016:modifier, use the @code{#replacingAllRegex:with:} message instead.
+doc/gst.texi:1018:One other interesting String message is @code{#onOccurrencesOfRegex:do:}, which
+doc/gst.texi:1024:stream contents onOccurrencesOfRegex: '\w+'
+examples/PackageBuilder.st:160:      file contents onOccurrencesOfRegex: 'subclass: (.*Test)' do: [ :rr |
+examples/shell:100:   asRegex.
+examples/shell:122:   asRegex.
+examples/shell:131:                 cleanname := cleanname copyReplacingAllRegex: namePattern with: ''.
+examples/shell:132:                 series := cleanname copyReplacingAllRegex: rightPattern with: ''.
+gst-mode.el.in:94:    (while (setq start (string-match "[^ \t]" str))
+gst-mode.el.in:95:		(setq end (or (string-match " " str start) (length str)))
+gst-mode.el.in:138:	       (setq where (string-match "\C-a\\|\C-b" string)))
+gst-mode.el.in:171:    (setq where (string-match "\C-a" string))
+gst-mode.el.in:363:	(if (looking-at smalltalk-prompt-pattern)
+kernel/PkgLoader.st:1124:	result := aString searchRegex: '^(\d+)\.(\d+)(?:\.(\d+))?' .
+kernel/Regex.st:44:sending #asRegex to a String or Symbol.
+kernel/Regex.st:52:	"Like `aString asRegex'."
+kernel/Regex.st:80:    asRegex [
+kernel/Regex.st:146:Methods such as #=~ return RegexResults objects, while others transform
+kernel/Regex.st:505:    asRegex [
+kernel/Regex.st:525:    =~ pattern [
+kernel/Regex.st:540:    searchRegex: pattern [
+kernel/Regex.st:541:	"A synonym for #=~.  Answer a RegexResults object for matching the receiver
+kernel/Regex.st:555:    searchRegex: pattern startingAt: anIndex [
+kernel/Regex.st:571:    searchRegex: pattern from: from to: to [
+kernel/Regex.st:671:    matchRegex: pattern [
+kernel/Regex.st:683:    matchRegex: pattern from: from to: to [
+kernel/Regex.st:695:    occurrencesOfRegex: pattern from: from to: to [
+kernel/Regex.st:701:	regex := pattern asRegex.
+kernel/Regex.st:716:    occurrencesOfRegex: pattern startingAt: index [
+kernel/Regex.st:722:	    occurrencesOfRegex: pattern
+kernel/Regex.st:727:    occurrencesOfRegex: pattern [
+kernel/Regex.st:732:	    occurrencesOfRegex: pattern
+kernel/Regex.st:737:    allOccurrencesOfRegex: pattern from: from to: to [
+kernel/Regex.st:745:	self allOccurrencesOfRegex: pattern from: from to: to
+kernel/Regex.st:750:    allOccurrencesOfRegex: pattern [
+kernel/Regex.st:756:	    allOccurrencesOfRegex: pattern
+kernel/Regex.st:761:    allOccurrencesOfRegex: pattern from: from to: to do: aBlock [
+kernel/Regex.st:768:	regex := pattern asRegex.
+kernel/Regex.st:791:    allOccurrencesOfRegex: pattern do: aBlock [
+kernel/Regex.st:797:	    allOccurrencesOfRegex: pattern
+kernel/Regex.st:803:    replacingRegex: pattern with: aStringOrBlock [
+kernel/Regex.st:838:    replacingAllRegex: pattern with: aStringOrBlock [
+kernel/Regex.st:848:	regex := pattern asRegex.
+kernel/Regex.st:886:    copyFrom: from to: to replacingRegex: pattern with: aStringOrBlock [
+kernel/Regex.st:937:	    replacingRegex: pattern
+kernel/Regex.st:941:    copyFrom: from to: to replacingAllRegex: pattern with: aStringOrBlock [
+kernel/Regex.st:950:	regex := pattern asRegex.
+kernel/Regex.st:987:    copyReplacingAllRegex: pattern with: aStringOrBlock [
+kernel/Regex.st:997:	    replacingAllRegex: pattern
+kernel/Regex.st:1001:    onOccurrencesOfRegex: pattern from: from to: to do: aBlock [
+kernel/Regex.st:1008:	regex := pattern asRegex.
+kernel/Regex.st:1021:    onOccurrencesOfRegex: pattern do: body [
+kernel/Regex.st:1027:	    onOccurrencesOfRegex: pattern
+kernel/Regex.st:1040:	regex := pattern asRegex.
+kernel/Regex.st:1091:	^self copyReplacingAllRegex: '([][?*+\\()^$|])' with: '\%1'.
+kernel/Symbol.st:344:		^self allSatisfy: [:each | '+-*/\<>=~,%@?&|' includes: each]].
+libgst/re.c:179:   asRegex; if none is found, we create one ex-novo.
+packages/kernel-tests/kernel/RegexpTests.st:7:	match := (data =~ '"([^"]*)"').
+packages/kernel-tests/kernel/RegexpTests.st:23:	match := (data =~ '"([^"]*)"').
+packages/kernel-tests/kernel/RegexpTests.st:37:        match := 'Mary Jane Emily' =~ '(\w+)( \w+)?( \w+)?( \w+)?( \w+)?'.
+packages/sandstonedb/Store/SDFileStore.st:249:		    objFile := File name: (each name copyReplacingAllRegex: '.new' with: '').
+packages/stinst/parser/OldSyntaxExporter.st:181:	    copyReplacingAllRegex: ('(?m:^)\s*<category: ', cat, '>\s*
+packages/swazoo-httpd/SCGI.st:244:	    copyReplacingAllRegex: '^HTTP_' with: '')
+packages/swazoo-httpd/SCGI.st:245:	    copyReplacingAllRegex: '_' with: '-'
+packages/vfs/deb:51:			if($_[3] =~ /^\d\d\d\d\-/) { # New tar format
+packages/vfs/deb:72:			$owgr=~s!/! !;
+packages/vfs/deb:73:			next if $path=~m!/$!;
+packages/vfs/deb:95:                       last if $size =~ /:/;
+packages/vfs/deb:123:        elsif($filename =~ /^DEBIAN/)
+packages/vfs/deb:125:               $filename=~s!^DEBIAN/!!;
+packages/vfs/deb:142:		$filename=~s!^CONTENTS/!!;
+packages/vfs/mailfs:42:	    $subj=~ s/^(re: ?)+//gi;  # no leading Re:
+packages/vfs/mailfs:43:	    $subj=~ tr/a-zA-Z0-9//cd; # strip all "special" characters
+packages/vfs/mailfs:84:    ($nr)= ($source =~ /^(\d+)/); # extract message number from "filename"
+packages/vfs/uzoo:50:  SYMLINK=~/.mc/temporary.$2.zoo
+packages/vfs/uzoo:52:    SYMLINK=~/.mc/temporary.$2.
+packages/visualgst/Category/ClassCategory.st:99:        token := name ifNil: [ #() ] ifNotNil: [ (name tokenize: '-') asOrderedCollection ].
+packages/visualgst/Commands/NamespaceMenus/FileoutNamespaceCommand.st:124:        categories := (aString tokenize: '-') asOrderedCollection.
+packages/visualgst/GtkMainWindow.st:137:	    setVersion: (Smalltalk version =~ 'version (.*)' at: 1);
+packages/visualgst/GtkMethodSUnitWidget.st:46:            item: ((self classOrMeta methodDictionary select: [ :each | self category = '*' or: [ each methodCategory = self category and: [ each selector matchRegex: 'test' from: 1 to: 4 ] ] ])
+packages/visualgst/Image/GtkImageModel.st:124:    matchRegex: aString [
+packages/visualgst/Image/GtkImageModel.st:130:	    (key matchRegex: aString) ifTrue: [ result at: key put: value ] ].
+packages/visualgst/Image/GtkImageWidget.st:110:		    ifFalse: [ model item: (image matchRegex: searchEntry getText) ].
+packages/visualgst/Source/AutomaticFileOut.st:157:        categories := (aString tokenize: '-') asOrderedCollection.
+packages/visualgst/Source/ClassSource.st:43:	    copyReplacingAllRegex: '\t' with: '    '
+packages/visualgst/Source/MethodSource.st:80:            copyReplacingAllRegex: '\t' with: '    '
+scripts/Convert.st:70:	    regex := self allButFirst asRegex.
+scripts/Convert.st:75:	    regex := self allButFirst asRegex.
+scripts/Convert.st:79:	regex := self asRegex.
+scripts/Package.st:951:	    (pkgName asLowercase copyReplacingAllRegex: '[-_ ]+' with: '-').
+smalltalk-mode-init.el.in:9:		(and (string-match (car mode-assoc) "Starfile.zip")
+smalltalk-mode.el:250:    (if (looking-at "!")
+smalltalk-mode.el:280:		     (if (looking-at "[ \t]*\\[") (setq prev (point)))
+smalltalk-mode.el:377:	    (if (and (looking-at smalltalk-name-regexp)
+smalltalk-mode.el:397:                  (if (looking-at "^[ \t]+!")
+smalltalk-mode.el:406:	     (if (looking-at "[ \t\n]+!")
+smalltalk-mode.el:427:	     (looking-at "^[ \t]*$")))
+smalltalk-mode.el:511:  (if (looking-at "^\"")
+smalltalk-mode.el:524:	      (looking-at "[A-z][A-z0-9_]*:")
+smalltalk-mode.el:551:	(setq close (looking-at "[ \t]*\]"))
+smalltalk-mode.el:585:			 (if (looking-at "$")
+smalltalk-mode.el:606:		       (if (looking-at "[ \t]*<[ \t]*[a-zA-Z]+:")
+smalltalk-mode.el:655:  (while (looking-at (concat "[" smalltalk-whitespace "]"))
+smalltalk-mode.el:846:	    (if (not (looking-at smalltalk-keyword-regexp ))
+smalltalk-mode.el:855:			      (looking-at smalltalk-keyword-regexp))
+smalltalk-mode.el:887:      (if (looking-at "[a-zA-z]")	;either unary or keyword msg
+smalltalk-mode.el:932:			(looking-at "[a-zA-Z_]"))
+smalltalk-mode.el:948:      (if (not (looking-at "[a-zA-Z_]"))
+smalltalk-mode.el:1066:	   (looking-at "!")))))
+smalltalk-mode.el:1098:     ((smalltalk-looking-at-unary-send)
+smalltalk-mode.el:1105:     ((smalltalk-looking-at-keyword-send)
+smalltalk-mode.el:1133:(defun smalltalk-looking-at-binary-send ()
+smalltalk-mode.el:1134:  (looking-at "[^]A-Za-z0-9:_(){}[;.\'\"]+[ \t\n]"))
+smalltalk-mode.el:1136:(defun smalltalk-looking-at-unary-send ()
+smalltalk-mode.el:1137:  (looking-at "[A-Za-z][A-Za-z0-9]*[ \t\n]"))
+smalltalk-mode.el:1139:(defun smalltalk-looking-at-keyword-send ()
+smalltalk-mode.el:1140:  (looking-at "[A-Za-z][A-Za-z0-9_]*:"))
+smalltalk-mode.el:1148:    (if (or (looking-at "[.;]") (= (smalltalk-next-keyword) (point)))
+smalltalk-mode.el:1185:	(if (smalltalk-looking-at-keyword-send)
+smalltalk-mode.el:1191:  (if (looking-at "[])};.]")
+tests/strings.st:105:Eval [ 'abc' copyReplacingAllRegex: 'x*' with: 'x' ]		"xaxbxcx"
+tests/strings.st:106:Eval [ 'f' copyReplacingAllRegex: 'o*$' with: 'x' ]		"fx"
+tests/strings.st:107:Eval [ 'fo' copyReplacingAllRegex: 'o*$' with: 'x' ]		"fx"
+tests/strings.st:108:Eval [ 'foo' copyReplacingAllRegex: 'o*$' with: 'x' ]		"fx"
+tests/strings.st:109:Eval [ 'ba' copyReplacingAllRegex: 'a*' with: 'x' ]		"xbx"
+tests/strings.st:110:Eval [ 'baa' copyReplacingAllRegex: 'a*' with: 'x' ]		"xbx"
+tests/strings.st:111:Eval [ 'baaa' copyReplacingAllRegex: 'a*' with: 'x' ]		"xbx"
+tests/strings.st:112:Eval [ 'bc' copyReplacingAllRegex: 'a*' with: 'x' ]		"xbxcx"
+tests/strings.st:113:Eval [ 'bac' copyReplacingAllRegex: 'a*' with: 'x' ]		"xbxcx"
+tests/strings.st:115:Eval [ ('abc def ' tokenize: ' ') printString ]			"(abc def)"
+tests/strings.st:116:Eval [ (' abc def ' tokenize: ' ') printString ]		"('' abc def)"
+tests/strings.st:117:Eval [ ('abc' tokenize: 'x*') printString ]			"(a b c)"
+tests/strings.st:118:Eval [ ('axxx' tokenize: 'x*') printString ]			"(a)"
+tests/strings.st:119:Eval [ ('ax' tokenize: 'x*') printString ]			"(a)"
+tests/strings.st:120:Eval [ ('a' tokenize: 'x*') printString ]			"(a)"
+tests/strings.st:122:Eval [ ('abc' allOccurrencesOfRegex: 'x*') size ]		"4"
+tests/strings.st:123:Eval [ ('axbc' allOccurrencesOfRegex: 'x*') size ]
+tests/strings.st:124:Eval [ ('axbxc' allOccurrencesOfRegex: 'x*') size ]
+tests/strings.st:125:Eval [ ('axbxcx' allOccurrencesOfRegex: 'x*') size ]
+tests/strings.st:126:Eval [ ('xaxbxcx' allOccurrencesOfRegex: 'x*') size ]
+tests/strings.st:127:Eval [ ('xaxbxxcx' allOccurrencesOfRegex: 'x*') size ]
+tests/strings.st:128:Eval [ ('f' allOccurrencesOfRegex: 'o*\Z') size ]		"1"
+tests/strings.st:129:Eval [ ('fo' allOccurrencesOfRegex: 'o*\Z') size ]
