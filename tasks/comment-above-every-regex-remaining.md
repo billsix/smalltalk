@@ -1,6 +1,6 @@
 # A comment above every regular expression: the GNU Smalltalk tree
 
-**Status:** proposed — needs go-ahead
+**Status:** declined (William Emerison Six <billsix@gmail.com>, 2026-12-22)
 
 **Priority:** 7
 
@@ -36,8 +36,9 @@ Counts by area:
 | `ChangeLog`, `NEWS`, `doc/gst.texi` | 21 | prose and manual examples: out of scope |
 | false positives (`packages/vfs/uzoo` `=~/`, `kernel/Symbol.st`, `libgst/re.c`) | 4 | no regular expression |
 
-## Open questions
+## Decision (William Emerison Six <billsix@gmail.com>, 2026-12-22)
 
-1. Comment the ~130 real sites in the inherited tree (recommended: the Emacs modes, the
-   Perl VFS scripts and the `.st` uses, but not `kernel/Regex.st`'s own definitions or
-   the regex tests, whose patterns are the thing under test)?
+No: the inherited GNU Smalltalk tree is not swept for regex comments. Only the
+repository's own tooling carries them
+(`tasks/archive/2026/12/22/comment-above-every-regex.md`); new code follows the rule as
+it is written.
