@@ -17,8 +17,9 @@ when this task was archived; they are in the work commit.
 
 This repository's site count was out of proportion (the inherited GNU Smalltalk tree),
 so, as the fan-out task planned, only the maintainer's own tooling was commented and the
-rest became a proposed follow-up, `tasks/comment-above-every-regex-remaining.md` (the
-counts by area are there).
+rest became a follow-up the maintainer declined,
+`tasks/archive/2026/12/22/comment-above-every-regex-remaining.md` (the counts by area
+are there).
 
 - `discover.sh` here also lists the Smalltalk regex selectors (`asRegex`,
   `searchRegex:`, `copyReplacingAllRegex:` and the like).
