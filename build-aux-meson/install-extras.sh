@@ -5,14 +5,13 @@
 # MESON_BUILD_ROOT / MESON_INSTALL_DESTDIR_PREFIX in the environment.
 # Usage: install-extras.sh <pkgdatadir-rel> <moduledir-rel> <imagedir-rel>
 set -eu
-pkgdatadir_rel="$1"; moduledir_rel="$2"; imagedir_rel="$3"
 
 dest="${MESON_INSTALL_DESTDIR_PREFIX:-$MESON_INSTALL_PREFIX}"
 build="$MESON_BUILD_ROOT"
 
-star_dir="$dest/$pkgdatadir_rel"
-mod_dir="$dest/$moduledir_rel"
-image_dir="$dest/$imagedir_rel"
+star_dir="$dest/$1"
+mod_dir="$dest/$2"
+image_dir="$dest/$3"
 mkdir -p "$star_dir" "$mod_dir" "$image_dir"
 
 # the base image (a custom_target output; install it here rather than via the
