@@ -1,6 +1,6 @@
 # Apply the naming and scope rules, per language (C++, C, bash)
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-23)
 
 **Priority:** 7 (a readability sweep with no deadline)
 
@@ -73,9 +73,24 @@ in github.com/billsix/runClaudeInContainer
 changes; none of this repository's leads was a single-use assignment the rule removes.
 This task keeps the repository's other shell scripts.
 
+## Scope and decisions (2026-12-23)
+
+The maintainer authorized the work in an overnight batch and left open questions to the
+agent's discretion (William Emerison Six <billsix@gmail.com>, 2026-12-23).
+
+1. **Whose code:** the VM and the packages are Paolo Bonzini's and the other GNU
+   Smalltalk authors'. A C lead is in scope when `git blame -w` with
+   `.git-blame-ignore-revs` gives its line to the maintainer **and** he wrote or rewrote
+   the code around it; the C23 sweep and the 2026-12-03 reformat do not count.
+2. **In scope:** `libgst/gstprintf.{c,h}`, `packages/sdl/libsdl/gst-sdl.c`, the
+   functions he added to `packages/blox/tk/BloxTK.c` and `packages/gtk/placer.c`, and
+   `build-aux-meson/*.sh`.
+3. **Out of scope:** `superops/` (all the C++ here), `lib-src/`, `lightning/` and the
+   rest of `libgst/` and `packages/`.
+
 ## Plan
 
-- [ ] Settle scope: list the trees that are the maintainer's own code, and write the
+- [x] Settle scope: list the trees that are the maintainer's own code, and write the
   excluded ones here with the reason.
 - [ ] Per language: run the survey, save its output under
   `tasks/adhoc/apply-naming-and-scope-rules-per-language/data/`, and read the leads.
