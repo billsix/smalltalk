@@ -54,16 +54,22 @@ endif
 # Display passthrough for the graphical targets (shell, visualgst).  Same idiom as
 # runClaudeInContainer: X11 forwards $DISPLAY over the /tmp/.X11-unix socket (its
 # SELinux label is set with a type rather than relabeling the shared socket), and
-# Wayland forwards $WAYLAND_DISPLAY over $XDG_RUNTIME_DIR.  Each block is empty
-# when its env var is unset, so a headless host still gets a working (GUI-less)
-# shell.  GUI apps that fail with "cannot open display" usually need a one-time
-# `xhost +SI:localuser:root` on the host (the container runs as root).
+# Wayland forwards its socket.  Each is left out when its env var is unset, so a
+# headless host still gets a working (GUI-less) shell.  GUI apps that fail with
+# "cannot open display" usually need a one-time `xhost +SI:localuser:root` on the
+# host (the container runs as root).
 X_FLAGS_FOR_CONTAINER = $(if $(DISPLAY),-e DISPLAY=$(DISPLAY) \
 	-v /tmp/.X11-unix:/tmp/.X11-unix \
 	--security-opt label=type:container_runtime_t)
-WAYLAND_FLAGS_FOR_CONTAINER = $(if $(WAYLAND_DISPLAY),-e WAYLAND_DISPLAY=$(WAYLAND_DISPLAY) \
-	-e XDG_RUNTIME_DIR=$(XDG_RUNTIME_DIR) \
-	-v $(XDG_RUNTIME_DIR):$(XDG_RUNTIME_DIR))
+# The host's Wayland socket, by itself, in a runtime directory of the container's own.  Never
+# the host's whole XDG_RUNTIME_DIR: it also holds the ssh and gpg agents' sockets.  realpath
+# follows WSL's link into /mnt/wslg, and is empty when there is no socket; programs then use X11.
+CONTAINER_RUNTIME_DIR := /run/user/0
+host_socket = $(if $(and $(XDG_RUNTIME_DIR),$(1)),$(realpath $(XDG_RUNTIME_DIR)/$(1)))
+WAYLAND_SOCKET := $(call host_socket,$(WAYLAND_DISPLAY))
+WAYLAND_FLAGS_FOR_CONTAINER = -e XDG_RUNTIME_DIR=$(CONTAINER_RUNTIME_DIR) \
+	--tmpfs $(CONTAINER_RUNTIME_DIR):rw,mode=0700 \
+	$(if $(WAYLAND_SOCKET),-e WAYLAND_DISPLAY=wayland-0 -v $(WAYLAND_SOCKET):$(CONTAINER_RUNTIME_DIR)/wayland-0)
 DISPLAY_FLAGS = $(X_FLAGS_FOR_CONTAINER) $(WAYLAND_FLAGS_FOR_CONTAINER)
 
 .PHONY: all
