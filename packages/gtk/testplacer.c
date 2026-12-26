@@ -76,7 +76,7 @@ int main (int   argc,
   const int rel_x[4] = { 0, 8192, 16384, 24576 };
   const int rel_y[3] = { 0, 10922, 21844 };
   
-  /* Initialise GTK */
+  /* Initialize GTK */
   gtk_init (&argc, &argv);
     
   /* Create a new window */

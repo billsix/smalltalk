@@ -54,7 +54,7 @@
 #ifndef GST_OOP_H
 #define GST_OOP_H
 
-/* Define this flag to disable blacking of grey pages (that is, the
+/* Define this flag to disable blacking of gray pages (that is, the
    entire oldspace is scanned to look for reachable newspace objects).
    This is also necessary to run valgrind on GNU Smalltalk.  */
 /* #define NO_SIGSEGV_HANDLING */
@@ -336,7 +336,7 @@ extern void _gst_mark_oop_range(OOP* curOOP, OOP* atEndOOP) ATTRIBUTE_HIDDEN;
    (included) and finishing at ATENDOOP (excluded).  */
 extern void _gst_copy_oop_range(OOP* curOOP, OOP* atEndOOP) ATTRIBUTE_HIDDEN;
 
-/* Grey the pointers pointed to by the list of pointers to OOPs at FROM
+/* Gray the pointers pointed to by the list of pointers to OOPs at FROM
    (included) and for SIZE bytes.  */
 extern void _gst_grey_oop_range(PTR from, size_t size) ATTRIBUTE_HIDDEN;
 

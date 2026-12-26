@@ -1,4 +1,4 @@
-# Clean up the old/unmaintained code (behaviour-preserving)
+# Clean up the old/unmaintained code (behavior-preserving)
 
 **Status:** proposed — needs go-ahead. This is a **findings list**, not applied work.
 
@@ -15,7 +15,7 @@ supported target (Fedora 44 / Linux / x86-64, interpreter-only, Meson build).
 Each item is tagged:
 
 - **[dead]** — provably unused by the Meson build; removing it changes nothing.
-- **[consistency]** — a mismatch/dedup fix; no behaviour change.
+- **[consistency]** — a mismatch/dedup fix; no behavior change.
 - **[cosmetic]** — license headers, comments, changelogs; zero functional risk.
 - **[decision]** — safe *only if we accept a scope reduction* (drop Windows, drop the
   vendored JIT, swap a bundled lib for the system one). Not silent cleanup — needs an
@@ -97,13 +97,13 @@ ______________________________________________________________________
    them. Decide, don't leave in limbo.
 
 5. **`unsupported/` (13 scratch `.st`) and `examples/` — not built or installed.**
-   `unsupported/` is self-labelled dead scratch (`t.st`, `torture.st`, …) → remove.
+   `unsupported/` is self-labeled dead scratch (`t.st`, `torture.st`, …) → remove.
    `examples/` is reference demo code (DeltaBlue, Cairo demos, …); harmless, keep but
    note it's unbuilt.
 
 ______________________________________________________________________
 
-## B. C modernization in `libgst/` (behaviour-preserving)
+## B. C modernization in `libgst/` (behavior-preserving)
 
 6. **K&R / pre-C23 remnants still in the VM. [consistency]**
 

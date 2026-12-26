@@ -5,7 +5,7 @@
 # filters:
 #
 #   mkorder.awk  -> `order`         : the transitively-included header list, in
-#                                     dependency order (honours pkg-config -I dirs)
+#                                     dependency order (honors pkg-config -I dirs)
 #   cpp.awk      -> ./cpp           : an awk "preprocessor" that strips comments and
 #                                     evaluates the #ifdef guards we care about
 #                                     (skips G_PLATFORM_WIN32, deprecated blocks, …)
