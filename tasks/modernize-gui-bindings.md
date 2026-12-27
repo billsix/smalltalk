@@ -106,9 +106,9 @@ ships, so they build *and* run on a current system:
   SDL3-era equivalents (SDL3_image, SDL3_mixer, SDL3_ttf...).
 - **Blox/Tk** — confirmed **broken as-is** against Tcl/Tk 9.0 (Fedora 44): `BloxTK.c`
   calls `Tk_PhotoPutBlock` with the old 6-arg signature (now 8) and uses `Tcl_Eval`
-  (removed). Needs a Tcl/Tk 8.6→9.0 API port (same flavour as SDL/GTK).
+  (removed). Needs a Tcl/Tk 8.6→9.0 API port (same flavor as SDL/GTK).
 - **Cairo**, **OpenGL/GLUT** — build as-is on current libs (done in task 9); only
-  runtime behaviour against newer cairo/mesa is unverified (needs a display).
+  runtime behavior against newer cairo/mesa is unverified (needs a display).
 
 ## Approach (when picked up)
 
@@ -120,7 +120,7 @@ ships, so they build *and* run on a current system:
 4. Keep `make check` (43/43) green throughout — these are additive optional packages;
    they must not regress the core.
 
-This is a sizeable, GUI-focused effort (and real verification needs a display / X11 or
+This is a sizable, GUI-focused effort (and real verification needs a display / X11 or
 Wayland passthrough into the container), best done as its own session.
 
 ## VisualGST IDE runs on the GTK 3 port (2026-07-12, commit 835a0d41)

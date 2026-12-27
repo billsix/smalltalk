@@ -212,7 +212,7 @@ superop_collector::triplet_collector::add (int bc1, int bc2, int arg)
   std::cout << " with weight " << this_triplet.occurrences << " was at index " << index;
 #endif
 
-  // Percolate the element towards the top of the heap.
+  // Percolate the element toward the top of the heap.
   //
   // Yes my Standard C++ Library knowledge is limited.  I did
   // not find a standard algorithm to percolate an item already

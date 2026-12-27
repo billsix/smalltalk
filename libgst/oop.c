@@ -175,7 +175,7 @@ static void update_stats(unsigned long* last,
 /* The copying collector.  */
 static inline void copy_oops(void);
 
-/* Grey ranges are generated in two cases.  The standard one is when we
+/* Gray ranges are generated in two cases.  The standard one is when we
    write to oldspace; another one is when we copy objects to the destination
    semispace faster than the scanner can go past them.  When this happens,
    tenure_one_object puts the object onto a special list of old objects
@@ -183,23 +183,23 @@ static inline void copy_oops(void);
    list.  (It also completes the special treatment of ephemeron objects).  */
 static void scan_grey_objects();
 
-/* The treatment of grey pages is different from grey objects.  Since some
+/* The treatment of gray pages is different from gray objects.  Since some
    new objects might not be tenured, grey pages might still hold some
    pointers to new objects.  For this reason, and to avoid the cost of
    delivering two signals, a grey page is *not* removed from the tree
    until no new object is found in it.  */
 static void scan_grey_pages();
 
-/* Greys a page worth of pointers starting at BASE.  */
+/* Grays a page worth of pointers starting at BASE.  */
 static void add_to_grey_list(OOP* base, int n);
 
-/* Greys the object OOP.  */
+/* Grays the object OOP.  */
 static void add_grey_object(OOP oop);
 
 /* Do the breadth-first scanning of copied objects.  */
 static void cheney_scan(void);
 
-/* Hook that allows pages to be created grey.  */
+/* Hook that allows pages to be created gray.  */
 static void oldspace_after_allocating(heap_data* h, heap_block* blk, size_t sz);
 
 /* Hook that discards freed pages from the remembered table.  */
@@ -1358,7 +1358,7 @@ OOP* queue_put(surv_space* q, OOP* src, int n) {
   }
 
   if (!IS_QUEUE_SPLIT(q))
-    /* We are still extending towards the top.  Push further the
+    /* We are still extending toward the top.  Push further the
        valid area (which is space...topPtr and minPtr...allocPtr
        if topPtr != allocPtr (not circular yet), space...allocPtr
        if topPtr == allocPtr (circular).  */
@@ -1671,7 +1671,7 @@ void scan_grey_objects() {
 
     cheney_scan();
 
-    /* The scan might have greyed more areas.  */
+    /* The scan might have grayed more areas.  */
     if (!next) next = _gst_mem.grey_areas.head;
   }
 }

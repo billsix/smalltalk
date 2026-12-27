@@ -37,7 +37,7 @@ minimal SDL 3 binding, not a diff.
 Minimal, working core first (proven under Xvfb), then layer outward:
 
 1. **Core** — `SDL_Init`/`SDL_Quit`, error, `SDL_Delay`. [MVP]
-2. **Video** — `SDL_CreateWindow` + `SDL_CreateRenderer`, draw colour, clear, fill-rect,
+2. **Video** — `SDL_CreateWindow` + `SDL_CreateRenderer`, draw color, clear, fill-rect,
    present, destroy. [MVP]
 3. **Events** — a Smalltalk-owned `SDL_Event` buffer polled via `SDL_PollEvent`, with C
    accessors for the union fields (type/key/mouse). [MVP]

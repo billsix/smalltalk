@@ -10,7 +10,7 @@
 # If any package.xml paths are given (relative to src-root), only those are
 # archived — this is how Meson passes the dependency-gated "enabled" set that
 # mirrors the old configure's GST_PACKAGE_ENABLE decisions (task 8). With none,
-# every package is archived (the pre-gating behaviour).
+# every package is archived (the pre-gating behavior).
 set -eu
 # Meson passes the tool/image/out/stamp as paths relative to the build dir (this
 # script's initial CWD); resolve them to absolute BEFORE cd-ing to the source root
