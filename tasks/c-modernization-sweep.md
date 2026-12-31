@@ -35,7 +35,7 @@ behavior-preservation (`c-modernization-sweep.md`).
   file:line lists (see "Inventory" below). This task is the \*\*tooling + warning
   - sanitizer + sweep execution\*\*; §B's C items should be done here (see Open Q 3).
 
-## The maintainer's C standard — the gaps (from `~/.claude/reference/c-coding-standard.md`)
+## The maintainer's C standard — the gaps (from `~/.claude/reference/coding-standards/c-coding-standard.md`)
 
 Tier (a) is "treat a green format/lint/build as authority." The repo has the format
 half; it is missing the lint/warning/sanitizer half:

@@ -26,9 +26,10 @@ no new warnings, and editing a `.st` file and running `gst-mode` behave as befor
 ## Context
 
 - **The rule:** github.com/billsix/runClaudeInContainer
-  `tasks/reference/emacs-lisp-coding-standard.md`. Read its "Converting an existing file
-  to lexical binding" section first. These are library-style files, so the cookie goes
-  into the existing `;;; smalltalk-mode.el --- …` header line, not on a new line.
+  `tasks/reference/coding-standards/emacs-lisp-coding-standard.md`. Read its "Converting
+  an existing file to lexical binding" section first. These are library-style files, so
+  the cookie goes into the existing `;;; smalltalk-mode.el --- …` header line, not on a
+  new line.
 - **The container is unaffected:** `entrypoint/dotfiles/.emacs.d/init.el` loads the
   MELPA `smalltalk-mode` from `elpa/smalltalk-mode-4.0/`, whose header already reads
   `-*- lexical-binding:t -*-`. Compare its code with this repository's
